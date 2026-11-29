@@ -73,6 +73,12 @@ for r in csv.DictReader(open(CSV, encoding="utf-8")):
     for k, col in (("fb", "Facebook"), ("ig", "Instagram"), ("x", "Other social (VK / Telegram)")):
         u = urls(r[col])
         if u: p[k] = u
+    # Route button: a Google Maps directions link to the exact Google listing (place),
+    # a street address (address) or, where the church is not on Google Maps, its town (town)
+    if r["Map precision"] != "none":
+        p["dest"] = r["Map destination"]
+        if r["Google Place ID"]: p["pid"] = r["Google Place ID"]
+        if r["Map precision"] == "town": p["town"] = 1
     s = r["Congregation size (est.)"].strip()
     if s and s != "Not published":
         p["size"] = s
@@ -280,7 +286,7 @@ body = f'''<body>
 '''
 
 keys = set(re.findall(r'data-k="([^"]+)"', body)) | {"cat_liturgy", "cat_communion", "cat_short", "pTitle", "pParAuto", "pParGeo",
-        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pSize", "pParIp", "pMap", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
+        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pSize", "pParIp", "pMap", "pMapLbl", "pMapTown", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
        | {k for k in T["en"] if k.startswith("mc_")}
 DICT = {}
 for l in LANGS:
@@ -375,10 +381,13 @@ function applyLang(lang){
         const j=document.createElement("div"); j.className="dir-j"; j.textContent=p.j; c.appendChild(j);
         if(p.size){ const s=document.createElement("div"); s.className="dir-size"; s.textContent=d.pSize+": "+p.size; c.appendChild(s); }
         const ls=document.createElement("div"); ls.className="dir-links";
-        /* Google Maps search for the church by name, place and country */
-        const q=[p.n, p.city, EN_NAMES[p.c]].join(", ");
-        const mp=link("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q), d.pMap, "map");
-        mp.title=q; ls.appendChild(mp);
+        /* Google Maps route from where the visitor is to the church (or its town) */
+        if(p.dest){
+          const mp=link("https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.dest)
+            +(p.pid?"&destination_place_id="+encodeURIComponent(p.pid):""), d.pMapLbl, "map");
+          if(p.town){ const t=document.createElement("span"); t.className="town"; t.textContent=" · "+d.pMapTown; mp.appendChild(t); }
+          mp.title=d.pMap+": "+p.dest; ls.appendChild(mp);
+        }
         (p.web||[]).forEach(u=>ls.appendChild(link(u, d.pWeb+" · "+host(u))));
         (p.fb||[]).forEach(u=>ls.appendChild(link(u,"Facebook")));
         (p.ig||[]).forEach(u=>ls.appendChild(link(u,"Instagram")));
@@ -485,6 +494,7 @@ extra_css = '''<style id="portal">
 .dir-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 .dir-links a{font:500 .8rem/1.4 var(--sans);color:var(--gold-text);text-decoration:none;border-bottom:1px solid var(--gold)}
 .dir-links a.map{font-weight:600}
+.dir-links a.map .town{font-weight:400;color:var(--ink-2)}
 .dir-links a.map::before{content:"";display:inline-block;width:10px;height:13px;margin-inline-end:5px;vertical-align:-1px;
   background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M5 0a5 5 0 0 0-5 5c0 3.6 5 8 5 8s5-4.4 5-8a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M5 0a5 5 0 0 0-5 5c0 3.6 5 8 5 8s5-4.4 5-8a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -522,7 +532,9 @@ def church(p):
          "address": {"@type": "PostalAddress", "addressLocality": p["city"], "addressCountry": p["c"]},
          "parentOrganization": {"@type": "Organization", "name": p["j"]}}
     if p.get("web"): c["url"] = p["web"][0]
-    c["hasMap"] = "https://www.google.com/maps/search/?api=1&query=" + quote(", ".join([p["n"], p["city"], CNAME[p["c"]]]))
+    if p.get("pid"):   # only exact Google listings; a town is not the church's map
+        c["hasMap"] = ("https://www.google.com/maps/search/?api=1&query=" + quote(p["dest"])
+                       + "&query_place_id=" + p["pid"])
     same = p.get("web", [])[1:] + p.get("fb", []) + p.get("ig", []) + p.get("x", [])
     if same: c["sameAs"] = same
     return c

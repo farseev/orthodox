@@ -1259,10 +1259,24 @@ for _l, _v in IP.items():
 T["en"]["pTitle"] = "Orthodox Christianity in Asia — Divine Liturgy, Audio Bible, Orthodox churches | orthodox.sg"
 T["ru"]["pTitle"] = "Православие в Азии — Божественная литургия, Аудиобиблия, православные храмы | orthodox.sg"
 
-# "Find on map" link on each parish card (Google Maps search)
-MAP = {"en": "Find on map", "ru": "Найти на карте", "zh": "在地图上查找", "zh-hant": "在地圖上查找", "ms": "Cari di peta",
- "ta": "வரைபடத்தில் காண்க", "hi": "नक्शे पर देखें", "id": "Cari di peta", "vi": "Tìm trên bản đồ", "th": "ดูบนแผนที่",
- "ko": "지도에서 찾기", "ja": "地図で見る", "tl": "Hanapin sa mapa", "es": "Ver en el mapa", "pt": "Ver no mapa",
- "fr": "Voir sur la carte", "de": "Auf der Karte finden", "el": "Εύρεση στον χάρτη", "ar": "اعرضها على الخريطة", "ro": "Găsiți pe hartă"}
+# Route button on each parish card: a Google Maps directions link.
+# pMapLbl is the button (named as on the fasting page), pMap its tooltip, pMapTown the note
+# shown when the church itself is not on Google Maps and the route goes to its town.
+MAP = {"en": "Route to the church", "ru": "Маршрут до храма", "zh": "前往教堂的路线", "zh-hant": "前往教堂的路線",
+ "ms": "Laluan ke gereja", "ta": "ஆலயத்துக்கு வழி", "hi": "चर्च तक का रास्ता", "id": "Rute ke gereja",
+ "vi": "Đường đến nhà thờ", "th": "เส้นทางไปโบสถ์", "ko": "성당까지 길찾기", "ja": "教会までのルート",
+ "tl": "Daan papunta sa simbahan", "es": "Ruta hasta la iglesia", "pt": "Rota até a igreja",
+ "fr": "Itinéraire jusqu'à l'église", "de": "Route zur Kirche", "el": "Διαδρομή προς τον ναό",
+ "ar": "الطريق إلى الكنيسة", "ro": "Traseu până la biserică"}
+MAP_LBL = {"ru": "Google Карты", "zh": "谷歌地图", "zh-hant": "Google 地圖", "ta": "கூகிள் மேப்ஸ்",
+ "th": "Google แผนที่", "ko": "구글 지도", "ja": "Google マップ", "ar": "خرائط جوجل"}
+MAP_TOWN = {"en": "town only", "ru": "только до населённого пункта", "zh": "仅到所在城镇", "zh-hant": "僅到所在城鎮",
+ "ms": "ke bandar sahaja", "ta": "ஊர் வரை மட்டும்", "hi": "केवल शहर तक", "id": "hanya ke kotanya",
+ "vi": "chỉ đến thị trấn", "th": "ถึงตัวเมืองเท่านั้น", "ko": "마을까지만", "ja": "町までのみ",
+ "tl": "hanggang bayan lamang", "es": "solo hasta la localidad", "pt": "só até a localidade",
+ "fr": "jusqu'à la localité seulement", "de": "nur bis zum Ort", "el": "μόνο έως τον οικισμό",
+ "ar": "حتى البلدة فقط", "ro": "doar până la localitate"}
 for _l, _v in MAP.items():
     T[_l]["pMap"] = _v
+    T[_l]["pMapLbl"] = MAP_LBL.get(_l, "Google Maps")
+    T[_l]["pMapTown"] = MAP_TOWN[_l]

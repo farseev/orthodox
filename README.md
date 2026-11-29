@@ -77,9 +77,12 @@ The 18 existing language versions are hand-made and stay as they are. Further la
   an ItemList of all 108 parishes as Church entries (address, website, social links). Every page's
   `og:site_name` is now "orthodox.sg"; the articles' and app pages' JSON-LD name orthodox.sg (`#org`) as
   author/publisher instead of the parish. The parish page keeps `og-image.jpg` and its Church data.
-- **"Find on map"** on every parish card opens a Google Maps search for the church's name, place and country
-  (also given as `hasMap` in the JSON-LD). Several entries have no exact address, so the search may land on the
-  town rather than the building.
+- **Google Maps route** on every parish card (`maps/dir/?api=1&destination=…`): parishes.csv columns
+  *Google Place ID*, *Map destination* and *Map precision* (`place` = exact Google listing, 51; `address` = street
+  address from the exarchate map, 7; `town` = the church is not on Google Maps, so the route goes to its town and the
+  card says "town only", 47; `none` = no link, 3). JSON-LD `hasMap` is given only for exact listings.
+- **Parish page preview**: `og-dormition.jpg` (nave of the Highland Road church, no faces), built in EB Garamond/Inter;
+  the homepage keeps `og-portal.jpg`.
 - **The parish's page is now `russian-orthodox-church.html`** (https://orthodox.sg/russian-orthodox-church.html):
   the former `index.html`, unchanged except its canonical URL, `og:url`, JSON-LD `url` and its own menu's
   "Support the parish" (`#donate`, its PayNow section). Everything below about donations, photos, `I18N`,
