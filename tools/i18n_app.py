@@ -15,12 +15,12 @@ page's <select id="lang"> and LANGS table, and (once all five app pages have it)
 
 Not covered (reported by `python3 tools/i18n_app.py report`): dictionary values that are code rather than
 data (e.g. CH = {en: n => "Chapter " + n, …}), the per-day calendar texts in calendar-data/*.js (not part
-of this extraction) and the prayer texts in index.html, which are kept to the languages they exist in.
+of this extraction) and the prayer texts in russian-orthodox-church.html (the parish page, formerly index.html), which are kept to the languages they exist in.
 """
 import hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_PAGES = ["index.html", "calendar.html", "fasting.html", "liturgy.html", "bible.html"]
+APP_PAGES = ["russian-orthodox-church.html", "calendar.html", "fasting.html", "liturgy.html", "bible.html"]
 EXISTING = ["en", "ru", "zh", "ms", "ta", "id", "vi", "th", "ko", "ja", "tl", "es", "pt", "fr", "de", "el", "ar", "ro"]
 NEW = ["zh-hant", "hi"]
 OPTION = {"zh-hant": "繁體中文", "hi": "हिन्दी"}

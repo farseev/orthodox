@@ -6,9 +6,9 @@ display type, gold hairline "icon-ark" frames, eight-pointed cross).
 
 ## The deliverable
 
-**`index.html` — one file, nothing else.** All four photographs are embedded directly
+**`russian-orthodox-church.html` (formerly `index.html`) — one file, nothing else.** All four photographs are embedded directly
 in the file (as base64), so there is no `img/` folder and nothing else to upload. Put
-`index.html` on any static host (Netlify, GitHub Pages, Cloudflare Pages, a plain web
+`russian-orthodox-church.html` on any static host (Netlify, GitHub Pages, Cloudflare Pages, a plain web
 server) or open it straight from disk. Fonts load from Google Fonts; everything else is
 inline.
 
@@ -37,6 +37,41 @@ The 18 existing language versions are hand-made and stay as they are. Further la
 - `python3 tools/i18n.py status` shows coverage; `python3 tools/check_site.py` must report 0 errors before a commit.
 - When you change an English article, rebuild: the changed sentences show up in `todo` and the page is taken
   down in the generated languages until they are translated again.
+
+## Update of 29 November 2026 — orthodox.sg becomes a portal
+
+- **`index.html` is now the orthodox.sg portal**, not the parish's page. It keeps the original design (hero
+  video and photo, header, Audio Bible, the meditation band, Confession & Communion, the prayer texts) but
+  carries nothing about one parish: no schedule, appeal, PayNow, photo library, Facebook or Instagram. The
+  accent is the ordinary gold (the page speaks of no feast), not the Dormition's blue.
+  - **Parish directory (`#parishes`)**: 108 Orthodox parishes and communities in Singapore, Malaysia, Indonesia,
+    Thailand, the Philippines, Vietnam, Cambodia, Laos and Myanmar, grouped by mother church (Russian, Greek,
+    Antiochian, ROCOR, Armenian, Coptic, Indian, Syriac; the Old Calendarist GOI is shown last and marked as not
+    in communion), with websites, Facebook, Instagram, VK and size where published. The country starts from
+    `?country=SG`, then the visitor's last choice, then their time zone, else Singapore; "Use my location"
+    asks the browser and picks the nearest country. Country names come from the browser (`Intl.DisplayNames`).
+  - The Singapore Russian parish's card links to **`russian-orthodox-church.html`** (its own page, below).
+  - **Support the project (`#donate`)**: Stripe payment links on the SOMIN PTE LTD account, S$10 / 50 / 100 /
+    250 one-off or monthly ("Give this every month"), plus any amount one-off. The amounts are compared with
+    parish costs (candles, prosphora, a week of electricity, a trapeza) only to make them easy to picture; the
+    page says plainly that the gifts support the portal, run by SOMIN, and are not donations to a parish.
+    Stripe returns donors to `/?thanks=once#donate` or `?thanks=monthly`, which shows a thank-you line.
+    Links are in `PAY` in `tools/portal/build_portal.py`; the Stripe product is `prod_ViWUvwgpYD3QLc`.
+  - All 20 site languages. New strings are in `tools/portal/portal_i18n.py` (everything except English and
+    Russian is machine-translated — please review); reused strings come from the parish page.
+  - **To change the page or the list, edit `tools/portal/parishes.csv` or `portal_i18n.py` and run
+    `python3 tools/portal/build_portal.py`** (needs `node`). Don't hand-edit `index.html`.
+- **The parish's page is now `russian-orthodox-church.html`** (https://orthodox.sg/russian-orthodox-church.html):
+  the former `index.html`, unchanged except its canonical URL, `og:url`, JSON-LD `url` and its own menu's
+  "Support the parish" (`#donate`, its PayNow section). Everything below about donations, photos, `I18N`,
+  `PRAYERS`, `fDisc` … now means this file.
+- **Every other page now says "Support the project"** where it said "Support the parish" (menu, footer, and the
+  appeal box at the end of each article, rewritten in all 20 languages because it spoke of the parish's rent).
+  The links are unchanged — they still go to `index.html#donate`, which is now the portal's section. The two
+  articles whose text speaks of giving to the Kovan parish (candles; parish life) now link to the parish's
+  own page, `russian-orthodox-church.html#donate`.
+- `tools/i18n_app.py` (`APP_PAGES`), `tools/i18n.py` (`ROOT_PAGES`) and `i18n/` follow the rename;
+  `sitemap.xml` lists both `/` and the parish page.
 
 ## Update of 16 October 2026
 

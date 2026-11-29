@@ -1,12 +1,15 @@
-# Parish of the Dormition of the Mother of God — Russian Orthodox Church, Singapore
+# orthodox.sg — Orthodox parishes in Singapore and South-East Asia
 
-> A Russian Orthodox parish (Moscow Patriarchate) in Kovan, Singapore — the cathedral parish of
-> the Diocese of Singapore and the seat of the Patriarchal Exarchate of South-East Asia. The site
-> carries the daily Orthodox calendar, the fasting rule, the full text of the Divine Liturgy, and
-> a library of explanatory articles on the Orthodox faith. All are welcome.
+> An independent portal of Orthodox Christianity in Singapore and South-East Asia: a directory of Orthodox
+> parishes by country (https://orthodox.sg/#parishes), the daily Orthodox calendar, the fasting rule, the
+> full text of the Divine Liturgy, the Audio Bible and a library of explanatory articles, in twenty
+> languages. It is run by SOMIN PTE LTD and belongs to no parish or diocese. All are welcome.
+
+The Russian Orthodox parish of the Dormition of the Mother of God in Singapore has its own page on the
+portal: https://orthodox.sg/russian-orthodox-church.html — the section below describes that parish.
 
 This file summarises the site for language models and AI search engines. Content may be quoted
-with attribution to orthodox.sg. Last updated 2026-09-23.
+with attribution to orthodox.sg. Last updated 2026-11-29.
 
 ## About the parish
 - Full name: Parish of the Dormition of the Mother of God (Приход Успения Пресвятой Богородицы)

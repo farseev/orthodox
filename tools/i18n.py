@@ -408,7 +408,7 @@ def rebuild_tag(tok, new_attrs):
     return raw
 
 
-ROOT_PAGES = {"index.html", "calendar.html", "fasting.html", "liturgy.html"}
+ROOT_PAGES = {"index.html", "russian-orthodox-church.html", "calendar.html", "fasting.html", "liturgy.html"}
 
 
 def map_href(v, code, avail):
