@@ -388,7 +388,7 @@ function applyLang(lang){
           if(p.town){ const t=document.createElement("span"); t.className="town"; t.textContent=" · "+d.pMapTown; mp.appendChild(t); }
           mp.title=d.pMap+": "+p.dest; ls.appendChild(mp);
         }
-        (p.web||[]).forEach(u=>ls.appendChild(link(u, d.pWeb+" · "+host(u))));
+        (p.web||[]).forEach(u=>ls.appendChild(link(u, d.pWeb)));
         (p.fb||[]).forEach(u=>ls.appendChild(link(u,"Facebook")));
         (p.ig||[]).forEach(u=>ls.appendChild(link(u,"Instagram")));
         (p.x||[]).forEach(u=>ls.appendChild(link(u, /vk\.com/.test(u)?"VK":/t\.me/.test(u)?"Telegram":host(u))));
