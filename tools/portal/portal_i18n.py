@@ -1258,3 +1258,11 @@ for _l, _v in IP.items():
 # Search-result titles (English and Russian carry the main search terms; other languages keep their HUB title)
 T["en"]["pTitle"] = "Orthodox Christianity in Asia — Divine Liturgy, Audio Bible, Orthodox churches | orthodox.sg"
 T["ru"]["pTitle"] = "Православие в Азии — Божественная литургия, Аудиобиблия, православные храмы | orthodox.sg"
+
+# "Find on map" link on each parish card (Google Maps search)
+MAP = {"en": "Find on map", "ru": "Найти на карте", "zh": "在地图上查找", "zh-hant": "在地圖上查找", "ms": "Cari di peta",
+ "ta": "வரைபடத்தில் காண்க", "hi": "नक्शे पर देखें", "id": "Cari di peta", "vi": "Tìm trên bản đồ", "th": "ดูบนแผนที่",
+ "ko": "지도에서 찾기", "ja": "地図で見る", "tl": "Hanapin sa mapa", "es": "Ver en el mapa", "pt": "Ver no mapa",
+ "fr": "Voir sur la carte", "de": "Auf der Karte finden", "el": "Εύρεση στον χάρτη", "ar": "اعرضها على الخريطة", "ro": "Găsiți pe hartă"}
+for _l, _v in MAP.items():
+    T[_l]["pMap"] = _v

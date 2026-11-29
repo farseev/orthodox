@@ -6,6 +6,7 @@
    usage: python3 tools/portal/build_portal.py        (needs node for reading the parish page's dictionaries)
 """
 import csv, html, json, re, sys, os, subprocess, tempfile
+from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
@@ -40,6 +41,8 @@ MC = {"Russian (Moscow Patriarchate)": "ru", "Greek (Ecumenical Patriarchate, Co
       "Antiochian (Patriarchate of Antioch – Syria/Lebanon)": "ant", "Russian (ROCOR – Russian Church Abroad)": "rocor",
       "Armenian (Armenian Apostolic Church)": "arm", "Coptic (Egypt)": "copt",
       "Indian (Malankara Orthodox Syrian Church)": "ind", "Syriac / Indian (Jacobite Syrian Orthodox)": "syr"}
+CNAME = {"SG": "Singapore", "MY": "Malaysia", "ID": "Indonesia", "TH": "Thailand", "KH": "Cambodia", "LA": "Laos",
+         "MM": "Myanmar", "VN": "Vietnam", "PH": "Philippines"}
 CC = {"Singapore": "SG", "Malaysia": "MY", "Indonesia": "ID", "Thailand": "TH", "Cambodia": "KH", "Laos": "LA",
       "Myanmar": "MM", "Vietnam": "VN", "Philippines": "PH"}
 
@@ -277,7 +280,7 @@ body = f'''<body>
 '''
 
 keys = set(re.findall(r'data-k="([^"]+)"', body)) | {"cat_liturgy", "cat_communion", "cat_short", "pTitle", "pParAuto", "pParGeo",
-        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pSize", "pParIp", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
+        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pSize", "pParIp", "pMap", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
        | {k for k in T["en"] if k.startswith("mc_")}
 DICT = {}
 for l in LANGS:
@@ -372,6 +375,10 @@ function applyLang(lang){
         const j=document.createElement("div"); j.className="dir-j"; j.textContent=p.j; c.appendChild(j);
         if(p.size){ const s=document.createElement("div"); s.className="dir-size"; s.textContent=d.pSize+": "+p.size; c.appendChild(s); }
         const ls=document.createElement("div"); ls.className="dir-links";
+        /* Google Maps search for the church by name, place and country */
+        const q=[p.n, p.city, EN_NAMES[p.c]].join(", ");
+        const mp=link("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q), d.pMap, "map");
+        mp.title=q; ls.appendChild(mp);
         (p.web||[]).forEach(u=>ls.appendChild(link(u, d.pWeb+" · "+host(u))));
         (p.fb||[]).forEach(u=>ls.appendChild(link(u,"Facebook")));
         (p.ig||[]).forEach(u=>ls.appendChild(link(u,"Instagram")));
@@ -477,7 +484,10 @@ extra_css = '''<style id="portal">
 .dir-size{font:400 .8rem/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
 .dir-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 .dir-links a{font:500 .8rem/1.4 var(--sans);color:var(--gold-text);text-decoration:none;border-bottom:1px solid var(--gold)}
-.dir-links a.own{font-weight:600}
+.dir-links a.map{font-weight:600}
+.dir-links a.map::before{content:"";display:inline-block;width:10px;height:13px;margin-inline-end:5px;vertical-align:-1px;
+  background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M5 0a5 5 0 0 0-5 5c0 3.6 5 8 5 8s5-4.4 5-8a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M5 0a5 5 0 0 0-5 5c0 3.6 5 8 5 8s5-4.4 5-8a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z'/%3E%3C/svg%3E") center/contain no-repeat}
 .dir-links a:hover{color:var(--ink)}
 .dir-note{margin-top:30px}
 @media(max-width:700px){.dir-grid{grid-template-columns:1fr}}
@@ -512,6 +522,7 @@ def church(p):
          "address": {"@type": "PostalAddress", "addressLocality": p["city"], "addressCountry": p["c"]},
          "parentOrganization": {"@type": "Organization", "name": p["j"]}}
     if p.get("web"): c["url"] = p["web"][0]
+    c["hasMap"] = "https://www.google.com/maps/search/?api=1&query=" + quote(", ".join([p["n"], p["city"], CNAME[p["c"]]]))
     same = p.get("web", [])[1:] + p.get("fb", []) + p.get("ig", []) + p.get("x", [])
     if same: c["sameAs"] = same
     return c
