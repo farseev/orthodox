@@ -70,6 +70,13 @@ The 18 existing language versions are hand-made and stay as they are. Further la
   The directory's country now also comes from the visitor's **IP address** (api.country.is, no key, only
   the country is returned; cached for the browser session), after `?country=` and the visitor's own pick
   and before the time zone; "Use my location" remains as an option.
+- **SEO and link previews follow the portal.** The home page has its own share image `og-portal.jpg`
+  (made from the same photograph; the text stays off the icons), a search title with the main terms
+  (Orthodox Christianity in Asia, Divine Liturgy, Audio Bible, Orthodox churches), keywords, og:locale for the
+  20 languages, and JSON-LD for the WebSite, its publisher (orthodox.sg, run by SOMIN PTE LTD), the page and
+  an ItemList of all 108 parishes as Church entries (address, website, social links). Every page's
+  `og:site_name` is now "orthodox.sg"; the articles' and app pages' JSON-LD name orthodox.sg (`#org`) as
+  author/publisher instead of the parish. The parish page keeps `og-image.jpg` and its Church data.
 - **The parish's page is now `russian-orthodox-church.html`** (https://orthodox.sg/russian-orthodox-church.html):
   the former `index.html`, unchanged except its canonical URL, `og:url`, JSON-LD `url` and its own menu's
   "Support the parish" (`#donate`, its PayNow section). Everything below about donations, photos, `I18N`,

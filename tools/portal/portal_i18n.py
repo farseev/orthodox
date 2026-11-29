@@ -1254,3 +1254,7 @@ IP = {
 }
 for _l, _v in IP.items():
     T[_l]["pParIp"] = _v
+
+# Search-result titles (English and Russian carry the main search terms; other languages keep their HUB title)
+T["en"]["pTitle"] = "Orthodox Christianity in Asia — Divine Liturgy, Audio Bible, Orthodox churches | orthodox.sg"
+T["ru"]["pTitle"] = "Православие в Азии — Божественная литургия, Аудиобиблия, православные храмы | orthodox.sg"

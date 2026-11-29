@@ -1,4 +1,4 @@
-# robots.txt — Parish of the Dormition of the Mother of God, Singapore
+# robots.txt — orthodox.sg, Orthodox Christianity in Asia
 User-agent: *
 Allow: /
 

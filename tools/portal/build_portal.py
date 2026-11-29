@@ -495,10 +495,43 @@ extra_css = '''<style id="portal">
 </style>
 '''
 
-desc = T["en"]["pTitle"].split(" — ")[1] + ". " + T["en"]["pHeroS"]
-ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "orthodox.sg", "url": "https://orthodox.sg/",
-      "description": "Orthodox Christianity in Asia: the Divine Liturgy and prayers, the Audio Bible, the church calendar and fasting guide, readings on the faith and a directory of Orthodox parishes, in twenty languages.",
-      "inLanguage": LANGS, "publisher": {"@type": "Organization", "name": "SOMIN PTE LTD", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}
+desc = ("A home for Orthodox Christians across Asia: the Divine Liturgy and prayers, the Audio Bible, the church calendar "
+        "and fasting, readings on the faith and Orthodox churches in Singapore, Malaysia, Indonesia, Thailand, the Philippines "
+        "and the rest of South-East Asia — in twenty languages.")
+OG_LOCALES = ["en_SG", "ru_RU", "zh_CN", "zh_TW", "ms_MY", "ta_IN", "hi_IN", "id_ID", "vi_VN", "th_TH", "ko_KR", "ja_JP",
+              "fil_PH", "es_ES", "pt_PT", "fr_FR", "de_DE", "el_GR", "ar_AR", "ro_RO"]
+IMG_ALT = "Candles before the Crucifix and the icons in an Orthodox church; text: orthodox.sg — a home for Orthodox Christians across Asia."
+KEYWORDS = ("Orthodox Christianity Asia, Orthodox church Singapore, Orthodox church Malaysia, Orthodox church Indonesia, "
+            "Orthodox church Thailand, Orthodox church Philippines, Orthodox church Vietnam, Eastern Orthodox South-East Asia, "
+            "Divine Liturgy text, Audio Bible, Orthodox calendar, Orthodox fasting, Russian Orthodox Church, Greek Orthodox Church, "
+            "Coptic Orthodox, Armenian Church, Malankara Orthodox, Православие в Азии, православный храм Сингапур")
+SITE_DESC = ("Orthodox Christianity in Asia: the Divine Liturgy and prayers, the Audio Bible, the church calendar and "
+             "fasting guide, readings on the faith and a directory of Orthodox parishes in South-East Asia, in twenty languages.")
+def church(p):
+    c = {"@type": ["Church", "PlaceOfWorship"], "name": p["n"],
+         "address": {"@type": "PostalAddress", "addressLocality": p["city"], "addressCountry": p["c"]},
+         "parentOrganization": {"@type": "Organization", "name": p["j"]}}
+    if p.get("web"): c["url"] = p["web"][0]
+    same = p.get("web", [])[1:] + p.get("fb", []) + p.get("ig", []) + p.get("x", [])
+    if same: c["sameAs"] = same
+    return c
+ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": "https://orthodox.sg/#website", "name": "orthodox.sg", "alternateName": "Orthodox Christianity in Asia",
+     "url": "https://orthodox.sg/", "description": SITE_DESC, "inLanguage": LANGS, "publisher": {"@id": "https://orthodox.sg/#org"}},
+    {"@type": "Organization", "@id": "https://orthodox.sg/#org", "name": "orthodox.sg", "url": "https://orthodox.sg/",
+     "logo": "https://orthodox.sg/favicon-512.png",
+     "parentOrganization": {"@type": "Organization", "name": "SOMIN PTE LTD", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}},
+    {"@type": "WebPage", "@id": "https://orthodox.sg/#webpage", "url": "https://orthodox.sg/", "name": T["en"]["pTitle"],
+     "description": SITE_DESC, "isPartOf": {"@id": "https://orthodox.sg/#website"}, "inLanguage": "en",
+     "primaryImageOfPage": {"@type": "ImageObject", "url": "https://orthodox.sg/og-portal.jpg", "width": 1200, "height": 630},
+     "hasPart": [{"@type": "WebPage", "name": "Text of the Divine Liturgy", "url": "https://orthodox.sg/liturgy.html"},
+                 {"@type": "WebPage", "name": "Audio Bible", "url": "https://orthodox.sg/bible.html"},
+                 {"@type": "WebPage", "name": "Orthodox church calendar", "url": "https://orthodox.sg/calendar.html"},
+                 {"@type": "WebPage", "name": "Orthodox fasting calendar", "url": "https://orthodox.sg/fasting.html"},
+                 {"@type": "Blog", "name": "Readings", "url": "https://orthodox.sg/blog/index.html"}]},
+    {"@type": "ItemList", "@id": "https://orthodox.sg/#parishes", "name": "Orthodox parishes in South-East Asia",
+     "numberOfItems": len(parishes),
+     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": church(p)} for i, p in enumerate(parishes)]}]}
 
 head = f'''<!DOCTYPE html>
 <html lang="en">
@@ -515,6 +548,8 @@ head = f'''<!DOCTYPE html>
 </script>
 <title>{esc(T["en"]["pTitle"])}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="keywords" content="{esc(KEYWORDS)}">
+<meta name="author" content="orthodox.sg">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#1B1917">
 <link rel="canonical" href="https://orthodox.sg/">
@@ -528,15 +563,21 @@ head = f'''<!DOCTYPE html>
 <meta property="og:title" content="{esc(T["en"]["pTitle"])}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="https://orthodox.sg/">
-<meta property="og:image" content="https://orthodox.sg/og-image.jpg">
+<meta property="og:image" content="https://orthodox.sg/og-portal.jpg">
+<meta property="og:image:secure_url" content="https://orthodox.sg/og-portal.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(IMG_ALT)}">
+<meta property="og:locale" content="en_SG">
+{chr(10).join('<meta property="og:locale:alternate" content="%s">' % l for l in OG_LOCALES[1:])}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(T["en"]["pTitle"])}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="https://orthodox.sg/og-image.jpg">
+<meta name="twitter:image" content="https://orthodox.sg/og-portal.jpg">
+<meta name="twitter:image:alt" content="{esc(IMG_ALT)}">
 <script type="application/ld+json">
-{json.dumps(ld, ensure_ascii=False, indent=2)}
+{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
