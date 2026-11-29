@@ -231,3 +231,14 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
   just above it.
 - Colours, fonts and layout come from the brand guideline; keep icons and the cross
   uncropped and avoid national/state symbols, per the guideline's conduct rules.
+
+## Update of 29 November 2026 — November donations (parish sheet as of 28 November 2026)
+
+- Given in November S$18,490.57 (weekly totals 8,596.85 + 2,729.61 + 2,259.11 + 4,905; donation boxes
+  S$2,035 of it) + October balance S$2,038.29 = **S$20,528.86** against the S$18,000 monthly need:
+  **November is covered, S$2,528.86 carries over to December**.
+- Strings are in the new `DON_NOV28` block of `russian-orthodox-church.html` (all 20 languages; it overrides
+  the 7 November `DON_NOV` block), plus the static Russian fallback text, the three figures
+  (S$18,000 / S$20,529 / S$2,529 carried over), both bars at 100%, and the appeal box marked `covered`
+  (gold dot instead of the orange alert dot). For December, start a `DON_DEC` block and drop `covered`
+  until the month is met again.
