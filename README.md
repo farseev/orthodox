@@ -61,6 +61,15 @@ The 18 existing language versions are hand-made and stay as they are. Further la
     Russian is machine-translated — please review); reused strings come from the parish page.
   - **To change the page or the list, edit `tools/portal/parishes.csv` or `portal_i18n.py` and run
     `python3 tools/portal/build_portal.py`** (needs `node`). Don't hand-edit `index.html`.
+- **Later the same day:** the home page now leads with the faith, not the directory. The hero is
+  "A home for Orthodox Christians across Asia"; its main buttons are the Divine Liturgy text, the Audio Bible
+  and Support the project (calendar, fasting and "Find a parish" are smaller links), followed by a short
+  "Support the project" band, the service texts, the Audio Bible, the meditation band, Confession &
+  Communion, and only then the parish directory and the giving section. The Singapore Russian parish is
+  listed like every other parish, its website being https://orthodox.sg/russian-orthodox-church.html.
+  The directory's country now also comes from the visitor's **IP address** (api.country.is, no key, only
+  the country is returned; cached for the browser session), after `?country=` and the visitor's own pick
+  and before the time zone; "Use my location" remains as an option.
 - **The parish's page is now `russian-orthodox-church.html`** (https://orthodox.sg/russian-orthodox-church.html):
   the former `index.html`, unchanged except its canonical URL, `og:url`, JSON-LD `url` and its own menu's
   "Support the parish" (`#donate`, its PayNow section). Everything below about donations, photos, `I18N`,

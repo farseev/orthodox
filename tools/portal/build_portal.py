@@ -10,6 +10,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 from portal_i18n import T
+from give_i18n import GIVE
+for _l in T:
+    T[_l]["pGiveTxt"] = GIVE[_l][1]
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 CSV = os.path.join(HERE, "parishes.csv")
@@ -63,9 +66,6 @@ for r in csv.DictReader(open(CSV, encoding="utf-8")):
     p = {"c": CC[r["Country"]], "n": r["Church / parish"], "city": r["City / area"], "mc": mc,
          "j": r["Jurisdiction / diocese"]}
     web = urls(r["Website"])
-    if r["Country"] == "Singapore" and r["Church / parish"].startswith("Church of the Dormition"):
-        p["own"] = "russian-orthodox-church.html"         # the parish's own page on this portal
-        web = []
     if web: p["web"] = web
     for k, col in (("fb", "Facebook"), ("ig", "Instagram"), ("x", "Other social (VK / Telegram)")):
         u = urls(r[col])
@@ -155,7 +155,7 @@ body = f'''<body>
 <header class="top">
   <div class="row">
     <a class="brand" href="#top">{CROSS}<span class="bt"><span class="ru">orthodox.sg</span><span class="en" data-k="pBrandS">{t("pBrandS")}</span></span></a>
-    <nav class="nav" aria-label="Site sections"><a href="#parishes" data-k="navPar">{t("navPar")}</a><a href="calendar.html" data-k="navCal">{t("navCal")}</a><a href="fasting.html" data-k="navFast">{t("navFast")}</a><a href="liturgy.html" data-k="navLit">{t("navLit")}</a><a href="blog/index.html" data-k="navBlog">{t("navBlog")}</a><a href="bible.html" data-k="navBible">{t("navBible")}</a><a class="navgive" href="#donate" data-k="pNavGive">{t("pNavGive")}</a></nav>
+    <nav class="nav" aria-label="Site sections"><a href="calendar.html" data-k="navCal">{t("navCal")}</a><a href="fasting.html" data-k="navFast">{t("navFast")}</a><a href="liturgy.html" data-k="navLit">{t("navLit")}</a><a href="blog/index.html" data-k="navBlog">{t("navBlog")}</a><a href="bible.html" data-k="navBible">{t("navBible")}</a><a href="#parishes" data-k="navPar">{t("navPar")}</a><a class="navgive" href="#donate" data-k="pNavGive">{t("pNavGive")}</a></nav>
     <div class="tools"><div class="langwrap">
       <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>
       {lang_select}
@@ -180,13 +180,46 @@ body = f'''<body>
     <h1 data-k="pHeroT">{t("pHeroT")}</h1>
     <p class="sub" data-k="pHeroS">{t("pHeroS")}</p>
     <div class="cta">
-      <a class="btn btn-gold" href="#parishes" data-k="pHeroCta">{t("pHeroCta")}</a>
-      <a class="btn btn-gold" href="calendar.html" data-k="heroCal">{t("heroCal")}</a>
-      <a class="btn btn-ghost" href="liturgy.html" data-k="heroLiturgy">{t("heroLiturgy")}</a>
+      <a class="btn btn-gold" href="liturgy.html" data-k="heroLiturgy">{t("heroLiturgy")}</a>
+      <a class="btn btn-gold" href="bible.html" data-k="navBible">{t("navBible")}</a>
+      <a class="btn btn-gold" href="#donate" data-k="pNavGive">{t("pNavGive")}</a>
+    </div>
+    <div class="reflinks">
+      <a class="btn btn-ghost" href="calendar.html" data-k="heroCal">{t("heroCal")}</a>
+      <a class="btn btn-ghost" href="fasting.html" data-k="heroFast">{t("heroFast")}</a>
+      <a class="btn btn-ghost" href="#parishes" data-k="pHeroCta">{t("pHeroCta")}</a>
     </div>
     <p class="quiet" data-k="pHeroQuiet">{t("pHeroQuiet")}</p>
   </div>
 </div>
+
+<!-- ============ SUPPORT THE PROJECT (early band) ============ -->
+<section class="give" id="give" aria-label="Support the project">
+  <div class="wrap">
+    <div class="row">
+      <p class="txt"><b data-k="pGiveTxt">{t("pGiveTxt")}</b></p>
+      <a class="act" href="#donate"><span data-k="pNavGive">{t("pNavGive")}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+{prayers}
+
+<hr>
+
+{bible}
+
+<hr>
+
+{depth}
+
+<hr>
+
+{sacr}
+
+<hr>
 
 <!-- ============ PARISH DIRECTORY (by country) ============ -->
 <section id="parishes">
@@ -206,21 +239,6 @@ body = f'''<body>
 
 <hr>
 
-{bible}
-
-<hr>
-
-{depth}
-
-<hr>
-
-{sacr}
-
-<hr>
-
-{prayers}
-
-<hr>
 
 <!-- ============ SUPPORT THE PROJECT (Stripe, SOMIN PTE LTD) ============ -->
 <section id="donate">
@@ -259,7 +277,7 @@ body = f'''<body>
 '''
 
 keys = set(re.findall(r'data-k="([^"]+)"', body)) | {"cat_liturgy", "cat_communion", "cat_short", "pTitle", "pParAuto", "pParGeo",
-        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pOwn", "pSize", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
+        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pSize", "pParIp", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
        | {k for k in T["en"] if k.startswith("mc_")}
 DICT = {}
 for l in LANGS:
@@ -337,7 +355,7 @@ function applyLang(lang){
       b.innerHTML='<span class="cn"></span><span class="cc"></span>'; b.querySelector(".cn").textContent=cname(cc); b.querySelector(".cc").textContent=counts[cc]||0;
       b.addEventListener("click",()=>{ country=cc; why="pick"; try{localStorage.setItem("portalCountry",cc);}catch(e){} render(); });
       bar.appendChild(b); });
-    const msg = why==="tz"? d.pParAuto : why==="geo"? d.pParGeo : why==="out"? d.pParOut : why==="geoerr"? d.pParGeoErr : d.pParDef;
+    const msg = why==="tz"? d.pParAuto : why==="ip"? d.pParIp : why==="geo"? d.pParGeo : why==="out"? d.pParOut : why==="geoerr"? d.pParGeoErr : d.pParDef;
     status.textContent = (why==="out"||why==="geoerr")? msg : msg.replace("{c}", cname(country));
     if(why!=="out" && why!=="geoerr") status.textContent += "  " + d.pParCount.replace("{n}", counts[country]||0);
     list.textContent="";
@@ -354,7 +372,6 @@ function applyLang(lang){
         const j=document.createElement("div"); j.className="dir-j"; j.textContent=p.j; c.appendChild(j);
         if(p.size){ const s=document.createElement("div"); s.className="dir-size"; s.textContent=d.pSize+": "+p.size; c.appendChild(s); }
         const ls=document.createElement("div"); ls.className="dir-links";
-        if(p.own) ls.appendChild(link(p.own+(document.documentElement.lang!=="en"?"?lang="+document.documentElement.lang:""), d.pOwn, "own"));
         (p.web||[]).forEach(u=>ls.appendChild(link(u, d.pWeb+" · "+host(u))));
         (p.fb||[]).forEach(u=>ls.appendChild(link(u,"Facebook")));
         (p.ig||[]).forEach(u=>ls.appendChild(link(u,"Instagram")));
@@ -375,7 +392,17 @@ function applyLang(lang){
   if(q && counts[q]) choose(q,"pick");
   else if(saved && counts[saved]) choose(saved,"pick");
   else { let tz=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
-         if(TZ[tz]) choose(TZ[tz],"tz"); else choose(null,"def"); }
+         if(TZ[tz]) choose(TZ[tz],"tz"); else choose(null,"def");
+         /* then the visitor's country from their IP address (country.is: free, no key, returns only the country) */
+         let ipc=null; try{ ipc=sessionStorage.getItem("ipCountry"); }catch(e){}
+         const useIp=cc=>{ if(why==="pick"||why==="geo"||!cc) return; choose(cc.toUpperCase(),"ip"); render(); };
+         if(ipc) useIp(ipc);
+         else if(window.fetch){
+           const ctl=window.AbortController? new AbortController() : null; if(ctl) setTimeout(()=>ctl.abort(),4000);
+           fetch("https://api.country.is/",{signal:ctl?ctl.signal:undefined,credentials:"omit",referrerPolicy:"no-referrer"})
+             .then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.country){ try{sessionStorage.setItem("ipCountry",j.country);}catch(e){} useIp(j.country); } })
+             .catch(()=>{});
+         } }
   const locBtn=document.getElementById("dirLoc");
   if(locBtn){
     if(!("geolocation" in navigator)) locBtn.hidden=true;
@@ -470,7 +497,7 @@ extra_css = '''<style id="portal">
 
 desc = T["en"]["pTitle"].split(" — ")[1] + ". " + T["en"]["pHeroS"]
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "orthodox.sg", "url": "https://orthodox.sg/",
-      "description": "Orthodox parishes in Singapore and South-East Asia: a directory by country, the church calendar, fasting guide and service texts in twenty languages.",
+      "description": "Orthodox Christianity in Asia: the Divine Liturgy and prayers, the Audio Bible, the church calendar and fasting guide, readings on the faith and a directory of Orthodox parishes, in twenty languages.",
       "inLanguage": LANGS, "publisher": {"@type": "Organization", "name": "SOMIN PTE LTD", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}
 
 head = f'''<!DOCTYPE html>

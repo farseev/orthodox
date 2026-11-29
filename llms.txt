@@ -1,9 +1,10 @@
-# orthodox.sg — Orthodox parishes in Singapore and South-East Asia
+# orthodox.sg — Orthodox Christianity in Asia
 
-> An independent portal of Orthodox Christianity in Singapore and South-East Asia: a directory of Orthodox
-> parishes by country (https://orthodox.sg/#parishes), the daily Orthodox calendar, the fasting rule, the
-> full text of the Divine Liturgy, the Audio Bible and a library of explanatory articles, in twenty
-> languages. It is run by SOMIN PTE LTD and belongs to no parish or diocese. All are welcome.
+> A home for Orthodox Christians across Asia: the full text of the Divine Liturgy and the prayers, the
+> Audio Bible, the daily Orthodox calendar and fasting rule, a library of explanatory articles on the
+> faith, and a directory of Orthodox parishes in South-East Asia by country
+> (https://orthodox.sg/#parishes), in twenty languages. It is run by SOMIN PTE LTD and belongs to no
+> parish or diocese. All are welcome.
 
 The Russian Orthodox parish of the Dormition of the Mother of God in Singapore has its own page on the
 portal: https://orthodox.sg/russian-orthodox-church.html — the section below describes that parish.
