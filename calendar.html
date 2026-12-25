@@ -614,7 +614,7 @@ for(const l in CROSSLINK_UI){ if(UI[l]) Object.assign(UI[l], CROSSLINK_UI[l]); }
 const CALENDAR_DATA = {};
 /* Calendar data lives in calendar-data/YYYY-MM.js (one file per month) and is loaded only for the
    month being viewed. To publish a new month, add its file — nothing in this page needs changing. */
-const CAL_DATA_VER = "20261108b";
+const CAL_DATA_VER = "20261226a";
 const calMonthState = {};
 function calAdd(o){ Object.assign(CALENDAR_DATA, o); }
 function loadCalMonth(m){
@@ -783,14 +783,21 @@ function fastingForDate(d){
     const entryTemple=Date.UTC(t>=Date.UTC(y,10,28)?y:y-1,11,4);
     if(t===entryTemple) return {key:"fish",season:"nativity_entry_temple"};
     if(t===Date.UTC(y,0,6)) return {key:"strict",season:"nativity"};
-    const stricterStart=new Date(Date.UTC(y,0,2)), stricterEnd=new Date(Date.UTC(y,0,5));
-    if(inRange(stricterStart,stricterEnd)){
-      if(t===Date.UTC(y,0,5)) return {key:"strict",season:"nativity"};
+    // Weekly pattern from azbyka.ru's "Календарь постов и трапез" (parish practice), checked
+    // 2026-12-26. 2-5 Jan: Sat/Sun oil, every other day without oil (Wed/Fri xerophagy).
+    if(inRange(new Date(Date.UTC(y,0,2)), new Date(Date.UTC(y,0,5)))){
+      return (dow===0||dow===6) ? {key:"light",season:"nativity"} : {key:"strict",season:"nativity"};
+    }
+    // 20 Dec - 1 Jan: Sat/Sun fish; Wed/Fri without oil; Mon/Tue/Thu with oil.
+    const dec20=Date.UTC(t>=Date.UTC(y,10,28)?y:y-1,11,20);
+    if(t>=dec20){
+      if(dow===0||dow===6) return {key:"fish",season:"nativity"};
+      if(dow===3||dow===5) return {key:"strict",season:"nativity"};
       return {key:"light",season:"nativity"};
     }
-    if(dow===0||dow===6) return {key:"fish",season:"nativity"};
-    if(dow===1||dow===3||dow===5) return {key:"strict",season:"nativity"};
-    return {key:"light",season:"nativity"};
+    // 28 Nov - 19 Dec: Wed/Fri with oil; all other days fish.
+    if(dow===3||dow===5) return {key:"light",season:"nativity"};
+    return {key:"fish",season:"nativity"};
   }
   // 9) Two fixed strict-fast days outside any multi-day season, observed regardless of weekday:
   //    Beheading of St. John the Baptist (29 Aug Julian = 11 Sep civil) and the Exaltation of the
