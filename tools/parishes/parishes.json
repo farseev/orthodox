@@ -1,0 +1,4842 @@
+[
+ {
+  "row": 0,
+  "slug": "singapore-dormition-theotokos",
+  "name": "Church of the Dormition of the Theotokos",
+  "country": "Singapore",
+  "city": "Singapore",
+  "area": "Singapore (Highland Rd)",
+  "jur": "sg",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "110 Highland road, 549190 Singapore",
+  "no_fixed": false,
+  "place_id": "ChIJVfuUHLIX2jERbV_RNyV5qUg",
+  "map_dest": "Church of the Dormition of the Theotokos, Singapore, Singapore",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Metropolitan Sergiy of Singapore and South-East Asia"
+   }
+  ],
+  "website": [
+   "https://orthodox.sg/russian-orthodox-church.html"
+  ],
+  "facebook": [
+   "https://www.facebook.com/RussianOrthodoxChurchSG"
+  ],
+  "instagram": [
+   "https://www.instagram.com/russian_orthodox_church_sg"
+  ],
+  "other": [],
+  "phone": "+6564622448",
+  "email": "roc.singapore@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "claimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://pravoslavie.ru/62047.html",
+    "label": "pravoslavie.ru"
+   }
+  ]
+ },
+ {
+  "row": 1,
+  "slug": "singapore-holy-resurrection",
+  "name": "Holy Resurrection Orthodox Cathedral",
+  "country": "Singapore",
+  "city": "Singapore",
+  "area": "Singapore (Highland Rd)",
+  "jur": "epsg",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "Catholic Archdiocesan Education Centre, 2 Highland Road, Singapore 549102",
+  "no_fixed": false,
+  "place_id": "ChIJe8YLoa8X2jERiWmfFBiXLS0",
+  "map_dest": "Holy Resurrection Orthodox Cathedral, Singapore, Singapore",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://orthodoxchurch.sg",
+   "https://omsgsa.org"
+  ],
+  "facebook": [
+   "https://www.facebook.com/groups/HROCSingapore"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "cathedral@omsgsa.org",
+  "services": [
+   {
+    "when": "sun",
+    "time": "09:30",
+    "svc": "matins"
+   },
+   {
+    "when": "sun",
+    "time": "10:30",
+    "svc": "liturgy"
+   }
+  ],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "meets_at",
+    "p": {
+     "venue": "Catholic Archdiocesan Education Centre"
+    }
+   },
+   {
+    "k": "cathedral_of",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://orthodoxchurch.sg",
+    "label": "Holy Resurrection Orthodox Cathedral, Singapore"
+   },
+   {
+    "url": "https://omsgsa.org/parishes-singapore",
+    "label": "Orthodox Metropolitanate of Singapore and South Asia: parishes in Singapore"
+   }
+  ]
+ },
+ {
+  "row": 2,
+  "slug": "singapore-armenian-apostolic-gregory-illuminator",
+  "name": "Armenian Apostolic Church of St Gregory the Illuminator",
+  "country": "Singapore",
+  "city": "Singapore",
+  "area": "Singapore (Hill St)",
+  "jur": "arm",
+  "mother": "arm",
+  "trad": "OO",
+  "address": "60 Hill Street, Singapore 179366",
+  "no_fixed": false,
+  "place_id": "ChIJqc0-Q6EZ2jERbzBEE3qq6p0",
+  "map_dest": "Armenian Apostolic Church of St Gregory the Illuminator, Singapore, Singapore",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "consecrated",
+    "p": {
+     "year": "1836"
+    }
+   },
+   {
+    "k": "oldest_sg",
+    "p": {}
+   },
+   {
+    "k": "monument",
+    "p": {
+     "year": "1973"
+    }
+   },
+   {
+    "k": "hosts_oo",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Armenian_Church,_Singapore",
+    "label": "Wikipedia: Armenian Church, Singapore"
+   },
+   {
+    "url": "https://coptic.org.au/st-mark-church-singapore/",
+    "label": "Coptic Orthodox Diocese of Sydney: St Mark Church, Singapore"
+   }
+  ]
+ },
+ {
+  "row": 3,
+  "slug": "singapore-st-thomas-syrian",
+  "name": "St Thomas Orthodox Syrian Cathedral (STOSC)",
+  "country": "Singapore",
+  "city": "Singapore",
+  "area": "Singapore (Yio Chu Kang Rd)",
+  "jur": "moscap",
+  "mother": "mosc",
+  "trad": "OO",
+  "address": "650 Yio Chu Kang Road, Singapore 787075",
+  "no_fixed": false,
+  "place_id": "ChIJz2T82ccW2jERmYHUIUsuuvs",
+  "map_dest": "St Thomas Orthodox Syrian Cathedral (STOSC), Singapore, Singapore",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "vicar",
+    "name": "Fr Joby George"
+   }
+  ],
+  "website": [
+   "https://stosc.com"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+65 8182 1682",
+  "email": "",
+  "services": [
+   {
+    "when": "sat",
+    "time": "18:30",
+    "svc": "evening_prayer"
+   },
+   {
+    "when": "sun",
+    "time": "07:45",
+    "svc": "morning_prayer"
+   },
+   {
+    "when": "sun",
+    "time": "08:45",
+    "svc": "qurbana"
+   }
+  ],
+  "schedule_url": "",
+  "langs": [
+   "ml",
+   "en"
+  ],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://stosc.com",
+    "label": "St Thomas Orthodox Syrian Cathedral, Singapore"
+   }
+  ]
+ },
+ {
+  "row": 4,
+  "slug": "singapore-st-marys-jacobite-syrian",
+  "name": "St Mary's Jacobite Syrian Cathedral",
+  "country": "Singapore",
+  "city": "Singapore",
+  "area": "Singapore",
+  "jur": "jacob",
+  "mother": "syr",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJE7yI36gT2jERTfctoT6tYyU",
+  "map_dest": "St Mary's Jacobite Syrian Cathedral, Singapore, Singapore",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://groups.google.com",
+    "label": "groups.google.com"
+   },
+   {
+    "url": "https://jacobitechurchmelbourne.org",
+    "label": "jacobitechurchmelbourne.org"
+   }
+  ]
+ },
+ {
+  "row": 5,
+  "slug": "singapore-st-mark-coptic",
+  "name": "St Mark Coptic Orthodox Church",
+  "country": "Singapore",
+  "city": "Singapore",
+  "area": "Singapore (Hill St)",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "60 Hill Street, Singapore 179366 (Armenian Church of St Gregory the Illuminator)",
+  "no_fixed": false,
+  "place_id": "ChIJqc0-Q6EZ2jERbzBEE3qq6p0",
+  "map_dest": "St Mark Coptic Orthodox Church, Singapore, Singapore",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://copticchurch.sg"
+  ],
+  "facebook": [
+   "https://www.facebook.com/CopticOrthodoxDioceseOfSydney"
+  ],
+  "instagram": [
+   "https://www.instagram.com/sydneycopts"
+  ],
+  "other": [],
+  "phone": "",
+  "email": "info@copticchurch.sg",
+  "services": [
+   {
+    "when": "selected_sun",
+    "time": "09:00",
+    "svc": "matins_liturgy"
+   }
+  ],
+  "schedule_url": "https://copticchurch.sg/liturgy-meeting-times-of-the-coptic-church-singapore.html",
+  "langs": [],
+  "facts": [
+   {
+    "k": "meets_at",
+    "p": {
+     "venue": "Armenian Church of St Gregory the Illuminator"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://copticchurch.sg/liturgy-meeting-times-of-the-coptic-church-singapore.html",
+    "label": "St Mark Coptic Orthodox Church, Singapore: service times"
+   },
+   {
+    "url": "https://coptic.org.au/st-mark-church-singapore/",
+    "label": "Coptic Orthodox Diocese of Sydney: St Mark Church, Singapore"
+   }
+  ]
+ },
+ {
+  "row": 6,
+  "slug": "kuala-lumpur-archangel-michael",
+  "name": "Church of the Archangel Michael",
+  "country": "Malaysia",
+  "city": "Kuala Lumpur",
+  "area": "Kuala Lumpur (Jalan Ampang)",
+  "jur": "sg",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "5, Lorong Damai 6, off Jalan Ampang , Kuala Lumpur 55000, Malaysia",
+  "no_fixed": false,
+  "place_id": "ChIJTe4qRgA3zDERkiMTl_WbBx8",
+  "map_dest": "Church of the Archangel Michael, Kuala Lumpur, Malaysia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hegumen Pavel (Khokhlov)"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/RussianOrthodoxChurchKL"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "60169961323",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 7,
+  "slug": "johor-bahru-annunciation",
+  "name": "Parish of the Annunciation",
+  "country": "Malaysia",
+  "city": "Johor Bahru",
+  "area": "Johor Bahru",
+  "jur": "sg",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Johor Bahru, Johor, Malaysia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 8,
+  "slug": "penang-george-victory-bearer",
+  "name": "Parish of St George the Victory-bearer",
+  "country": "Malaysia",
+  "city": "Penang",
+  "area": "Penang",
+  "jur": "sg",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Penang, Malaysia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 9,
+  "slug": "lukut-andrew-first-called",
+  "name": "Parish of St Andrew the First-Called",
+  "country": "Malaysia",
+  "city": "Lukut",
+  "area": "Lukut (Negeri Sembilan)",
+  "jur": "sg",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Lukut, Negeri Sembilan, Malaysia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 10,
+  "slug": "kuala-lumpur-mary-theotokos",
+  "name": "Cathedral of St Mary the Theotokos (St Mary's Orthodox Syrian Cathedral)",
+  "country": "Malaysia",
+  "city": "Kuala Lumpur",
+  "area": "Kuala Lumpur (Brickfields)",
+  "jur": "moscap",
+  "mother": "mosc",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJmUyjopRJzDERZRbpN2zoh00",
+  "map_dest": "Cathedral of St Mary the Theotokos (St Mary's Orthodox Syrian Cathedral), Kuala Lumpur, Malaysia",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "first_outside_india",
+    "p": {
+     "year": "1956"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://orthodoxchurchmy.com",
+    "label": "orthodoxchurchmy.com"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Orthodox_Syrian_Church_in_Malaysia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 11,
+  "slug": "melaka-mary-mark-coptic",
+  "name": "St Mary & St Mark Coptic Orthodox Church",
+  "country": "Malaysia",
+  "city": "Melaka",
+  "area": "Melaka (Ayer Keroh)",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "44 Jalan Sri Rama, Taman Muzaffar Shah, Ayer Keroh, 75450 Melaka, Malaysia",
+  "no_fixed": false,
+  "place_id": "ChIJvV78z2Ll0TERbWFRY1yFh8c",
+  "map_dest": "St Mary & St Mark Coptic Orthodox Church, Melaka, Malaysia",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://coptic.org.au/st-mary-st-mark-church-malacca-malaysia/",
+   "https://coptic.org.au"
+  ],
+  "facebook": [
+   "https://www.facebook.com/CopticOrthodoxDioceseOfSydney"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://coptic.org.au/st-mary-st-mark-church-malacca-malaysia/",
+    "label": "Coptic Orthodox Diocese of Sydney: St Mary & St Mark Church, Malacca"
+   }
+  ]
+ },
+ {
+  "row": 12,
+  "slug": "kuala-lumpur-mary-archangel-michael-coptic",
+  "name": "St Mary & Archangel Michael Coptic Orthodox Church",
+  "country": "Malaysia",
+  "city": "Kuala Lumpur",
+  "area": "Kuala Lumpur",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJ7aj0KQA1zDERMvzP8j6NCKs",
+  "map_dest": "St Mary & Archangel Michael Coptic Orthodox Church, Kuala Lumpur, Malaysia",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://coptic.org.au"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Coptic_Orthodox_churches_in_Australia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 13,
+  "slug": "kota-kinabalu-coptic-community",
+  "name": "Coptic Orthodox community",
+  "country": "Malaysia",
+  "city": "Kota Kinabalu",
+  "area": "Kota Kinabalu (Sabah)",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJ1yyB1lBpOzIRoB0Wll35nQc",
+  "map_dest": "Coptic Orthodox community, Kota Kinabalu, Malaysia",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "new_community",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_in_Malaysia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 14,
+  "slug": "bekasi-vladimir",
+  "name": "St Vladimir Church (Archpastor's Metochion)",
+  "country": "Indonesia",
+  "city": "Bekasi",
+  "area": "Bekasi (W. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jalan Kampung Sawah Raya, Gg. Kenanga 2 no.90, Jatimurni, Pondok Melati, Kota Bekasi, Jawa Barat 17431",
+  "no_fixed": false,
+  "place_id": "ChIJ9zTNnd2SaS4R2G0HZ399KPc",
+  "map_dest": "St Vladimir Church (Archpastor's Metochion), Bekasi, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Metropolitan Sergiy of Singapore and South-East Asia"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/Stvladimirorthodox"
+  ],
+  "instagram": [
+   "https://www.instagram.com/st.vladimir_orthodox"
+  ],
+  "other": [],
+  "phone": "+62 81354491831",
+  "email": "exarchateasia@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://mospat.ru/en/news/90582",
+    "label": "mospat.ru"
+   }
+  ]
+ },
+ {
+  "row": 15,
+  "slug": "jakarta-thomas-apostle",
+  "name": "St Thomas the Apostle Church",
+  "country": "Indonesia",
+  "city": "Jakarta",
+  "area": "Jakarta (Kebayoran Baru)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. K.H. Moh. Syafii Hadzami No. 1, RT 02/RW 05, Kramat Pela, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12240, Indonesia",
+  "no_fixed": false,
+  "place_id": "ChIJt5k3E6TxaS4RUheSaq0LfHk",
+  "map_dest": "St Thomas the Apostle Church, Jakarta, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Boris Setyawan"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [
+   "https://www.instagram.com/st.thomas_orthodox"
+  ],
+  "other": [],
+  "phone": "",
+  "email": "stthomasorthodoxindonesia@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 16,
+  "slug": "surakarta-meeting-lord",
+  "name": "Parish of the Meeting of the Lord",
+  "country": "Indonesia",
+  "city": "Surakarta / Solo",
+  "area": "Surakarta / Solo (C. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Surakarta, Central Java, Indonesia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 17,
+  "slug": "bandung-orthodox-parish",
+  "name": "Orthodox parish",
+  "country": "Indonesia",
+  "city": "Bandung",
+  "area": "Bandung (W. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Bandung, West Java, Indonesia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 18,
+  "slug": "jayapura-athanasius-great",
+  "name": "Parish of St Athanasius the Great",
+  "country": "Indonesia",
+  "city": "Jayapura",
+  "area": "Jayapura (Papua)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Jayapura, Papua, Indonesia",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Gregory Muzendi"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 19,
+  "slug": "jayapura-nicholas-wonderworker",
+  "name": "Parish of St Nicholas the Wonderworker",
+  "country": "Indonesia",
+  "city": "Jayapura",
+  "area": "Jayapura (Papua)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Kampung Pokhouw 002/002 kamp wolker kelurahan Yabansai distrik Heram kota Jayapura Prov. Papua",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Kampung Pokhouw, Yabansai, Heram, Jayapura, Papua, Indonesia",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Chrysostom Gaspersz"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 8219-840-5784",
+  "email": "rollinggaspersz73@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 20,
+  "slug": "ungasan-sergius-radonezh",
+  "name": "Parish of St Sergius of Radonezh",
+  "country": "Indonesia",
+  "city": "Ungasan, Bali",
+  "area": "Ungasan, Bali",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. Goa Gong, Ungasan, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+  "no_fixed": false,
+  "place_id": "ChIJzem5W01D0i0RznO4hGZsC6Q",
+  "map_dest": "Parish of St Sergius of Radonezh, Ungasan, Bali, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Ilia Melnichenko"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/orthodoxbali"
+  ],
+  "instagram": [
+   "https://www.instagram.com/bali_church"
+  ],
+  "other": [],
+  "phone": "62 82 146 34 84 86",
+  "email": "priest.ilia@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 21,
+  "slug": "singaraja-nicholas-myra",
+  "name": "Parish of St Nicholas of Myra",
+  "country": "Indonesia",
+  "city": "Singaraja, Bali",
+  "area": "Singaraja, Bali",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Perumahan BTN Puri Sukasada blok A no.39, RT 05/ RW 05, Sukasada, Buleleng, Bali, Indonesia 81161",
+  "no_fixed": false,
+  "place_id": "ChIJ65aQCWeX0S0Rc2Cpcf4jwmM",
+  "map_dest": "Parish of St Nicholas of Myra, Singaraja, Bali, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Alexander Kobesi"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 362 27651",
+  "email": "stnikolasorthodox@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 22,
+  "slug": "medan-sergius-radonezh",
+  "name": "Parish of St Sergius of Radonezh",
+  "country": "Indonesia",
+  "city": "Medan",
+  "area": "Medan (N. Sumatra)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. Setia Budi Pasar 2. Kompleks Perumahan Taman Harapan Indah Blok A no 14, Medan, Sumatera Utara, Indonesia",
+  "no_fixed": false,
+  "place_id": "ChIJg692oE4vMTARRf0xhwcXVxA",
+  "map_dest": "Parish of St Sergius of Radonezh, Medan, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Constantine Gultom"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 811-639-814",
+  "email": "byckogultom@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 23,
+  "slug": "medan-benedict-nursia",
+  "name": "Parish of St Benedict of Nursia",
+  "country": "Indonesia",
+  "city": "Medan",
+  "area": "Medan (N. Sumatra)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. Sei Brantas no. 8G (Perumahan De Villa), Medan, Sumatera Utara, Indonesia",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Jl. Sei Brantas No. 8G, Medan, North Sumatra, Indonesia",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Ioann Arianto"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 822-9401-7114",
+  "email": "stbenediktusmedan@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 24,
+  "slug": "surabaya-jonah-manchuria",
+  "name": "Parish of St Jonah of Manchuria (Hankou)",
+  "country": "Indonesia",
+  "city": "Surabaya",
+  "area": "Surabaya (E. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. Sei Brantas Jl. Kertajaya Indah Timur XV Blok P118 No. 46A. Surabaya 60117, Provinsi Jawa Timur",
+  "no_fixed": false,
+  "place_id": "ChIJEx5mruf51y0R4JhUkMy26b4",
+  "map_dest": "Parish of St Jonah of Manchuria (Hankou), Surabaya, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Kirill Siswaja"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/GerejaOrthodoxStIonaSurabaya"
+  ],
+  "instagram": [
+   "https://www.instagram.com/orthodox_surabaya"
+  ],
+  "other": [],
+  "phone": "+62 822-5228-8988",
+  "email": "roc.st.iona.surabaya@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 25,
+  "slug": "gresik-seraphim-sarov",
+  "name": "Parish of St Seraphim of Sarov",
+  "country": "Indonesia",
+  "city": "Gresik",
+  "area": "Gresik (E. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. Sei Brantas Jl. Perumahan Kotadamai Taman Bunga Bugenvil V no. 10 Kedamean GRESIK 61175 JAWA TIMUR",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Perumahan Kota Damai, Kedamean, Gresik 61175, East Java, Indonesia",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Iriney Priyono"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 8123-297-6229",
+  "email": "irenaioswbp@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 26,
+  "slug": "boyolali-basil-great",
+  "name": "Parish of St Basil the Great",
+  "country": "Indonesia",
+  "city": "Boyolali",
+  "area": "Boyolali (C. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl. Sei Brantas Jl.Wonokerti No. 884 Rt 019 Rw 006 Kel/Desa Pelem, Kecamatan Simo, Boyolali, Jawa Tengah",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Jl. Wonokerti No. 884, Pelem, Simo, Boyolali, Central Java, Indonesia",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Barnabas van Basten"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/groups/250639806791017"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 8132-530-8886",
+  "email": "Romo.barnabas.indonesia@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 27,
+  "slug": "malang-cosmas-aetolia",
+  "name": "Parish of St Cosmas of Aetolia",
+  "country": "Indonesia",
+  "city": "Malang",
+  "area": "Malang (E. Java)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Jl.Jl. Danau Maninjau Barat D3 No. A2 Sawojajar Kota Malang - Jawa Timur - Indonesia",
+  "no_fixed": false,
+  "place_id": "ChIJSU5s7V8p1i0R9XShIwJuP8U",
+  "map_dest": "Parish of St Cosmas of Aetolia, Malang, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Theodore Trianto"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/orthodoxmalang"
+  ],
+  "instagram": [
+   "https://www.instagram.com/gereja_orthodox_kota_malang"
+  ],
+  "other": [],
+  "phone": "+62 8214-444-3534",
+  "email": "gerejaorthodokskotamalang@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 28,
+  "slug": "tomohon-paraskeva",
+  "name": "Parish of St Paraskeva",
+  "country": "Indonesia",
+  "city": "Tomohon / N. Minahasa",
+  "area": "Tomohon / N. Minahasa (N. Sulawesi)",
+  "jur": "sgid",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "JPerumahan Mapanget Griya Indah 3. Blok A no.15. Desa Mapanget. Kecamatan Talawaan. Minahasa Utara. Sulawesi Utara",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Perumahan Mapanget Griya Indah 3, Mapanget, Talawaan, North Minahasa, North Sulawesi, Indonesia",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Moses Kristianto"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+62 8135-449-1831",
+  "email": "moses_kristian@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 29,
+  "slug": "medan-demetrios",
+  "name": "St Demetrios Orthodox Church",
+  "country": "Indonesia",
+  "city": "Medan",
+  "area": "Medan (N. Sumatra)",
+  "jur": "epid",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "Jl. Kapten Purba Gg. Gereja No. 1, Simalingkar, Medan, North Sumatra 20141, Indonesia",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Jl. Kapiten Purba, Simalingkar, Medan, North Sumatra, Indonesia",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "priest",
+    "name": "Fr Chrysostomos Manalu"
+   }
+  ],
+  "website": [
+   "https://omsgsa.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://omsgsa.org/parishes-indonesia",
+    "label": "Orthodox Metropolitanate of Singapore and South Asia: parishes in Indonesia"
+   },
+   {
+    "url": "https://orthodoxwiki.org/Metropolis_of_Singapore",
+    "label": "orthodoxwiki.org"
+   },
+   {
+    "url": "https://orthodoxianewsagency.gr",
+    "label": "orthodoxianewsagency.gr"
+   }
+  ]
+ },
+ {
+  "row": 30,
+  "slug": "deli-serdang-theotokos-monastery",
+  "name": "Theotokos Monastery & Aghia Sophia Educational Centre",
+  "country": "Indonesia",
+  "city": "Deli Serdang",
+  "area": "Deli Serdang (N. Sumatra)",
+  "jur": "epid",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Deli Serdang, North Sumatra, Indonesia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://omsgsa.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "monastery",
+    "p": {}
+   },
+   {
+    "k": "education_centre",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://orthodoxwiki.org/Metropolis_of_Singapore",
+    "label": "orthodoxwiki.org"
+   }
+  ]
+ },
+ {
+  "row": 31,
+  "slug": "sumbul-agios-ephraim",
+  "name": "Agios Ephraim Orthodox Church",
+  "country": "Indonesia",
+  "city": "Sumbul, Dairi",
+  "area": "Sumbul, Dairi (N. Sumatra)",
+  "jur": "epid",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "Sidikalang, North Sumatra, Indonesia",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Sumbul, Dairi, North Sumatra, Indonesia",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "priest",
+    "name": "Fr Lucas Tobing"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://omsgsa.org/parishes-indonesia",
+    "label": "Orthodox Metropolitanate of Singapore and South Asia: parishes in Indonesia"
+   },
+   {
+    "url": "https://orthodoxwiki.org/Metropolis_of_Singapore",
+    "label": "orthodoxwiki.org"
+   }
+  ]
+ },
+ {
+  "row": 32,
+  "slug": "tarutung-aghia-evdokia",
+  "name": "Aghia Evdokia Orthodox Church",
+  "country": "Indonesia",
+  "city": "Tarutung, N. Tapanuli",
+  "area": "Tarutung, N. Tapanuli (N. Sumatra)",
+  "jur": "epid",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "Hausada-sada, Tarutung, North Sumatra, Indonesia",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Tarutung, North Tapanuli, North Sumatra, Indonesia",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "priest",
+    "name": "Fr Chrysostomos Manalu"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://omsgsa.org/parishes-indonesia",
+    "label": "Orthodox Metropolitanate of Singapore and South Asia: parishes in Indonesia"
+   },
+   {
+    "url": "https://orthodoxwiki.org/Metropolis_of_Singapore",
+    "label": "orthodoxwiki.org"
+   }
+  ]
+ },
+ {
+  "row": 33,
+  "slug": "nias-island-martha",
+  "name": "St Martha Orthodox Church",
+  "country": "Indonesia",
+  "city": "Nias island",
+  "area": "Nias island",
+  "jur": "epid",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "Sirombu, Nias Island, North Sumatra, Indonesia",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Nias, North Sumatra, Indonesia",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "priest",
+    "name": "Fr Lucas Tobing"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://omsgsa.org/parishes-indonesia",
+    "label": "Orthodox Metropolitanate of Singapore and South Asia: parishes in Indonesia"
+   },
+   {
+    "url": "https://orthodoxmission.org.gr",
+    "label": "orthodoxmission.org.gr"
+   }
+  ]
+ },
+ {
+  "row": 34,
+  "slug": "east-jakarta-epiphany",
+  "name": "Holy Epiphany Orthodox Parish (Paroki Epifani Suci)",
+  "country": "Indonesia",
+  "city": "East Jakarta",
+  "area": "East Jakarta (Kalimalang)",
+  "jur": "epid",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "Jl. Meriam Blok D 109, Kodam Kalimalang, East Jakarta, Indonesia",
+  "no_fixed": false,
+  "place_id": "ChIJL_o4MuaNaS4RQSrKGLad-lU",
+  "map_dest": "Holy Epiphany Orthodox Parish (Paroki Epifani Suci), East Jakarta, Indonesia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "priest",
+    "name": "Fr Gabriel Rehatta"
+   },
+   {
+    "role": "priest",
+    "name": "Fr Prochoros Rhinos"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://omsgsa.org/parishes-indonesia",
+    "label": "Orthodox Metropolitanate of Singapore and South Asia: parishes in Indonesia"
+   },
+   {
+    "url": "https://kumparan.com",
+    "label": "kumparan.com"
+   }
+  ]
+ },
+ {
+  "row": 36,
+  "slug": "surakarta-trinity-gereja-indonesia",
+  "name": "Holy Trinity Church – Gereja Orthodox Indonesia (GOI)",
+  "country": "Indonesia",
+  "city": "Surakarta / Solo",
+  "area": "Surakarta / Solo (C. Java)",
+  "jur": "goc",
+  "mother": "goc",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJE0nwkRwVei4RmBgsxcy5G_8",
+  "map_dest": "Holy Trinity Church – Gereja Orthodox Indonesia (GOI), Surakarta / Solo, Indonesia",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://gerejaorthodox.id"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Indonesian_Orthodox_Church_",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 37,
+  "slug": "jakarta-mary-coptic",
+  "name": "St Mary Coptic Orthodox Church",
+  "country": "Indonesia",
+  "city": "Jakarta",
+  "area": "Jakarta",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Jakarta, Indonesia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "coptic_id_since",
+    "p": {
+     "year": "2014"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_in_Asia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 38,
+  "slug": "surabaya-mark-virgin-mary-coptic",
+  "name": "St Mark & Virgin Mary Coptic Orthodox Church",
+  "country": "Indonesia",
+  "city": "Surabaya",
+  "area": "Surabaya",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Surabaya, East Java, Indonesia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "coptic_id_since",
+    "p": {
+     "year": "2014"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_in_Asia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 39,
+  "slug": "malang-archangel-michael-moses-black-coptic",
+  "name": "Archangel Michael & St Moses the Black Coptic Church",
+  "country": "Indonesia",
+  "city": "Malang",
+  "area": "Malang",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Malang, East Java, Indonesia",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "coptic_id_since",
+    "p": {
+     "year": "2014"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_in_Asia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 40,
+  "slug": "bangkok-nicholas",
+  "name": "St Nicholas Cathedral",
+  "country": "Thailand",
+  "city": "Bangkok",
+  "area": "Bangkok (Sukhumvit 101/1)",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "26-28, Soi Wachiratham Sathit 36, Sukhumvit Soi 101/1 Bangchak, Phrakanong, Bangkok 10260, Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJc5KP3v1fHTERXd1xuMgcYbk",
+  "map_dest": "St Nicholas Cathedral, Bangkok, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Archimandrite Oleg (Cherepanin)"
+   }
+  ],
+  "website": [
+   "https://dioceseofthailand.org"
+  ],
+  "facebook": [
+   "https://www.facebook.com/dioceseofthailand"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+66 99-326-87-80",
+  "email": "tcherepanine@hotmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://dioceseofthailand.org",
+    "label": "dioceseofthailand.org"
+   }
+  ]
+ },
+ {
+  "row": 41,
+  "slug": "pattaya-all-saints",
+  "name": "All Saints Church",
+  "country": "Thailand",
+  "city": "Pattaya",
+  "area": "Pattaya (Naklua)",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "275/82 Moo 5, Soi 16, Naklua Rd., Tambon Naklua, Banglamung District, Chonburi Province 20150 Kingdom of Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJlaKVKuC9AjERxLcmAyvef2g",
+  "map_dest": "All Saints Church, Pattaya, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Archpriest Daniel Wanna"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/orthodox2014"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "085-879-03-29",
+  "email": "michel@ilvestour.co.th",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 42,
+  "slug": "pattaya-protection-mother-god",
+  "name": "Church of the Protection of the Mother of God",
+  "country": "Thailand",
+  "city": "Pattaya",
+  "area": "Pattaya (Huai Yai)",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "105/126 Moo 11, Huiyai road, Pattaya Banglamung District, Chonburi, 20150 Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJ782etv-SAjERTgbNqbpyIJY",
+  "map_dest": "Church of the Protection of the Mother of God, Pattaya, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Mikhail Ilyin"
+   }
+  ],
+  "website": [
+   "https://khram-pokrova.blogspot.com"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+66 81-862-71-91",
+  "email": "michelijlin@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 43,
+  "slug": "phuket-life-giving-trinity",
+  "name": "Holy Life-Giving Trinity Church",
+  "country": "Thailand",
+  "city": "Phuket",
+  "area": "Phuket (Thalang)",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "121 Moo 7, Nanai Soi 8, Thepkasattri, Thalang, Phuket 83110, Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJCYWvDNE3UDARcmy1cZS0LdQ",
+  "map_dest": "Holy Life-Giving Trinity Church, Phuket, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Bychkov"
+   }
+  ],
+  "website": [
+   "https://phuket.ortox.ru"
+  ],
+  "facebook": [
+   "https://www.facebook.com/orthodox.phuket"
+  ],
+  "instagram": [
+   "https://www.instagram.com/orthodox_phuket"
+  ],
+  "other": [],
+  "phone": "+66 88-839-79-36",
+  "email": "phuketorthodox@gmail.com",
+  "services": [
+   {
+    "when": "sat",
+    "time": "17:00",
+    "svc": "evening_service"
+   },
+   {
+    "when": "sun",
+    "time": "08:00",
+    "svc": "hours_liturgy"
+   }
+  ],
+  "schedule_url": "https://phuket.ortox.ru/schedule/",
+  "langs": [],
+  "facts": [
+   {
+    "k": "open_daily",
+    "p": {
+     "from": "08:00",
+     "to": "20:00"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://phuket.ortox.ru/schedule/",
+    "label": "Holy Trinity Church, Phuket: service schedule"
+   },
+   {
+    "url": "https://phuket.ortox.ru/contact/",
+    "label": "Holy Trinity Church, Phuket: address"
+   },
+   {
+    "url": "https://asianews.it",
+    "label": "asianews.it"
+   }
+  ]
+ },
+ {
+  "row": 44,
+  "slug": "koh-samui-ascension",
+  "name": "Church of the Holy Ascension",
+  "country": "Thailand",
+  "city": "Koh Samui",
+  "area": "Koh Samui",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "127/245 Moo 3 Maret, Koh Samui, Suratthani, 84000 Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJIevTtlLyVDARiNhw7Bqq41w",
+  "map_dest": "Church of the Holy Ascension, Koh Samui, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Andrey Ivashchenko"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/groups/samuichurch"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+66-99-330-29-05",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 45,
+  "slug": "koh-phangan-seraphim-sarov",
+  "name": "Church of St Seraphim of Sarov",
+  "country": "Thailand",
+  "city": "Koh Phangan",
+  "area": "Koh Phangan",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "45/35 , Moo 2, Tambon Koh Phangan, Amphoe Koh Phangan, Surat Thani Province, Thailand 84280",
+  "no_fixed": false,
+  "place_id": "ChIJUw6sVND9VDARgF07ZzOYyxQ",
+  "map_dest": "Church of St Seraphim of Sarov, Koh Phangan, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Seraphim (Vasiliev)"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/groups/1396458200379242"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+66-94-356-92-89",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 46,
+  "slug": "koh-chang-sergius-radonezh",
+  "name": "Church of St Sergius of Radonezh",
+  "country": "Thailand",
+  "city": "Koh Chang",
+  "area": "Koh Chang (Trat)",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Klong Son 42/8 Moo 3, Koh Chang, Trat, 23170, Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJU8vGDO0SBDERPY3H28VAhTg",
+  "map_dest": "Church of St Sergius of Radonezh, Koh Chang, Thailand",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://hramkochang.pravorg.ru"
+  ],
+  "facebook": [
+   "https://www.facebook.com/church.kohchang"
+  ],
+  "instagram": [],
+  "other": [
+   "https://vk.com/hramkochang"
+  ],
+  "phone": "+66-82-259-60-80",
+  "email": "",
+  "services": [
+   {
+    "when": "daily",
+    "time": "08:00",
+    "svc": "morning_rule"
+   },
+   {
+    "when": "daily",
+    "time": "19:45",
+    "svc": "evening_rule"
+   }
+  ],
+  "schedule_url": "https://hramkochang.pravorg.ru/raspisanie-bogosluzhenij/",
+  "langs": [],
+  "facts": [
+   {
+    "k": "open_daily",
+    "p": {
+     "from": "08:00",
+     "to": "20:00"
+    }
+   },
+   {
+    "k": "consecrated",
+    "p": {
+     "year": "2015"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://hramkochang.pravorg.ru/raspisanie-bogosluzhenij/",
+    "label": "Church of St Sergius of Radonezh, Koh Chang: schedule"
+   }
+  ]
+ },
+ {
+  "row": 47,
+  "slug": "hua-hin-royal-passion-bearers",
+  "name": "Church of the Holy Royal Passion-Bearers",
+  "country": "Thailand",
+  "city": "Hua Hin",
+  "area": "Hua Hin",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "64/172, Alley Nong Kae, soi 102, Hua Hin, Prachuap Khirikan, 77110 Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJu9uwza6r_TARWRm4Ipy9Q8o",
+  "map_dest": "Church of the Holy Royal Passion-Bearers, Hua Hin, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Alexander (Vashchenko)"
+   }
+  ],
+  "website": [
+   "https://huahin.cerkov.ru"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+66 62-629-4707",
+  "email": "aleck.vashencko1983@yandex.ru",
+  "services": [
+   {
+    "when": "eve_sun_feast",
+    "time": "17:00",
+    "svc": "evening_service"
+   },
+   {
+    "when": "sun_feast",
+    "time": "09:00",
+    "svc": "hours_liturgy"
+   }
+  ],
+  "schedule_url": "https://huahin.cerkov.ru/raspisanie-bogosluzhenij/",
+  "langs": [],
+  "facts": [
+   {
+    "k": "open_daily",
+    "p": {
+     "from": "08:00",
+     "to": "20:00"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://huahin.cerkov.ru/raspisanie-bogosluzhenij/",
+    "label": "Church of the Holy Royal Passion-Bearers, Hua Hin: schedule and contacts"
+   }
+  ]
+ },
+ {
+  "row": 48,
+  "slug": "chiang-mai-vladimir",
+  "name": "Church of St Vladimir",
+  "country": "Thailand",
+  "city": "Chiang Mai",
+  "area": "Chiang Mai",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Srichadon Road 4. Subdistrict Chang-klan. Chiangmai, Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJvVH6uw4w2jAR8KsAz9Baufk",
+  "map_dest": "Church of St Vladimir, Chiang Mai, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Pavel Srisumoro"
+   }
+  ],
+  "website": [
+   "https://hramchiangmai.pravorg.ru"
+  ],
+  "facebook": [
+   "https://www.facebook.com/groups/St.VladimirorhodoxchurchChiangmai"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "0657757779",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 49,
+  "slug": "ratchaburi-dormition-monastery",
+  "name": "Dormition Monastery",
+  "country": "Thailand",
+  "city": "Ratchaburi",
+  "area": "Ratchaburi",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "111 Moo 3 Tamboon Angtong Ampae Muang, Ratchaburi",
+  "no_fixed": false,
+  "place_id": "ChIJ_____5Mu4zARe0wMN33xgek",
+  "map_dest": "Dormition Monastery, Ratchaburi, Thailand",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Archimandrite Oleg (Cherepanin)"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+66-81-732-50-21",
+  "email": "tcherepanine@hotmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "monastery",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 50,
+  "slug": "bangkok-mark-george-coptic",
+  "name": "St Mark & St George Coptic Orthodox Church",
+  "country": "Thailand",
+  "city": "Bangkok",
+  "area": "Bangkok (Bangkapi)",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "262 Ladprao Soi 107, Ladprao Road, Bangkapi, Bangkok, Thailand",
+  "no_fixed": false,
+  "place_id": "ChIJL_NM0x1iHTERtBfVwG9dIkY",
+  "map_dest": "St Mark & St George Coptic Orthodox Church, Bangkok, Thailand",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://coptic.org.au/st-mark-st-george-church-bangkok-thailand/",
+   "https://coptic.org.au"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+66 2731 1400",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://coptic.org.au/st-mark-st-george-church-bangkok-thailand/",
+    "label": "Coptic Orthodox Diocese of Sydney: St Mark & St George Church, Bangkok"
+   }
+  ]
+ },
+ {
+  "row": 51,
+  "slug": "sangkhlaburi-james-apostle-orphanage",
+  "name": "St James the Apostle Orphanage (Coptic mission)",
+  "country": "Thailand",
+  "city": "Sangkhlaburi",
+  "area": "Sangkhlaburi (Kanchanaburi)",
+  "jur": "coptsyd",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJZXSTQYZm5jAR_4-sAnGpdKE",
+  "map_dest": "St James the Apostle Orphanage (Coptic mission), Sangkhlaburi, Thailand",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "orphanage",
+    "p": {}
+   },
+   {
+    "k": "mission",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Coptic_Orthodox_churches_in_Australia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 52,
+  "slug": "phnom-penh-george-victory-bearer",
+  "name": "St George the Victory-bearer Church",
+  "country": "Cambodia",
+  "city": "Phnom Penh",
+  "area": "Phnom Penh (Sen Sok)",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "3006, Phlauv Lum, Phum Roung Chakr, Sangkat Phnom Penh Thmey, Khan Sen Sok, Pnom Penh, Kindom of Cambodia, 12104",
+  "no_fixed": false,
+  "place_id": "ChIJo6JN_uxRCTER6-1tUtujL6A",
+  "map_dest": "St George the Victory-bearer Church, Phnom Penh, Cambodia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Postnikov"
+   }
+  ],
+  "website": [
+   "https://orthodoxchurchcambodia.org"
+  ],
+  "facebook": [],
+  "instagram": [
+   "https://www.instagram.com/orthodoxphnompenh"
+  ],
+  "other": [
+   "https://vk.com/orthodoxcambodia"
+  ],
+  "phone": "(855)18-550-7979",
+  "email": "priestromanpostnikov@yandex.ru",
+  "services": [
+   {
+    "when": "sun_feast",
+    "time": "09:00",
+    "svc": "liturgy"
+   }
+  ],
+  "schedule_url": "https://orthodoxchurchcambodia.org/schedule-of-divine-services-eng/",
+  "langs": [
+   "cu",
+   "en",
+   "km"
+  ],
+  "facts": [
+   {
+    "k": "open_daily",
+    "p": {
+     "from": "07:00",
+     "to": "19:00"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://orthodoxchurchcambodia.org/schedule-of-divine-services-eng/",
+    "label": "Russian Orthodox Church in Cambodia: schedule of divine services"
+   }
+  ]
+ },
+ {
+  "row": 53,
+  "slug": "sihanoukville-panteleimon",
+  "name": "St Panteleimon Church",
+  "country": "Cambodia",
+  "city": "Sihanoukville",
+  "area": "Sihanoukville",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "leimon, Phum 3, Sangkat 3, Sihanoukville, Kingdom of Cambodia",
+  "no_fixed": false,
+  "place_id": "ChIJXTAD5K3hBzERufgY4sxLgng",
+  "map_dest": "St Panteleimon Church, Sihanoukville, Cambodia",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Postnikov"
+   }
+  ],
+  "website": [
+   "https://orthodoxchurchcambodia.org"
+  ],
+  "facebook": [],
+  "instagram": [
+   "https://www.instagram.com/church_sihanoukville_cambodia"
+  ],
+  "other": [
+   "https://vk.com/orthodoxcambodia"
+  ],
+  "phone": "(855)18-550-7979",
+  "email": "priestromanpostnikov@yandex.ru",
+  "services": [
+   {
+    "when": "sun_feast",
+    "time": "09:00",
+    "svc": "liturgy"
+   }
+  ],
+  "schedule_url": "https://orthodoxchurchcambodia.org/schedule-of-divine-services-eng/",
+  "langs": [
+   "cu",
+   "km"
+  ],
+  "facts": [
+   {
+    "k": "open_daily",
+    "p": {
+     "from": "07:00",
+     "to": "20:00"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://orthodoxchurchcambodia.org/schedule-of-divine-services-eng/",
+    "label": "Russian Orthodox Church in Cambodia: schedule of divine services"
+   }
+  ]
+ },
+ {
+  "row": 54,
+  "slug": "vientiane-alexander-nevsky",
+  "name": "St Alexander Nevsky Church (house church)",
+  "country": "Laos",
+  "city": "Vientiane",
+  "area": "Vientiane",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJ81QB6JZnJDERENf31zTGk20",
+  "map_dest": "St Alexander Nevsky Church (house church), Vientiane, Laos",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://dioceseofthailand.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "house_church",
+    "p": {}
+   },
+   {
+    "k": "founded",
+    "p": {
+     "year": "2024"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://dioceseofthailand.org",
+    "label": "Diocese of Thailand (Moscow Patriarchate)"
+   },
+   {
+    "url": "https://mospat.ru/en/news/93773",
+    "label": "mospat.ru"
+   },
+   {
+    "url": "https://exarchate.asia",
+    "label": "exarchate.asia"
+   }
+  ]
+ },
+ {
+  "row": 55,
+  "slug": "yangon-transfiguration-lord",
+  "name": "Parish of the Transfiguration of the Lord",
+  "country": "Myanmar",
+  "city": "Yangon",
+  "area": "Yangon",
+  "jur": "th",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJVXd2GQDtwTARl-jnO3bAaeo",
+  "map_dest": "Parish of the Transfiguration of the Lord, Yangon, Myanmar",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://dioceseofthailand.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "registered",
+    "p": {
+     "year": "2025"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://dioceseofthailand.org",
+    "label": "Diocese of Thailand (Moscow Patriarchate)"
+   },
+   {
+    "url": "https://mospat.ru/en/news/92898",
+    "label": "mospat.ru"
+   },
+   {
+    "url": "https://gorthodox.com",
+    "label": "gorthodox.com"
+   }
+  ]
+ },
+ {
+  "row": 56,
+  "slug": "yangon-armenian-apostolic-john-baptist",
+  "name": "Armenian Apostolic Church of St John the Baptist",
+  "country": "Myanmar",
+  "city": "Yangon",
+  "area": "Yangon (Bo Aung Kyaw St)",
+  "jur": "armetch",
+  "mother": "arm",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJj925uGLswTARkq7Uc-yovyg",
+  "map_dest": "Armenian Apostolic Church of St John the Baptist, Yangon, Myanmar",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "oldest_yangon",
+    "p": {
+     "year": "1862"
+    }
+   },
+   {
+    "k": "visiting_clergy",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://panarmenian.net",
+    "label": "panarmenian.net"
+   },
+   {
+    "url": "https://firstthings.com",
+    "label": "firstthings.com"
+   }
+  ]
+ },
+ {
+  "row": 57,
+  "slug": "vung-tau-kazan-icon-mother-god",
+  "name": "Church of the Kazan Icon of the Mother of God",
+  "country": "Vietnam",
+  "city": "Vung Tau",
+  "area": "Vung Tau",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Ву2 Nguyen Thai Hoc, Ward 7, Vung Tau City, Ba Ria Vung Tau",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "2 Nguyễn Thái Học, Phường 7, Vũng Tàu, Vietnam",
+  "map_precision": "address",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Eugeniy Tsukalo"
+   }
+  ],
+  "website": [
+   "https://phvieparchy.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+7(926) 553-37-56",
+  "email": "evrua@mail.ru",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_in_Vietnam",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 58,
+  "slug": "ho-chi-minh-city-protection-mother-god",
+  "name": "Parish of the Protection (Intercession) of the Mother of God",
+  "country": "Vietnam",
+  "city": "Ho Chi Minh City",
+  "area": "Ho Chi Minh City",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJVdMvbgAndTERuMhKqtG2fqk",
+  "map_dest": "Parish of the Protection (Intercession) of the Mother of God, Ho Chi Minh City, Vietnam",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Eugeniy Tsukalo"
+   }
+  ],
+  "website": [
+   "https://phvieparchy.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+7(926) 553-37-56",
+  "email": "evrua@mail.ru",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 59,
+  "slug": "hanoi-xenia-petersburg",
+  "name": "Parish of St Xenia of St Petersburg",
+  "country": "Vietnam",
+  "city": "Hanoi",
+  "area": "Hanoi",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJjwNzeQBVNDER6GsELGD-WXE",
+  "map_dest": "Parish of St Xenia of St Petersburg, Hanoi, Vietnam",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Eugeniy Tsukalo"
+   }
+  ],
+  "website": [
+   "https://phvieparchy.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+7(926) 553-37-56",
+  "email": "evrua@mail.ru",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 60,
+  "slug": "nha-trang-nicholas-wonderworker",
+  "name": "Parish of St Nicholas the Wonderworker",
+  "country": "Vietnam",
+  "city": "Nha Trang",
+  "area": "Nha Trang",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJ5aaD6fldcDERRiVcBz57X6I",
+  "map_dest": "Parish of St Nicholas the Wonderworker, Nha Trang, Vietnam",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://phvieparchy.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "founded",
+    "p": {
+     "year": "2024"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://phvieparchy.org",
+    "label": "Diocese of the Philippines and Vietnam (Moscow Patriarchate)"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_in_Vietnam",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 61,
+  "slug": "tagaytay-christ-saviour",
+  "name": "Christ the Saviour Cathedral",
+  "country": "Philippines",
+  "city": "Tagaytay",
+  "area": "Tagaytay (Cavite)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Brgy. Patutong Malaki South, Mendez-Tagaytay Road 4120 Tagaytay City, Philippines",
+  "no_fixed": false,
+  "place_id": "ChIJ4QToSH53vTMRJ0HA_l-IS5A",
+  "map_dest": "Christ the Saviour Cathedral, Tagaytay, Philippines",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest David Grubbs"
+   }
+  ],
+  "website": [
+   "https://philippines.orthodox-asia.com",
+   "https://phvieparchy.org"
+  ],
+  "facebook": [
+   "https://www.facebook.com/ChristTheSaviourTagaytay"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-942-805-2371",
+  "email": "info@orthodox-asia.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   },
+   {
+    "url": "https://phvieparchy.org",
+    "label": "phvieparchy.org"
+   },
+   {
+    "url": "https://orthochristian.com/178021.html",
+    "label": "orthochristian.com"
+   }
+  ]
+ },
+ {
+  "row": 62,
+  "slug": "paranaque-iveron-icon-mother-god",
+  "name": "Parish of the Iveron Icon of the Mother of God",
+  "country": "Philippines",
+  "city": "Parañaque / Manila",
+  "area": "Parañaque / Manila",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Manila, 35 Guam, Paranaque 1711",
+  "no_fixed": false,
+  "place_id": "ChIJTVnfOv7OlzMRutOPMYczHZ0",
+  "map_dest": "Parish of the Iveron Icon of the Mother of God, Parañaque / Manila, Philippines",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Alexei (Lapshin)"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-956-543-2350",
+  "email": "alex.svl@bk.ru",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 63,
+  "slug": "cebu-nicholas-wonderworker",
+  "name": "Parish of St Nicholas the Wonderworker",
+  "country": "Philippines",
+  "city": "Cebu",
+  "area": "Cebu",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "Cebu City, Cebu, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Alexei (Lapshin) / Priest David Grubbs"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-956-543-2350",
+  "email": "info@orthodox-asia.com / alex.svl@bk.ru",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 64,
+  "slug": "boracay-trinity",
+  "name": "Parish of the Holy Trinity",
+  "country": "Philippines",
+  "city": "Boracay",
+  "area": "Boracay",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "Boracay, Malay, Aklan, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Alexei (Lapshin) / Priest David Grubbs"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-956-543-2350",
+  "email": "info@orthodox-asia.com / alex.svl@bk.ru",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 65,
+  "slug": "davao-city-blessed-matrona-moscow",
+  "name": "Parish of Blessed Matrona of Moscow",
+  "country": "Philippines",
+  "city": "Davao City",
+  "area": "Davao City",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Davao, 8 Voyager Street 8000",
+  "no_fixed": false,
+  "place_id": "ChIJlYo_Vgtt-TIRB0ZWyAnUgpk",
+  "map_dest": "Parish of Blessed Matrona of Moscow, Davao City, Philippines",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev)"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/orthodoxdavao"
+  ],
+  "instagram": [],
+  "other": [
+   "https://vk.com/public162377903"
+  ],
+  "phone": "+63-945-502-8231",
+  "email": "iamolev@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 66,
+  "slug": "general-santos-resurrection-christ",
+  "name": "Parish of the Resurrection of Christ",
+  "country": "Philippines",
+  "city": "General Santos",
+  "area": "General Santos (S. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "South Cotabato, General Santos, Villa Donia Consuelo",
+  "no_fixed": false,
+  "place_id": "ChIJHRdukuyf9zIRKXVe1FsllBA",
+  "map_dest": "Parish of the Resurrection of Christ, General Santos, Philippines",
+  "map_precision": "place",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/ROCmissionintheph"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 67,
+  "slug": "kinabalan-thomas-apostle",
+  "name": "Parish of St Thomas the Apostle",
+  "country": "Philippines",
+  "city": "Kinabalan",
+  "area": "Kinabalan (Davao del Sur)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Davao del Sur, Santa Maria, Kinabalan",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Kinabalan, Santa Maria, Davao Occidental, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-955-257-8905",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 68,
+  "slug": "kapehan-john-shanghai",
+  "name": "Parish of St John of Shanghai",
+  "country": "Philippines",
+  "city": "Kapehan",
+  "area": "Kapehan (Davao del Sur)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Davao del Sur, Santa Maria, Kapehan, Sitio Jassie 8011",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Kapehan, Santa Maria, Davao Occidental, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [
+   "https://www.facebook.com/StJohns.DavaoDelSur"
+  ],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-995-456-8317",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 69,
+  "slug": "kiblawan-archangel-michael",
+  "name": "Parish of the Archangel Michael",
+  "country": "Philippines",
+  "city": "Kiblawan",
+  "area": "Kiblawan (Davao del Sur)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Davao del Sur, Santa Maria, Kiblawan",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Kiblawan, Santa Maria, Davao Occidental, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-995-456-8317",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 70,
+  "slug": "talas-epiphany",
+  "name": "Church of the Epiphany",
+  "country": "Philippines",
+  "city": "Talas",
+  "area": "Talas (Davao del Sur)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Davao del Sur, Santa Maria, Talas",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Talas, Santa Maria, Davao Occidental, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-955-257-8905",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 71,
+  "slug": "mamakao-nativity-virgin",
+  "name": "Parish of the Nativity of the Virgin",
+  "country": "Philippines",
+  "city": "Mamakao",
+  "area": "Mamakao (Davao del Sur)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Davao del Sur, Santa Maria, Mamakao",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Mamakao, Santa Maria, Davao Occidental, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-995-456-8317",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 72,
+  "slug": "meocan-martyr-isidore",
+  "name": "Parish of the Martyr Isidore",
+  "country": "Philippines",
+  "city": "Meocan",
+  "area": "Meocan (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Meocan",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Meocan, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-906-828-1997",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 73,
+  "slug": "santo-nino-luke",
+  "name": "Parish of St Luke",
+  "country": "Philippines",
+  "city": "Santo Niño",
+  "area": "Santo Niño (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Santo Niño",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Santo Niño, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-906-828-1997",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 74,
+  "slug": "malibatuan-anne",
+  "name": "Parish of St Anne",
+  "country": "Philippines",
+  "city": "Malibatuan",
+  "area": "Malibatuan (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Malibatuan",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Malibatuan, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-906-828-1997",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 75,
+  "slug": "little-baguio-helena",
+  "name": "Parish of St Helena",
+  "country": "Philippines",
+  "city": "Little Baguio",
+  "area": "Little Baguio (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Little Baguio",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Little Baguio, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-906-828-1997",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 76,
+  "slug": "mahongok-archangel-michael",
+  "name": "Parish of the Archangel Michael",
+  "country": "Philippines",
+  "city": "Mahongok",
+  "area": "Mahongok (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Mahongok",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Mahongok, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-906-828-1997",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 77,
+  "slug": "makalangot-seraphim-sarov",
+  "name": "Parish of St Seraphim of Sarov",
+  "country": "Philippines",
+  "city": "Makalangot",
+  "area": "Makalangot (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Makalangot",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Makalangot, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-945-502-8231",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 78,
+  "slug": "salasang-peter-paul",
+  "name": "Parish of Sts Peter & Paul",
+  "country": "Philippines",
+  "city": "Salasang",
+  "area": "Salasang (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan, Salasang",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Salasang, Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Hieromonk Korniliy (Molev) / Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-945-502-8231",
+  "email": "iamolev@gmail.com / moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 79,
+  "slug": "arakan-nativity-theotokos",
+  "name": "Church of the Nativity of the Theotokos",
+  "country": "Philippines",
+  "city": "Arakan",
+  "area": "Arakan (N. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "North Cotabato, Arakan",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Arakan, Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Moses Cahilig"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-906-828-1997",
+  "email": "moses_cahilig@yahoo.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 80,
+  "slug": "magula-elijah-prophet",
+  "name": "Parish of St Elijah the Prophet",
+  "country": "Philippines",
+  "city": "Magula",
+  "area": "Magula (Sarangani)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Sarangani, Malungon",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Magula, Malungon, Sarangani, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 81,
+  "slug": "alabel-blessed-isidore-rostov",
+  "name": "Parish of Blessed Isidore of Rostov",
+  "country": "Philippines",
+  "city": "Alabel",
+  "area": "Alabel (Sarangani)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Sarangani, Alabel",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Alabel, Sarangani, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 82,
+  "slug": "maitum-icon-mother-god",
+  "name": "Parish of the Holy Icon of the Mother of God",
+  "country": "Philippines",
+  "city": "Maitum",
+  "area": "Maitum (Sarangani)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Sarangani, Maitum",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Maitum, Sarangani, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 83,
+  "slug": "kayupo-nicholas-wonderworker",
+  "name": "Parish of St Nicholas the Wonderworker",
+  "country": "Philippines",
+  "city": "Kayupo, Kiamba",
+  "area": "Kayupo, Kiamba (Sarangani)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Sarangani, Kiamba, Kayupo",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Kayupo, Kiamba, Sarangani, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 84,
+  "slug": "kiamba-john-shanghai",
+  "name": "Parish of St John of Shanghai",
+  "country": "Philippines",
+  "city": "Kiamba",
+  "area": "Kiamba (Sarangani)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "Kiamba, Sarangani, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 85,
+  "slug": "banate-dormition-theotokos",
+  "name": "Parish of the Dormition of the Theotokos",
+  "country": "Philippines",
+  "city": "Banate",
+  "area": "Banate (Sarangani)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "Sarangani, Banate",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Banate, Sarangani, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-955-257-8905",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 86,
+  "slug": "lambayong-ignatius-god-bearer",
+  "name": "Parish of St Ignatius the God-bearer",
+  "country": "Philippines",
+  "city": "Lambayong",
+  "area": "Lambayong (S. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "South Cotabato, Lambayong",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Lambayong, Sultan Kudarat, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 87,
+  "slug": "tampakan-catherine",
+  "name": "Parish of St Catherine",
+  "country": "Philippines",
+  "city": "Tampakan",
+  "area": "Tampakan (S. Cotabato)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "Tampakan, South Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Roman Buniel"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-912-369-8580",
+  "email": "orthos.greenfield@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 88,
+  "slug": "surigao-george-victory-bearer",
+  "name": "Parish of St George the Victory-bearer",
+  "country": "Philippines",
+  "city": "Surigao",
+  "area": "Surigao (Mindanao)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "Surigao City, Surigao del Norte, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-995-456-8317",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 89,
+  "slug": "j-p-laurel-vincent-lerins",
+  "name": "Parish of St Vincent of Lérins",
+  "country": "Philippines",
+  "city": "J.P. Laurel",
+  "area": "J.P. Laurel",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "",
+  "map_precision": "none",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-955-257-8905",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 90,
+  "slug": "palo-nicholas-serbia",
+  "name": "Parish of St Nicholas (Nikolai) of Serbia",
+  "country": "Philippines",
+  "city": "Palo",
+  "area": "Palo (Leyte)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": true,
+  "place_id": "",
+  "map_dest": "Palo, Leyte, Philippines",
+  "map_precision": "town",
+  "clergy": [
+   {
+    "role": "rector",
+    "name": "Priest Joachim Gonzales"
+   }
+  ],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "+63-995-456-8317",
+  "email": "gonzalesjoaquin008@gmail.com",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://exarchate.asia/en/karta-prihodov",
+    "label": "Patriarchal Exarchate of South-East Asia: map of parishes"
+   }
+  ]
+ },
+ {
+  "row": 91,
+  "slug": "lawigue-mission-seraphim-sarov",
+  "name": "Mission of St Seraphim of Sarov",
+  "country": "Philippines",
+  "city": "Lawigue, Tayabas",
+  "area": "Lawigue, Tayabas (Quezon)",
+  "jur": "phv",
+  "mother": "ru",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Lawigue, Tayabas, Quezon, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "mission",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://phvieparchy.org",
+    "label": "phvieparchy.org"
+   },
+   {
+    "url": "https://orthochristian.com/178021.html",
+    "label": "orthochristian.com"
+   }
+  ]
+ },
+ {
+  "row": 92,
+  "slug": "paranaque-annunciation",
+  "name": "Annunciation Orthodox Cathedral",
+  "country": "Philippines",
+  "city": "Parañaque",
+  "area": "Parañaque (Sucat, Metro Manila)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJbWrRo0DOlzMRU3sIgVP2KQ8",
+  "map_dest": "Annunciation Orthodox Cathedral, Parañaque, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org",
+   "https://aoc.ph"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "consecrated_ep",
+    "p": {
+     "year": "2000"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 93,
+  "slug": "cataingan-theotokos-monastery",
+  "name": "Theotokos Orthodox Parish & Monastery",
+  "country": "Philippines",
+  "city": "Cataingan",
+  "area": "Cataingan (Masbate)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJ9WqPw-IPpzMRsqnt0LUCi7Q",
+  "map_dest": "Theotokos Orthodox Parish & Monastery, Cataingan, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "monastery",
+    "p": {}
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 94,
+  "slug": "los-banos-trinity",
+  "name": "Holy Trinity Orthodox Parish",
+  "country": "Philippines",
+  "city": "Los Baños",
+  "area": "Los Baños (Laguna)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "San Antonio, Los Baños, Laguna, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 95,
+  "slug": "lake-sebu-resurrection",
+  "name": "Holy Resurrection Parish",
+  "country": "Philippines",
+  "city": "Lake Sebu",
+  "area": "Lake Sebu (S. Cotabato)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Lake Sebu, South Cotabato, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 96,
+  "slug": "hagonoy-isidore-chios",
+  "name": "St Isidore of Chios Parish",
+  "country": "Philippines",
+  "city": "Hagonoy",
+  "area": "Hagonoy (Davao del Sur)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Hagonoy, Davao del Sur, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 97,
+  "slug": "makati-george-chapel",
+  "name": "St George Chapel",
+  "country": "Philippines",
+  "city": "Makati",
+  "area": "Makati (Metro Manila)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJTbB2UwbJlzMRMwNQssdDcXc",
+  "map_dest": "St George Chapel, Makati, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 98,
+  "slug": "quezon-city-nectarios-chapel",
+  "name": "St Nectarios Chapel",
+  "country": "Philippines",
+  "city": "Quezon City",
+  "area": "Quezon City (Metro Manila)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Quezon City, Metro Manila, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 99,
+  "slug": "sorsogon-eleftherios-chapel",
+  "name": "St Eleftherios Chapel",
+  "country": "Philippines",
+  "city": "Sorsogon",
+  "area": "Sorsogon (Bicol)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJGwv4AW_roDMRw4WAp1cUHYA",
+  "map_dest": "St Eleftherios Chapel, Sorsogon, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 100,
+  "slug": "siniloan-cross",
+  "name": "Holy Cross Orthodox Church",
+  "country": "Philippines",
+  "city": "Siniloan",
+  "area": "Siniloan (Laguna)",
+  "jur": "epph",
+  "mother": "ep",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJaWJqYdXxlzMRhkyVBIlsHoA",
+  "map_dest": "Holy Cross Orthodox Church, Siniloan, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [
+   "https://omhksea.org"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Exarchate_of_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 101,
+  "slug": "trece-martires-theotokos",
+  "name": "Holy Theotokos Church",
+  "country": "Philippines",
+  "city": "Trece Martires",
+  "area": "Trece Martires (Cavite)",
+  "jur": "antioch",
+  "mother": "antioch",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Trece Martires, Cavite, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://antiochian.org.au"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "founded",
+    "p": {
+     "year": "2012"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Antiochian_Orthodox_Christian_Mission_in_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 102,
+  "slug": "tanza-mission",
+  "name": "Tanza mission",
+  "country": "Philippines",
+  "city": "Tanza",
+  "area": "Tanza (Cavite)",
+  "jur": "antioch",
+  "mother": "antioch",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Tanza, Cavite, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [
+   "https://antiochian.org.au"
+  ],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "mission",
+    "p": {}
+   },
+   {
+    "k": "founded",
+    "p": {
+     "year": "2013"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Antiochian_Orthodox_Christian_Mission_in_the_Philippines",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 104,
+  "slug": "matina-royal-martyrs-mission-center",
+  "name": "Holy Royal Martyrs Orthodox Mission Center",
+  "country": "Philippines",
+  "city": "Matina, Davao City",
+  "area": "Matina, Davao City",
+  "jur": "rocor",
+  "mother": "rocor",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Matina, Davao City, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "mission",
+    "p": {}
+   },
+   {
+    "k": "unverified",
+    "p": {
+     "year": "2013"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Philippine_Mission_of_the_Russian_Orthodox_Church_outside_Russia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 105,
+  "slug": "sta-maria-john-maximovitch-chapel",
+  "name": "St John Maximovitch Chapel",
+  "country": "Philippines",
+  "city": "Sta. Maria",
+  "area": "Sta. Maria (Davao del Sur)",
+  "jur": "rocor",
+  "mother": "rocor",
+  "trad": "EO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "",
+  "map_dest": "Santa Maria, Davao Occidental, Philippines",
+  "map_precision": "town",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [
+   {
+    "k": "unverified",
+    "p": {
+     "year": "2013"
+    }
+   }
+  ],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Philippine_Mission_of_the_Russian_Orthodox_Church_outside_Russia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 106,
+  "slug": "manila-mary-mark-coptic",
+  "name": "St Mary & St Mark Coptic Orthodox Church",
+  "country": "Philippines",
+  "city": "Manila",
+  "area": "Manila",
+  "jur": "copt",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJ--xTli-3lzMRYFbzmrBDKPE",
+  "map_dest": "St Mary & St Mark Coptic Orthodox Church, Manila, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_in_Asia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ },
+ {
+  "row": 107,
+  "slug": "tacloban-mark-coptic",
+  "name": "St Mark Coptic Orthodox Church",
+  "country": "Philippines",
+  "city": "Tacloban",
+  "area": "Tacloban (Leyte)",
+  "jur": "copt",
+  "mother": "copt",
+  "trad": "OO",
+  "address": "",
+  "no_fixed": false,
+  "place_id": "ChIJP9m8b9RwCDMRCVK5yei3b3Q",
+  "map_dest": "St Mark Coptic Orthodox Church, Tacloban, Philippines",
+  "map_precision": "place",
+  "clergy": [],
+  "website": [],
+  "facebook": [],
+  "instagram": [],
+  "other": [],
+  "phone": "",
+  "email": "",
+  "services": [],
+  "schedule_url": "",
+  "langs": [],
+  "facts": [],
+  "claim": {
+   "status": "unclaimed"
+  },
+  "checked": "2026-12-26",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_in_Asia",
+    "label": "en.wikipedia.org"
+   }
+  ]
+ }
+]

@@ -45,3 +45,4 @@ User-agent: YandexBot
 Allow: /
 
 Sitemap: https://orthodox.sg/sitemap.xml
+Sitemap: https://orthodox.sg/sitemap-parishes.xml

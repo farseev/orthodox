@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """orthodox.sg site checker (stdlib only):  python3 tools/check_site.py
-Checks every *.html page at the root and under blog/:
+Checks every *.html page at the root and under blog/ and parish/:
   - exactly one <h1>
   - every JSON-LD block parses
   - Readings pages: canonical is absolute and self-referencing; every hreflang target exists; the cluster
@@ -60,11 +60,11 @@ def ids_of(f):
 
 
 def main():
-    pages = sorted(glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "blog", "**", "*.html"), recursive=True))
+    pages = sorted(glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "blog", "**", "*.html"), recursive=True) + glob.glob(os.path.join(ROOT, "parish", "**", "*.html"), recursive=True))
     clusters = {}
     for f in pages:
         h = open(f, encoding="utf-8").read()
-        blog = "/blog/" in f.replace(os.sep, "/")
+        blog = "/blog/" in f.replace(os.sep, "/") or "/parish/" in f.replace(os.sep, "/")
         n = len(re.findall(r"<h1[\s>]", h))
         if n != 1 and (blog or n > 1):          # calendar/fasting/liturgy build their heading in script
             err(f, "%d <h1> elements" % n)

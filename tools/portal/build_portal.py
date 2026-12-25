@@ -62,8 +62,9 @@ def urls(cell):
     return out
 
 
+PAGES = {x["row"]: x["slug"] for x in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "parishes", "parishes.json"), encoding="utf-8"))}
 parishes = []
-for r in csv.DictReader(open(CSV, encoding="utf-8")):
+for row_i, r in enumerate(csv.DictReader(open(CSV, encoding="utf-8"))):
     mc = MC.get(r["Mother church (origin)"], "goc" if r["Mother church (origin)"].startswith("Greek Old") else None)
     assert mc, r["Mother church (origin)"]
     p = {"c": CC[r["Country"]], "n": r["Church / parish"], "city": r["City / area"], "mc": mc,
@@ -82,6 +83,8 @@ for r in csv.DictReader(open(CSV, encoding="utf-8")):
     s = r["Congregation size (est.)"].strip()
     if s and s != "Not published":
         p["size"] = s
+    if row_i == 0: p["pg"] = "russian-orthodox-church.html"
+    elif row_i in PAGES: p["pg"] = PAGES[row_i]
     parishes.append(p)
 
 # ---------------------------------------------------------------- pieces of the parish page
@@ -286,7 +289,7 @@ body = f'''<body>
 '''
 
 keys = set(re.findall(r'data-k="([^"]+)"', body)) | {"cat_liturgy", "cat_communion", "cat_short", "pTitle", "pParAuto", "pParGeo",
-        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pSize", "pParIp", "pMap", "pMapLbl", "pMapTown", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
+        "pParDef", "pParOut", "pParGeoErr", "pParCount", "pWeb", "pPage", "pSize", "pParIp", "pMap", "pMapLbl", "pMapTown", "trad_e", "trad_o", "pThanksO", "pThanksM"} \
        | {k for k in T["en"] if k.startswith("mc_")}
 DICT = {}
 for l in LANGS:
@@ -376,7 +379,11 @@ function applyLang(lang){
       const grid=document.createElement("div"); grid.className="dir-grid";
       ps.forEach(p=>{
         const c=document.createElement("article"); c.className="dir-card";
-        const n=document.createElement("h4"); n.textContent=p.n; c.appendChild(n);
+        const n=document.createElement("h4");
+        if(p.pg){ const lg=document.documentElement.lang||"en"; const a=document.createElement("a");
+          a.href = /\.html$/.test(p.pg) ? p.pg : "parish/"+(lg==="en"?"":lg+"/")+p.pg+".html"; a.textContent=p.n; n.appendChild(a); }
+        else n.textContent=p.n;
+        c.appendChild(n);
         const city=document.createElement("div"); city.className="dir-city"; city.textContent=p.city; c.appendChild(city);
         const j=document.createElement("div"); j.className="dir-j"; j.textContent=p.j; c.appendChild(j);
         if(p.size){ const s=document.createElement("div"); s.className="dir-size"; s.textContent=d.pSize+": "+p.size; c.appendChild(s); }
@@ -392,6 +399,8 @@ function applyLang(lang){
         (p.fb||[]).forEach(u=>ls.appendChild(link(u,"Facebook")));
         (p.ig||[]).forEach(u=>ls.appendChild(link(u,"Instagram")));
         (p.x||[]).forEach(u=>ls.appendChild(link(u, /vk\.com/.test(u)?"VK":/t\.me/.test(u)?"Telegram":host(u))));
+        if(p.pg){ const lg=document.documentElement.lang||"en";
+          const pl=link(/\.html$/.test(p.pg) ? p.pg : "parish/"+(lg==="en"?"":lg+"/")+p.pg+".html", d.pPage, "page"); ls.insertBefore(pl, ls.firstChild); }
         if(ls.childNodes.length) c.appendChild(ls);
         grid.appendChild(c);
       });
@@ -531,11 +540,12 @@ def church(p):
     c = {"@type": ["Church", "PlaceOfWorship"], "name": p["n"],
          "address": {"@type": "PostalAddress", "addressLocality": p["city"], "addressCountry": p["c"]},
          "parentOrganization": {"@type": "Organization", "name": p["j"]}}
-    if p.get("web"): c["url"] = p["web"][0]
+    if p.get("pg"): c["url"] = "https://orthodox.sg/" + (p["pg"] if p["pg"].endswith(".html") else "parish/" + p["pg"] + ".html")
+    elif p.get("web"): c["url"] = p["web"][0]
     if p.get("pid"):   # only exact Google listings; a town is not the church's map
         c["hasMap"] = ("https://www.google.com/maps/search/?api=1&query=" + quote(p["dest"])
                        + "&query_place_id=" + p["pid"])
-    same = p.get("web", [])[1:] + p.get("fb", []) + p.get("ig", []) + p.get("x", [])
+    same = (p.get("web", []) if p.get("pg") else p.get("web", [])[1:]) + p.get("fb", []) + p.get("ig", []) + p.get("x", [])
     if same: c["sameAs"] = same
     return c
 ld = {"@context": "https://schema.org", "@graph": [

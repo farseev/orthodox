@@ -137,6 +137,118 @@ articles; please preserve that qualification when quoting.
 - [Eastern Religions and the Western Seeker](https://orthodox.sg/blog/eastern-religions-and-the-western-seeker.html) — Before he was a monk in the Californian forest, Eugene Rose read the Chinese sages in their own language — and that is why his later verdict carries weight.
 - [Discernment of Spirits: Testing Religious Experience](https://orthodox.sg/blog/discernment-of-spirits-charismatic.html) — The Fathers assumed that sincere people are regularly mistaken about their own spiritual experiences, and they left behind a way of checking.
 
+
+## Parish pages
+
+One page per Orthodox parish in South-East Asia, in 20 languages (English at /parish/<slug>.html, other languages at /parish/<lang>/<slug>.html). Pages marked "Unclaimed" were compiled by orthodox.sg from public sources and have not been checked by the parish; donation details are shown only after a parish claims its page.
+
+- [Church of the Dormition of the Theotokos, Singapore](https://orthodox.sg/russian-orthodox-church.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Holy Resurrection Orthodox Cathedral, Singapore](https://orthodox.sg/parish/singapore-holy-resurrection.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate)
+- [Armenian Apostolic Church of St Gregory the Illuminator, Singapore](https://orthodox.sg/parish/singapore-armenian-apostolic-gregory-illuminator.html): Armenian Apostolic Church
+- [St Thomas Orthodox Syrian Cathedral (STOSC), Singapore](https://orthodox.sg/parish/singapore-st-thomas-syrian.html): Malankara Orthodox Syrian Church, Diocese of Asia Pacific
+- [St Mary's Jacobite Syrian Cathedral, Singapore](https://orthodox.sg/parish/singapore-st-marys-jacobite-syrian.html): Jacobite Syrian Christian Church (Syriac Orthodox Patriarchate of Antioch)
+- [St Mark Coptic Orthodox Church, Singapore](https://orthodox.sg/parish/singapore-st-mark-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [Church of the Archangel Michael, Kuala Lumpur](https://orthodox.sg/parish/kuala-lumpur-archangel-michael.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Annunciation, Johor Bahru](https://orthodox.sg/parish/johor-bahru-annunciation.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St George the Victory-bearer, Penang](https://orthodox.sg/parish/penang-george-victory-bearer.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Andrew the First-Called, Lukut](https://orthodox.sg/parish/lukut-andrew-first-called.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Cathedral of St Mary the Theotokos (St Mary's Orthodox Syrian Cathedral), Kuala Lumpur](https://orthodox.sg/parish/kuala-lumpur-mary-theotokos.html): Malankara Orthodox Syrian Church, Diocese of Asia Pacific
+- [St Mary & St Mark Coptic Orthodox Church, Melaka](https://orthodox.sg/parish/melaka-mary-mark-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [St Mary & Archangel Michael Coptic Orthodox Church, Kuala Lumpur](https://orthodox.sg/parish/kuala-lumpur-mary-archangel-michael-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [Coptic Orthodox community, Kota Kinabalu](https://orthodox.sg/parish/kota-kinabalu-coptic-community.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [St Vladimir Church (Archpastor's Metochion), Bekasi](https://orthodox.sg/parish/bekasi-vladimir.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [St Thomas the Apostle Church, Jakarta](https://orthodox.sg/parish/jakarta-thomas-apostle.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of the Meeting of the Lord, Surakarta / Solo](https://orthodox.sg/parish/surakarta-meeting-lord.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Orthodox parish, Bandung](https://orthodox.sg/parish/bandung-orthodox-parish.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Athanasius the Great, Jayapura](https://orthodox.sg/parish/jayapura-athanasius-great.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Nicholas the Wonderworker, Jayapura](https://orthodox.sg/parish/jayapura-nicholas-wonderworker.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Sergius of Radonezh, Ungasan, Bali](https://orthodox.sg/parish/ungasan-sergius-radonezh.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Nicholas of Myra, Singaraja, Bali](https://orthodox.sg/parish/singaraja-nicholas-myra.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Sergius of Radonezh, Medan](https://orthodox.sg/parish/medan-sergius-radonezh.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Benedict of Nursia, Medan](https://orthodox.sg/parish/medan-benedict-nursia.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Jonah of Manchuria (Hankou), Surabaya](https://orthodox.sg/parish/surabaya-jonah-manchuria.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Seraphim of Sarov, Gresik](https://orthodox.sg/parish/gresik-seraphim-sarov.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Basil the Great, Boyolali](https://orthodox.sg/parish/boyolali-basil-great.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Cosmas of Aetolia, Malang](https://orthodox.sg/parish/malang-cosmas-aetolia.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [Parish of St Paraskeva, Tomohon / N. Minahasa](https://orthodox.sg/parish/tomohon-paraskeva.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate), Indonesian deanery
+- [St Demetrios Orthodox Church, Medan](https://orthodox.sg/parish/medan-demetrios.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate), Indonesian vicariate
+- [Theotokos Monastery & Aghia Sophia Educational Centre, Deli Serdang](https://orthodox.sg/parish/deli-serdang-theotokos-monastery.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate), Indonesian vicariate
+- [Agios Ephraim Orthodox Church, Sumbul, Dairi](https://orthodox.sg/parish/sumbul-agios-ephraim.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate), Indonesian vicariate
+- [Aghia Evdokia Orthodox Church, Tarutung, N. Tapanuli](https://orthodox.sg/parish/tarutung-aghia-evdokia.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate), Indonesian vicariate
+- [St Martha Orthodox Church, Nias island](https://orthodox.sg/parish/nias-island-martha.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate), Indonesian vicariate
+- [Holy Epiphany Orthodox Parish (Paroki Epifani Suci), East Jakarta](https://orthodox.sg/parish/east-jakarta-epiphany.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate), Indonesian vicariate
+- [Holy Trinity Church – Gereja Orthodox Indonesia (GOI), Surakarta / Solo](https://orthodox.sg/parish/surakarta-trinity-gereja-indonesia.html): Church of the Genuine Orthodox Christians of Greece, Diocese of Indonesia
+- [St Mary Coptic Orthodox Church, Jakarta](https://orthodox.sg/parish/jakarta-mary-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [St Mark & Virgin Mary Coptic Orthodox Church, Surabaya](https://orthodox.sg/parish/surabaya-mark-virgin-mary-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [Archangel Michael & St Moses the Black Coptic Church, Malang](https://orthodox.sg/parish/malang-archangel-michael-moses-black-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [St Nicholas Cathedral, Bangkok](https://orthodox.sg/parish/bangkok-nicholas.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [All Saints Church, Pattaya](https://orthodox.sg/parish/pattaya-all-saints.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of the Protection of the Mother of God, Pattaya](https://orthodox.sg/parish/pattaya-protection-mother-god.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Holy Life-Giving Trinity Church, Phuket](https://orthodox.sg/parish/phuket-life-giving-trinity.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of the Holy Ascension, Koh Samui](https://orthodox.sg/parish/koh-samui-ascension.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of St Seraphim of Sarov, Koh Phangan](https://orthodox.sg/parish/koh-phangan-seraphim-sarov.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of St Sergius of Radonezh, Koh Chang](https://orthodox.sg/parish/koh-chang-sergius-radonezh.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of the Holy Royal Passion-Bearers, Hua Hin](https://orthodox.sg/parish/hua-hin-royal-passion-bearers.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of St Vladimir, Chiang Mai](https://orthodox.sg/parish/chiang-mai-vladimir.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Dormition Monastery, Ratchaburi](https://orthodox.sg/parish/ratchaburi-dormition-monastery.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [St Mark & St George Coptic Orthodox Church, Bangkok](https://orthodox.sg/parish/bangkok-mark-george-coptic.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [St James the Apostle Orphanage (Coptic mission), Sangkhlaburi](https://orthodox.sg/parish/sangkhlaburi-james-apostle-orphanage.html): Coptic Orthodox Diocese of Sydney and Affiliated Regions
+- [St George the Victory-bearer Church, Phnom Penh](https://orthodox.sg/parish/phnom-penh-george-victory-bearer.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [St Panteleimon Church, Sihanoukville](https://orthodox.sg/parish/sihanoukville-panteleimon.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [St Alexander Nevsky Church (house church), Vientiane](https://orthodox.sg/parish/vientiane-alexander-nevsky.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Transfiguration of the Lord, Yangon](https://orthodox.sg/parish/yangon-transfiguration-lord.html): Diocese of Thailand of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Armenian Apostolic Church of St John the Baptist, Yangon](https://orthodox.sg/parish/yangon-armenian-apostolic-john-baptist.html): Armenian Apostolic Church (Mother See of Holy Etchmiadzin)
+- [Church of the Kazan Icon of the Mother of God, Vung Tau](https://orthodox.sg/parish/vung-tau-kazan-icon-mother-god.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Protection (Intercession) of the Mother of God, Ho Chi Minh City](https://orthodox.sg/parish/ho-chi-minh-city-protection-mother-god.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Xenia of St Petersburg, Hanoi](https://orthodox.sg/parish/hanoi-xenia-petersburg.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Nicholas the Wonderworker, Nha Trang](https://orthodox.sg/parish/nha-trang-nicholas-wonderworker.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Christ the Saviour Cathedral, Tagaytay](https://orthodox.sg/parish/tagaytay-christ-saviour.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Iveron Icon of the Mother of God, Parañaque / Manila](https://orthodox.sg/parish/paranaque-iveron-icon-mother-god.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Nicholas the Wonderworker, Cebu](https://orthodox.sg/parish/cebu-nicholas-wonderworker.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Holy Trinity, Boracay](https://orthodox.sg/parish/boracay-trinity.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of Blessed Matrona of Moscow, Davao City](https://orthodox.sg/parish/davao-city-blessed-matrona-moscow.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Resurrection of Christ, General Santos](https://orthodox.sg/parish/general-santos-resurrection-christ.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Thomas the Apostle, Kinabalan](https://orthodox.sg/parish/kinabalan-thomas-apostle.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St John of Shanghai, Kapehan](https://orthodox.sg/parish/kapehan-john-shanghai.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Archangel Michael, Kiblawan](https://orthodox.sg/parish/kiblawan-archangel-michael.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of the Epiphany, Talas](https://orthodox.sg/parish/talas-epiphany.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Nativity of the Virgin, Mamakao](https://orthodox.sg/parish/mamakao-nativity-virgin.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Martyr Isidore, Meocan](https://orthodox.sg/parish/meocan-martyr-isidore.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Luke, Santo Niño](https://orthodox.sg/parish/santo-nino-luke.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Anne, Malibatuan](https://orthodox.sg/parish/malibatuan-anne.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Helena, Little Baguio](https://orthodox.sg/parish/little-baguio-helena.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Archangel Michael, Mahongok](https://orthodox.sg/parish/mahongok-archangel-michael.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Seraphim of Sarov, Makalangot](https://orthodox.sg/parish/makalangot-seraphim-sarov.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of Sts Peter & Paul, Salasang](https://orthodox.sg/parish/salasang-peter-paul.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Church of the Nativity of the Theotokos, Arakan](https://orthodox.sg/parish/arakan-nativity-theotokos.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Elijah the Prophet, Magula](https://orthodox.sg/parish/magula-elijah-prophet.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of Blessed Isidore of Rostov, Alabel](https://orthodox.sg/parish/alabel-blessed-isidore-rostov.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Holy Icon of the Mother of God, Maitum](https://orthodox.sg/parish/maitum-icon-mother-god.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Nicholas the Wonderworker, Kayupo, Kiamba](https://orthodox.sg/parish/kayupo-nicholas-wonderworker.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St John of Shanghai, Kiamba](https://orthodox.sg/parish/kiamba-john-shanghai.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of the Dormition of the Theotokos, Banate](https://orthodox.sg/parish/banate-dormition-theotokos.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Ignatius the God-bearer, Lambayong](https://orthodox.sg/parish/lambayong-ignatius-god-bearer.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Catherine, Tampakan](https://orthodox.sg/parish/tampakan-catherine.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St George the Victory-bearer, Surigao](https://orthodox.sg/parish/surigao-george-victory-bearer.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Vincent of Lérins, J.P. Laurel](https://orthodox.sg/parish/j-p-laurel-vincent-lerins.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Parish of St Nicholas (Nikolai) of Serbia, Palo](https://orthodox.sg/parish/palo-nicholas-serbia.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Mission of St Seraphim of Sarov, Lawigue, Tayabas](https://orthodox.sg/parish/lawigue-mission-seraphim-sarov.html): Diocese of the Philippines and Vietnam of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
+- [Annunciation Orthodox Cathedral, Parañaque](https://orthodox.sg/parish/paranaque-annunciation.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [Theotokos Orthodox Parish & Monastery, Cataingan](https://orthodox.sg/parish/cataingan-theotokos-monastery.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [Holy Trinity Orthodox Parish, Los Baños](https://orthodox.sg/parish/los-banos-trinity.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [Holy Resurrection Parish, Lake Sebu](https://orthodox.sg/parish/lake-sebu-resurrection.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [St Isidore of Chios Parish, Hagonoy](https://orthodox.sg/parish/hagonoy-isidore-chios.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [St George Chapel, Makati](https://orthodox.sg/parish/makati-george-chapel.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [St Nectarios Chapel, Quezon City](https://orthodox.sg/parish/quezon-city-nectarios-chapel.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [St Eleftherios Chapel, Sorsogon](https://orthodox.sg/parish/sorsogon-eleftherios-chapel.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [Holy Cross Orthodox Church, Siniloan](https://orthodox.sg/parish/siniloan-cross.html): Exarchate of the Philippines of the Orthodox Metropolitanate of Hong Kong and South-East Asia (Ecumenical Patriarchate)
+- [Holy Theotokos Church, Trece Martires](https://orthodox.sg/parish/trece-martires-theotokos.html): Antiochian Orthodox Archdiocese of Australia, New Zealand and the Philippines
+- [Tanza mission, Tanza](https://orthodox.sg/parish/tanza-mission.html): Antiochian Orthodox Archdiocese of Australia, New Zealand and the Philippines
+- [Holy Royal Martyrs Orthodox Mission Center, Matina, Davao City](https://orthodox.sg/parish/matina-royal-martyrs-mission-center.html): Philippine Mission of the Russian Orthodox Church Outside of Russia
+- [St John Maximovitch Chapel, Sta. Maria](https://orthodox.sg/parish/sta-maria-john-maximovitch-chapel.html): Philippine Mission of the Russian Orthodox Church Outside of Russia
+- [St Mary & St Mark Coptic Orthodox Church, Manila](https://orthodox.sg/parish/manila-mary-mark-coptic.html): Coptic Orthodox Church
+- [St Mark Coptic Orthodox Church, Tacloban](https://orthodox.sg/parish/tacloban-mark-coptic.html): Coptic Orthodox Church
+
 ## Citation
 - Cite as: Parish of the Dormition of the Mother of God, Singapore (orthodox.sg), article title, URL.
 - Liturgical calendar data is compiled from azbyka.ru's Богослужебные указания, which mirrors the
