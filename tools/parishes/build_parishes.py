@@ -185,7 +185,6 @@ CSS = """<style id="parishcss">
 .reslinks a:hover{border-color:var(--gold)}
 .reslinks b{display:block;font:600 1rem/1.3 var(--serif);color:var(--gold-text);margin-bottom:4px}
 .reslinks span{font-size:.86rem;color:var(--ink-2)}
-.srcs{font-size:.88rem;padding-inline-start:20px}.srcs li{margin:4px 0}
 .disc{font-size:.84rem;color:var(--ink-2);margin:18px 0 30px}
 .pbrand svg{width:20px!important;height:24px!important}.pbrand .ru{white-space:normal!important;max-width:17em;line-height:1.12}.pbrand .en{white-space:normal}
 @media(max-width:760px){.pbrand .bt{display:flex!important}.pbrand .ru{max-width:11em;font-size:.8rem}}@media(max-width:420px){.pbrand .ru{max-width:8.5em;font-size:.74rem}}
@@ -238,7 +237,6 @@ html,body{overflow-x:clip}
 .pband h2{color:#F4EFE6}.pband h2::before{background:var(--gold)!important}
 .pband .reslinks a{background:rgba(24,20,16,.6);border-color:rgba(191,162,121,.45);color:#F4EFE6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .pband .reslinks a:hover{border-color:var(--gold)}.pband .reslinks b{color:var(--gold)}.pband .reslinks span{color:#D8CEC1}
-.creds{font-size:.86rem;padding-inline-start:20px}.creds li{margin:4px 0}
 @media(max-width:560px){.phx{padding-bottom:70px}.phx .ctas .btn{width:100%;justify-content:center}.phx .pcred{inset-inline-start:14px;text-align:start}}
 @media(max-width:560px){.glance{grid-template-columns:1fr}.glance dt{border-bottom:0;padding-bottom:0}.svc li{grid-template-columns:64px 1fr}.svc li .w{grid-column:1/-1;color:var(--ink-2);font-size:.86rem}}
 </style>"""
@@ -355,9 +353,6 @@ def build_page(p, lang, T, tmpl):
            (blog + "index.html", T["lkBlog"], T["lkBlogD"])]
     res_html = '<div class="reslinks">' + "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (esc(h), esc(a), esc(b)) for h, a, b in res) + "</div>"
 
-    srcs = '<ol class="srcs">' + "".join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (esc(s["url"]), esc(s["label"])) for s in p["sources"]) + "</ol>"
-    srcs += '<p class="ph-note">%s</p>' % esc(fill(T["srcChecked"], date=p["checked"]))
-
     badge = ('<span class="badge ok"><i></i>%s</span>' % esc(T["badgeClaimed"])) if claimed else (
         '<span class="badge"><i></i>%s</span><p class="ph-note">%s</p>' % (esc(T["badgeUnclaimed"]), esc(T["unclaimedNote"])))
     ctas = "" if claimed else '<div class="ctas"><a class="btn pri" href="%s" target="_blank" rel="noopener">%s%s</a><a class="btn gho" href="%s" target="_blank" rel="noopener">%s</a></div>' % (
@@ -408,16 +403,6 @@ def build_page(p, lang, T, tmpl):
     # photo band behind the "pray and read" links
     bandimg = (photos[1] if len(photos) > 1 else bgimg)
     band_bg = ('<img class="bg" src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' % esc(bandimg["thumb"])) if bandimg else ""
-    # credits
-    cred = []
-    for f in photos + ([region] if region else []):
-        cred.append('<li>%s: <a href="%s" target="_blank" rel="noopener">%s</a> — %s, <a href="%s" target="_blank" rel="noopener license">%s</a>, Wikimedia Commons</li>' % (
-            esc(T["credPhoto"]), esc(f["page"]), "<bdi>%s</bdi>" % esc(f["label"] or f["title"]), esc(f["author"]), esc(f["licurl"]), esc(f["lic"])))
-    for v in videos:
-        cred.append('<li>%s: <a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener"><bdi>%s</bdi></a> — <bdi>%s</bdi>, YouTube</li>' % (esc(T["credVideo"]), esc(v[0]), esc(v[1]), esc(v[2])))
-    for u in fbs[:1]:
-        cred.append('<li>Facebook: <a href="%s" target="_blank" rel="noopener">%s</a></li>' % (esc(u), esc(re.sub(r"^https?://(www\.)?", "", u))))
-    credits = ('<ul class="creds">%s</ul>' % "".join(cred) if cred else "") + '<p class="ph-note">%s</p>' % esc(T["credLine"])
     main += sec("about", T["hAbout"], about_html)
     main += sec("glance", T["hGlance"], glance_html)
     main += sec("services", T["hServices"], svc)
@@ -432,8 +417,7 @@ def build_page(p, lang, T, tmpl):
     main += sec("give", T["hGive"], give, editable=False)
     main += claimbox
     main += '<section class="psec pband" id="read">%s<h2>%s</h2>%s</section>' % (band_bg, esc(T["hMore"]), res_html)
-    main += sec("sources", T["hSources"], srcs, editable=False)
-    main += sec("credits", T["hCredits"], credits, editable=False)
+    # no Sources / credits list at the bottom: every photo carries its author and licence next to it (hero, gallery)
     main += '<p class="disc">%s</p><p><a href="%s">%s %s</a></p></main>' % (esc(T["disclaimer"]), esc(dir_href), "→" if lang == "ar" else "←", esc(T["backDir"]))
     if fb_html or vid:
         main = main.replace("</main>", FBJS + "</main>")
