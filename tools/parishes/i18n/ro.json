@@ -138,5 +138,15 @@
  "fbBtn": "Afișează postările de pe Facebook",
  "fbNote": "Încarcă pagina publică de Facebook a parohiei. Facebook poate seta cookie-uri.",
  "photoBy": "Foto",
- "photoAdd": "Este parohia dumneavoastră? Revendicați pagina pentru a adăuga propriile fotografii, știri și orarul slujbelor."
+ "photoAdd": "Este parohia dumneavoastră? Revendicați pagina pentru a adăuga propriile fotografii, știri și orarul slujbelor.",
+ "hPhotos": "Fotografii",
+ "hVideo": "Video",
+ "videoBtn": "Redă videoclipul",
+ "videoNote": "Se redă de pe YouTube, care poate seta cookie-uri.",
+ "watchBtn": "Vezi videoclipul",
+ "hCredits": "Surse imagini și video",
+ "credPhoto": "Foto",
+ "credVideo": "Video",
+ "regionNote": "Imagine din zonă. Parohia nu a trimis încă fotografii ale bisericii sale.",
+ "credLine": "Toate fotografiile sunt folosite sub licențele indicate și rămân proprietatea autorilor. Conținutul de pe Facebook și YouTube apare prin încorporările platformelor respective și aparține proprietarilor."
 }

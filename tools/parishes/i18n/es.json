@@ -138,5 +138,15 @@
  "fbBtn": "Mostrar publicaciones de Facebook",
  "fbNote": "Carga la página pública de Facebook de la parroquia. Facebook puede usar cookies.",
  "photoBy": "Foto",
- "photoAdd": "¿Es su parroquia? Reclame la página para añadir sus propias fotos, noticias y horarios."
+ "photoAdd": "¿Es su parroquia? Reclame la página para añadir sus propias fotos, noticias y horarios.",
+ "hPhotos": "Fotos",
+ "hVideo": "Vídeo",
+ "videoBtn": "Reproducir vídeo",
+ "videoNote": "Se reproduce desde YouTube, que puede usar cookies.",
+ "watchBtn": "Ver vídeo",
+ "hCredits": "Créditos de imágenes y vídeos",
+ "credPhoto": "Foto",
+ "credVideo": "Vídeo",
+ "regionNote": "Vista de la zona. La parroquia aún no ha compartido fotos de su iglesia.",
+ "credLine": "Todas las fotos se usan bajo las licencias indicadas y siguen siendo propiedad de sus autores. El contenido de Facebook y YouTube se muestra mediante los reproductores integrados de esas plataformas y pertenece a sus propietarios."
 }

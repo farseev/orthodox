@@ -138,5 +138,15 @@
  "fbBtn": "显示 Facebook 帖子",
  "fbNote": "将加载堂区的公开 Facebook 页面，Facebook 可能会设置 Cookie。",
  "photoBy": "照片",
- "photoAdd": "这是您的堂区吗？认领此页面，即可添加您自己的照片、消息和礼拜时间。"
+ "photoAdd": "这是您的堂区吗？认领此页面，即可添加您自己的照片、消息和礼拜时间。",
+ "hPhotos": "照片",
+ "hVideo": "视频",
+ "videoBtn": "播放视频",
+ "videoNote": "视频从 YouTube 加载，YouTube 可能会设置 Cookie。",
+ "watchBtn": "观看视频",
+ "hCredits": "图片与视频来源",
+ "credPhoto": "照片",
+ "credVideo": "视频",
+ "regionNote": "当地风景。堂区尚未提供其教堂的照片。",
+ "credLine": "所有照片均按所列许可使用，版权归原作者所有。Facebook 和 YouTube 内容通过平台自身的嵌入方式显示，归其所有者所有。"
 }

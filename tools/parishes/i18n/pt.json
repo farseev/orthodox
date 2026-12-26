@@ -138,5 +138,15 @@
  "fbBtn": "Mostrar publicações do Facebook",
  "fbNote": "Carrega a página pública da paróquia no Facebook. O Facebook pode definir cookies.",
  "photoBy": "Foto",
- "photoAdd": "Esta é a sua paróquia? Reivindique a página para adicionar as suas próprias fotos, notícias e horários."
+ "photoAdd": "Esta é a sua paróquia? Reivindique a página para adicionar as suas próprias fotos, notícias e horários.",
+ "hPhotos": "Fotos",
+ "hVideo": "Vídeo",
+ "videoBtn": "Reproduzir vídeo",
+ "videoNote": "Reproduzido a partir do YouTube, que pode definir cookies.",
+ "watchBtn": "Ver vídeo",
+ "hCredits": "Créditos de imagens e vídeos",
+ "credPhoto": "Foto",
+ "credVideo": "Vídeo",
+ "regionNote": "Vista da região. A paróquia ainda não partilhou fotos da sua igreja.",
+ "credLine": "Todas as fotos são usadas sob as licenças indicadas e continuam a pertencer aos seus autores. O conteúdo do Facebook e do YouTube aparece através das incorporações das próprias plataformas e pertence aos seus proprietários."
 }

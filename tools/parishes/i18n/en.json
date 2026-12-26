@@ -138,5 +138,15 @@
  "fbBtn": "Show Facebook posts",
  "fbNote": "Loads the parish's public Facebook page. Facebook may set cookies.",
  "photoBy": "Photo",
- "photoAdd": "Is this your parish? Claim the page to add your own photos, news and service times."
+ "photoAdd": "Is this your parish? Claim the page to add your own photos, news and service times.",
+ "hPhotos": "Photos",
+ "hVideo": "Video",
+ "videoBtn": "Play video",
+ "videoNote": "Plays from YouTube, which may set cookies.",
+ "watchBtn": "Watch video",
+ "hCredits": "Image and video credits",
+ "credPhoto": "Photo",
+ "credVideo": "Video",
+ "regionNote": "View of the area. The parish has not shared photos of its church yet.",
+ "credLine": "All photos are used under the licences shown and remain the property of their authors. Facebook and YouTube content appears through the platforms' own embeds and belongs to its owners."
 }

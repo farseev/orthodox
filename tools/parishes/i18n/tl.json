@@ -138,5 +138,15 @@
  "fbBtn": "Ipakita ang mga post sa Facebook",
  "fbNote": "Ilo-load ang pampublikong Facebook page ng parokya. Maaaring maglagay ng cookies ang Facebook.",
  "photoBy": "Larawan",
- "photoAdd": "Ito ba ang inyong parokya? I-claim ang pahinang ito upang magdagdag ng sarili ninyong mga larawan, balita at oras ng serbisyo."
+ "photoAdd": "Ito ba ang inyong parokya? I-claim ang pahinang ito upang magdagdag ng sarili ninyong mga larawan, balita at oras ng serbisyo.",
+ "hPhotos": "Mga larawan",
+ "hVideo": "Video",
+ "videoBtn": "I-play ang video",
+ "videoNote": "Pinapatugtog mula sa YouTube, na maaaring maglagay ng cookies.",
+ "watchBtn": "Panoorin ang video",
+ "hCredits": "Pinagmulan ng mga larawan at video",
+ "credPhoto": "Larawan",
+ "credVideo": "Video",
+ "regionNote": "Tanawin ng lugar. Hindi pa nagbabahagi ang parokya ng mga larawan ng kanilang simbahan.",
+ "credLine": "Ginagamit ang lahat ng larawan ayon sa mga lisensyang nakasaad at nananatiling pag-aari ng kanilang mga may-akda. Ang nilalaman ng Facebook at YouTube ay ipinapakita sa pamamagitan ng sariling embed ng mga platapormang iyon at pag-aari ng kanilang mga may-ari."
 }

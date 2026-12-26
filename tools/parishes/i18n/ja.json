@@ -138,5 +138,15 @@
  "fbBtn": "Facebook の投稿を表示",
  "fbNote": "教会の公開 Facebook ページを読み込みます。Facebook が Cookie を設定する場合があります。",
  "photoBy": "写真",
- "photoAdd": "この教会の方ですか？ページを申請すると、写真やお知らせ、奉神礼の時間を掲載できます。"
+ "photoAdd": "この教会の方ですか？ページを申請すると、写真やお知らせ、奉神礼の時間を掲載できます。",
+ "hPhotos": "写真",
+ "hVideo": "動画",
+ "videoBtn": "動画を再生",
+ "videoNote": "YouTube から再生されます。YouTube が Cookie を設定する場合があります。",
+ "watchBtn": "動画を見る",
+ "hCredits": "写真・動画のクレジット",
+ "credPhoto": "写真",
+ "credVideo": "動画",
+ "regionNote": "地域の風景です。教会の写真はまだ寄せられていません。",
+ "credLine": "すべての写真は記載のライセンスに基づいて使用しており、著作権は撮影者に帰属します。Facebook と YouTube のコンテンツは各サービスの埋め込み機能で表示しており、権利は所有者に帰属します。"
 }

@@ -138,5 +138,15 @@
  "fbBtn": "Facebook-Beiträge anzeigen",
  "fbNote": "Lädt die öffentliche Facebook-Seite der Gemeinde. Facebook kann Cookies setzen.",
  "photoBy": "Foto",
- "photoAdd": "Ist das Ihre Gemeinde? Beanspruchen Sie die Seite, um eigene Fotos, Neuigkeiten und Gottesdienstzeiten hinzuzufügen."
+ "photoAdd": "Ist das Ihre Gemeinde? Beanspruchen Sie die Seite, um eigene Fotos, Neuigkeiten und Gottesdienstzeiten hinzuzufügen.",
+ "hPhotos": "Fotos",
+ "hVideo": "Video",
+ "videoBtn": "Video abspielen",
+ "videoNote": "Wird von YouTube abgespielt; YouTube kann Cookies setzen.",
+ "watchBtn": "Video ansehen",
+ "hCredits": "Bild- und Videonachweis",
+ "credPhoto": "Foto",
+ "credVideo": "Video",
+ "regionNote": "Ansicht der Gegend. Die Gemeinde hat noch keine Fotos ihrer Kirche geteilt.",
+ "credLine": "Alle Fotos werden unter den angegebenen Lizenzen verwendet und bleiben Eigentum ihrer Urheber. Inhalte von Facebook und YouTube erscheinen über die Einbettungen dieser Plattformen und gehören ihren Eigentümern."
 }

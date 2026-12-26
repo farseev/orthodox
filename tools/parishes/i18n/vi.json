@@ -138,5 +138,15 @@
  "fbBtn": "Hiện bài đăng Facebook",
  "fbNote": "Tải trang Facebook công khai của giáo xứ. Facebook có thể đặt cookie.",
  "photoBy": "Ảnh",
- "photoAdd": "Đây có phải giáo xứ của bạn? Hãy nhận trang này để thêm ảnh, tin tức và giờ phụng vụ của riêng bạn."
+ "photoAdd": "Đây có phải giáo xứ của bạn? Hãy nhận trang này để thêm ảnh, tin tức và giờ phụng vụ của riêng bạn.",
+ "hPhotos": "Hình ảnh",
+ "hVideo": "Video",
+ "videoBtn": "Phát video",
+ "videoNote": "Phát từ YouTube, có thể đặt cookie.",
+ "watchBtn": "Xem video",
+ "hCredits": "Nguồn hình ảnh và video",
+ "credPhoto": "Ảnh",
+ "credVideo": "Video",
+ "regionNote": "Quang cảnh khu vực. Giáo xứ chưa chia sẻ ảnh nhà thờ của mình.",
+ "credLine": "Tất cả ảnh được dùng theo giấy phép ghi kèm và thuộc về tác giả. Nội dung Facebook và YouTube được hiển thị qua trình nhúng của chính các nền tảng đó và thuộc về chủ sở hữu."
 }

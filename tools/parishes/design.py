@@ -167,7 +167,24 @@ def description(p, lang):
     local = LOCAL.get(p["country"])
     if loc and lang == local:
         return loc, lang
-    if loc and local == "zh" and lang == "zh-hant":
-        from opencc import OpenCC
-        return OpenCC("s2twp").convert(loc), "zh-hant"
+    tr = _tr(lang if lang != "zh-hant" else "zh").get(p["slug"])
+    if lang == "zh-hant":
+        src = loc if (loc and local == "zh") else tr
+        if src:
+            from opencc import OpenCC
+            return OpenCC("s2twp").convert(src), "zh-hant"
+    elif tr:
+        return tr, lang
     return en, "en"
+
+
+_TR = {}
+
+
+def _tr(lang):
+    """desc_tr/<lang>.json: translations of the English descriptions (slug -> text)"""
+    if lang not in _TR:
+        import json
+        f = os.path.join(HERE, "desc_tr", lang + ".json")
+        _TR[lang] = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    return _TR[lang]

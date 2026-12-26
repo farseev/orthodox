@@ -138,5 +138,15 @@
  "fbBtn": "Tampilkan unggahan Facebook",
  "fbNote": "Memuat halaman Facebook publik paroki. Facebook dapat menyimpan cookie.",
  "photoBy": "Foto",
- "photoAdd": "Apakah ini paroki Anda? Klaim halaman ini untuk menambahkan foto, berita, dan jadwal ibadah Anda sendiri."
+ "photoAdd": "Apakah ini paroki Anda? Klaim halaman ini untuk menambahkan foto, berita, dan jadwal ibadah Anda sendiri.",
+ "hPhotos": "Foto",
+ "hVideo": "Video",
+ "videoBtn": "Putar video",
+ "videoNote": "Diputar dari YouTube, yang dapat menyimpan cookie.",
+ "watchBtn": "Tonton video",
+ "hCredits": "Kredit gambar dan video",
+ "credPhoto": "Foto",
+ "credVideo": "Video",
+ "regionNote": "Pemandangan daerah sekitar. Paroki belum membagikan foto gerejanya.",
+ "credLine": "Semua foto digunakan dengan lisensi yang tercantum dan tetap milik pembuatnya. Konten Facebook dan YouTube ditampilkan melalui sematan resmi platform tersebut dan milik pemiliknya."
 }

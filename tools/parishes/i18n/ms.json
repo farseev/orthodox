@@ -138,5 +138,15 @@
  "fbBtn": "Tunjukkan hantaran Facebook",
  "fbNote": "Memuatkan halaman Facebook awam paroki. Facebook mungkin menetapkan kuki.",
  "photoBy": "Foto",
- "photoAdd": "Adakah ini paroki anda? Tuntut halaman ini untuk menambah foto, berita dan waktu ibadat anda sendiri."
+ "photoAdd": "Adakah ini paroki anda? Tuntut halaman ini untuk menambah foto, berita dan waktu ibadat anda sendiri.",
+ "hPhotos": "Foto",
+ "hVideo": "Video",
+ "videoBtn": "Main video",
+ "videoNote": "Dimainkan dari YouTube, yang mungkin menetapkan kuki.",
+ "watchBtn": "Tonton video",
+ "hCredits": "Kredit imej dan video",
+ "credPhoto": "Foto",
+ "credVideo": "Video",
+ "regionNote": "Pemandangan kawasan. Paroki belum berkongsi foto gerejanya.",
+ "credLine": "Semua foto digunakan di bawah lesen yang dinyatakan dan kekal milik pemiliknya. Kandungan Facebook dan YouTube dipaparkan melalui benaman platform itu sendiri dan milik pemiliknya."
 }
