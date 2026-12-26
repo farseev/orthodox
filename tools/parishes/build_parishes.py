@@ -12,7 +12,7 @@ import html, json, os, re, sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import design, media
+import design, media, rich
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tools", "parishes")
@@ -251,6 +251,78 @@ ICON_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>'
 
 
+def abs_url(u, up):
+    return SITE + "/" + u[len(up):] if u.startswith(up) else u
+
+
+def own_figure(p, f):
+    return ('<figure><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption><a href="%s" target="_blank" rel="noopener">%s</a></figcaption></figure>' % (
+        esc(f["src"]), f["w"], f["h"], esc(p["name"]), esc(f["page"]), esc(f["author"])))
+
+
+def walk_credit(p, T, ownp, photos):
+    """photographers and licences of the stills in the video (the loop is shared under the same licence)"""
+    fs = ownp[:1] or [photos[i - 1] for i in rich.WALKS[p["slug"]]]
+    seen = []
+    for f in fs:
+        c = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(f["page"]), esc(f["author"]))
+        if f["lic"]:
+            c += ', <a href="%s" target="_blank" rel="noopener license">%s</a>' % (esc(f["licurl"]), esc(f["lic"]))
+        if (f["author"], f["lic"]) not in [x[0] for x in seen]:
+            seen.append(((f["author"], f["lic"]), c))
+    return "%s: %s" % (esc(T["credPhoto"]), "; ".join(c for _, c in seen))
+
+
+def domain(u):
+    return re.sub(r"^https?://(www\.)?", "", u).rstrip("/")
+
+
+def rich_hero(p, T, lang, bg, bgimg, up, tmpl, dir_href, country, xcross, mother, place, badge, claimed, dirs, wa_claim, wa_fix, videos, walk, pcred):
+    """same hero content as the other pages, with the visitor's needs first: how to get there, the parish's own site, a look inside"""
+    b = ['<a class="btn pri" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(dirs), esc(T["mapBtn"]))]
+    if p["website"]:
+        b.append('<a class="btn gho" href="%s" target="_blank" rel="noopener">%s: %s</a>' % (esc(p["website"][0]), esc(T["lWebsite"]), esc(domain(p["website"][0]))))
+    if walk or videos:
+        b.append('<a class="btn gho" href="#%s">&#9654; %s</a>' % ("walk" if walk else "video", esc(T["watchBtn"])))
+    tools = "" if claimed else '<div class="tools2"><a href="%s" target="_blank" rel="noopener">%s</a><a href="%s" target="_blank" rel="noopener">%s</a></div>' % (
+        esc(wa_claim), esc(T["claimBtn"]), esc(wa_fix), esc(T["fixBtn"]))
+    return ('<section class="phx rich%s" aria-label="%s">%s%s<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="%sindex.html">%s</a> › <a href="%s">%s</a> › %s</nav>'
+            '%s<span class="kicker">%s · %s</span><h1><bdi>%s</bdi></h1><p class="where">%s</p><div class="ctas">%s</div>%s%s</div>%s</section>') % (
+        "" if bgimg else " nophoto", esc(p["name"]), bg, rich.hero_video(walk, T, lang, esc), up, esc(tmpl["home"]), esc(dir_href), esc(T["crumbDir"]), esc(country),
+        xcross, esc(T["kicker"]), esc(mother), esc(p["name"]), esc(place), "".join(b), badge, tools, ('<p class="pcred">%s</p>' % pcred) if pcred else "")
+
+
+def rich_visit(p, T):
+    """service times, address and contacts straight under the hero"""
+    if p["services"]:
+        sv = "".join('<p>%s <span class="t">%s</span> %s</p>' % (esc(T[WHEN[s["when"]]]), esc(s["time"]), esc(T[SVC[s["svc"]]])) for s in p["services"][:4])
+    else:
+        sv = '<p class="muted">%s</p>' % esc(T["svcNone"])
+    ad = "<p><bdi>%s</bdi></p>" % esc(p["address"]) if p["address"] else '<p class="muted">%s</p>' % esc(T["noFixed"] if p["no_fixed"] else T["noAddress"])
+    co = ""
+    if p["phone"]:
+        co += '<p><a href="tel:%s" dir="ltr">%s</a></p>' % (esc(re.sub(r"[^\d+]", "", p["phone"].split("/")[0])), esc(p["phone"]))
+    if p["email"]:
+        e = p["email"].split("/")[0].strip()
+        co += '<p><a href="mailto:%s" dir="ltr">%s</a></p>' % (esc(e), esc(e))
+    co = co or '<p class="muted">%s</p>' % esc(T["contactsNone"])
+    return '<div class="visit"><div><b>%s</b>%s</div><div><b>%s</b>%s</div><div><b>%s</b>%s</div></div>' % (esc(T["hServices"]), sv, esc(T["lAddress"]), ad, esc(T["hContacts"]), co)
+
+
+def rich_find(p, T, lang, dirs, maps, addr):
+    """map pinned to the church's own Google listing, with the parish's official pages beside it"""
+    src = rich.map_embed(p, lang)
+    frame = '<iframe src="%s" title="%s: %s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' % (esc(src), esc(T["mapLabel"]), esc(p["name"])) if src else ""
+    links = [(T["lWebsite"], u) for u in p["website"]] + [("Facebook", u) for u in p["facebook"]] + [("Instagram", u) for u in p["instagram"]] + [
+        ("VK" if "vk.com" in u else T["lOther"], u) for u in p["other"]]
+    off = '<ul class="off">%s</ul>' % "".join('<li><a href="%s" target="_blank" rel="noopener">%s<span>%s</span></a></li>' % (
+        esc(u), esc(l), esc(domain(u).split("/")[0])) for l, u in links) if links else ""
+    ad = "<bdi>%s</bdi>" % esc(p["address"]) if p["address"] else esc(T["noFixed"] if p["no_fixed"] else T["noAddress"])
+    return ('<div class="find wide%s">%s<div class="side"><p class="ad">%s</p><div class="ctas"><a class="btn pri" href="%s" target="_blank" rel="noopener">%s</a>'
+            '<a class="btn gho" href="%s" target="_blank" rel="noopener">%s</a></div>%s</div></div>') % (
+        "" if src else " nomap", frame, ad, esc(dirs), esc(T["mapBtn"]), esc(maps), esc(T["mapOpen"]), off)
+
+
 def build_page(p, lang, T, tmpl):
     terr, langs = names(lang)
     iso = ISO[p["country"]]
@@ -336,6 +408,12 @@ def build_page(p, lang, T, tmpl):
     deep, mid, wash = design.PAL[colour]
     M = media.media(p["slug"])
     photos, region, videos = M["photos"], M["region"], M["videos"]
+    R = p["slug"] in rich.SLUGS
+    RS = rich.STR[lang]
+    ownp = rich.own(p["slug"], up) if R else []
+    if ownp:
+        photos, region = ownp + photos, None
+    walk = rich.walk(p["slug"], up, bool(ownp)) if R else None
     ph = photos[0] if photos else None
     bgimg = ph or region
     fbs = design.fb_pages(p)
@@ -369,7 +447,9 @@ def build_page(p, lang, T, tmpl):
     if bgimg:
         bg = '<img class="bg" src="%s" alt="" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"%s onerror="this.remove()">' % (
             esc(bgimg["src"]), (' style="object-position:%s"' % bgimg["pos"]) if bgimg.get("pos") else "")
-        if ph:
+        if ph and ph.get("own"):
+            pcred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(T["credPhoto"]), esc(ph["page"]), esc(ph["author"]))
+        elif ph:
             pcred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>' % (
                 esc(T["credPhoto"]), esc(ph["page"]), esc(ph["author"]), esc(ph["licurl"]), esc(ph["lic"]))
         else:
@@ -389,11 +469,22 @@ def build_page(p, lang, T, tmpl):
         ('<p class="pcred">%s</p>' % pcred) if pcred else "")
     if not ph and not claimed:
         hero += '<div class="addph narrow"><span>%s</span><a href="%s" target="_blank" rel="noopener">%s%s</a></div>' % (esc(T["photoAdd"]), esc(wa_claim), ICON_WA, esc(T["claimBtn"]))
+    if R and walk:  # the video's own first frame as the still: hosted here, so the hero never depends on another server
+        if not ownp:
+            f0 = photos[rich.WALKS[p["slug"]][0] - 1]
+            pcred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>' % (
+                esc(T["credPhoto"]), esc(f0["page"]), esc(f0["author"]), esc(f0["licurl"]), esc(f0["lic"]))
+        bg = '<img class="bg" src="%s" alt="" fetchpriority="high" decoding="async">' % esc(walk[1])
+    if R:
+        hero = rich_hero(p, T, lang, bg, bgimg, up, tmpl, dir_href, country, xcross, mother, place, badge, claimed, dirs, wa_claim, wa_fix, videos, walk, pcred)
+        hero += rich_visit(p, T)
+        if not ph and not claimed:
+            hero += '<div class="addph narrow"><span>%s</span><a href="%s" target="_blank" rel="noopener">%s%s</a></div>' % (esc(T["photoAdd"]), esc(wa_claim), ICON_WA, esc(T["claimBtn"]))
     main = '<main class="narrow parish">'
     # gallery: the parish's own freely licensed photos, uncropped, in icon-ark frames
     gal = ""
     if len(photos) > 1:
-        gal = '<div class="gal">' + "".join('<figure><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></a><figcaption>%s, <a href="%s" target="_blank" rel="noopener license">%s</a></figcaption></figure>' % (
+        gal = '<div class="gal%s">' % ((" wide" + (" two" if len(photos) < 4 else "")) if R else "") + "".join(own_figure(p, f) if f.get("own") else '<figure><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></a><figcaption>%s, <a href="%s" target="_blank" rel="noopener license">%s</a></figcaption></figure>' % (
             esc(f["page"]), esc(f["thumb"]), esc(p["name"]), esc(f["author"]), esc(f["licurl"]), esc(f["lic"])) for f in photos[1:]) + "</div>"
     vid = ""
     if videos:
@@ -404,7 +495,12 @@ def build_page(p, lang, T, tmpl):
     bandimg = (photos[1] if len(photos) > 1 else bgimg)
     band_bg = ('<img class="bg" src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' % esc(bandimg["thumb"])) if bandimg else ""
     main += sec("about", T["hAbout"], about_html)
+    if walk:
+        main += sec("walk", RS[0], '<figure class="walk wide"><video controls muted loop playsinline preload="none" poster="%s" src="%s"></video><figcaption>%s</figcaption></figure>' % (
+            esc(walk[1]), esc(walk[0]), esc(RS[2]) + " " + walk_credit(p, T, ownp, photos)), editable=False)
     main += sec("glance", T["hGlance"], glance_html)
+    if R:
+        main += sec("map", T["mapLabel"], rich_find(p, T, lang, dirs, maps, addr), editable=False)
     main += sec("services", T["hServices"], svc)
     main += sec("clergy", T["hClergy"], cl)
     main += sec("contacts", T["hContacts"], ct)
@@ -421,6 +517,8 @@ def build_page(p, lang, T, tmpl):
     main += '<p class="disc">%s</p><p><a href="%s">%s %s</a></p></main>' % (esc(T["disclaimer"]), esc(dir_href), "→" if lang == "ar" else "←", esc(T["backDir"]))
     if fb_html or vid:
         main = main.replace("</main>", FBJS + "</main>")
+    if walk:
+        main = main.replace("</main>", rich.JS + "</main>")
     main = hero + main.replace('<main class="narrow parish">', '<main class="narrow parish">', 1)
 
     # head
@@ -438,7 +536,7 @@ def build_page(p, lang, T, tmpl):
     if same:
         church["sameAs"] = same
     if ph:
-        church["image"] = [f["src"] for f in photos]
+        church["image"] = [abs_url(f["src"], up) for f in photos]
     if p["phone"]:
         church["telephone"] = p["phone"].split("/")[0].strip()
     hours = []
@@ -465,9 +563,9 @@ def build_page(p, lang, T, tmpl):
             "<meta property=\"og:type\" content=\"place\"><meta property=\"og:title\" content=\"%s\"><meta property=\"og:description\" content=\"%s\">"
             "<meta property=\"og:url\" content=\"%s\"><meta property=\"og:site_name\" content=\"orthodox.sg\"><meta name=\"twitter:card\" content=\"summary\">\n"
             "<script type=\"application/ld+json\">%s</script>\n%s\n%s\n</head>\n") % (
-        tmpl["headtop"], esc(title), esc(desc), url, alts, esc(title), esc(desc), url, ld, tmpl["style"], CSS + "<style>:root{--acc-deep:%s;--acc-mid:%s;--acc-wash:%s}</style>" % (deep, mid, wash))
+        tmpl["headtop"], esc(title), esc(desc), url, alts, esc(title), esc(desc), url, ld, tmpl["style"], CSS + (rich.CSS if R else "") + "<style>:root{--acc-deep:%s;--acc-mid:%s;--acc-wash:%s}</style>" % (deep, mid, wash))
     if ph:
-        head = head.replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % esc(ph["src"]))
+        head = head.replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % esc(abs_url(ph["src"], up)))
     hdr, ftr = chrome(tmpl, lang, p["slug"], p, place)
     return "<!DOCTYPE html>\n" + tmpl["htmltag"] + "\n" + head + hdr + main + ftr
 
@@ -530,5 +628,29 @@ def write_llms(data):
     open(lp, "w", encoding="utf-8").write(s)
 
 
+def preview(mediadir, out):
+    """local preview with every church's own photos, cleared or not (English and Russian); nothing here is for publishing"""
+    rich.PREVIEW = os.path.abspath(mediadir)
+    data = json.load(open(os.path.join(HERE, "parishes.json"), encoding="utf-8"))
+    for lang in ("en", "ru"):
+        T = json.load(open(os.path.join(HERE, "i18n", lang + ".json"), encoding="utf-8"))
+        tmpl = load_template(lang)
+        d = os.path.join(out, "parish", "" if lang == "en" else lang)
+        os.makedirs(d, exist_ok=True)
+        for p in data:
+            if p["slug"] not in rich.SLUGS:
+                continue
+            s = build_page(p, lang, T, tmpl)
+            up = rel_up(lang)
+            s = re.sub(r'(href|src)="%s(?!parish/media)' % re.escape(up), r'\1="%s/' % SITE, s)
+            s = re.sub(r'data-u="(?!(?:\.\./|ru/)?[a-z0-9-]+\.html")(?:\.\./)?', 'data-u="%s/parish/' % SITE, s)
+            s = re.sub(r'<script async src="https://www.googletagmanager[^>]*></script>\s*<script>.*?</script>', "", s, count=1, flags=re.S)
+            s = s.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
+            open(os.path.join(d, p["slug"] + ".html"), "w", encoding="utf-8").write(s)
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 4 and sys.argv[1] == "--preview":
+        preview(sys.argv[2], sys.argv[3])
+    else:
+        main()

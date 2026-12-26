@@ -1,0 +1,55 @@
+{
+ "_note": "Set cleared to true only when the parish or diocese has agreed in writing that orthodox.sg may show its photos; record who agreed and when in 'by'.",
+ "sources": {
+  "dioceseofthailand.org": {
+   "name": "Diocese of Thailand (dioceseofthailand.org)",
+   "cleared": false,
+   "by": ""
+  },
+  "orthodoxchurchcambodia.org": {
+   "name": "Orthodox Christian Church of Cambodia (orthodoxchurchcambodia.org)",
+   "cleared": false,
+   "by": ""
+  },
+  "phvieparchy.org": {
+   "name": "Diocese of the Philippines and Vietnam (phvieparchy.org)",
+   "cleared": false,
+   "by": ""
+  },
+  "orthodoxchurch.sg": {
+   "name": "Holy Resurrection Orthodox Cathedral (orthodoxchurch.sg)",
+   "cleared": false,
+   "by": ""
+  },
+  "omsgsa.org": {
+   "name": "Orthodox Metropolitanate of Singapore and South Asia (omsgsa.org)",
+   "cleared": false,
+   "by": ""
+  },
+  "khram-pokrova.blogspot.com": {
+   "name": "Church of the Protection, Pattaya (khram-pokrova.blogspot.com)",
+   "cleared": false,
+   "by": ""
+  },
+  "phuket.ortox.ru": {
+   "name": "Holy Trinity Church, Phuket (phuket.ortox.ru)",
+   "cleared": false,
+   "by": ""
+  },
+  "huahin.cerkov.ru": {
+   "name": "Church of the Holy Royal Passion-Bearers, Hua Hin (huahin.cerkov.ru)",
+   "cleared": false,
+   "by": ""
+  },
+  "hramkochang.pravorg.ru": {
+   "name": "Church of St Sergius, Koh Chang (hramkochang.pravorg.ru)",
+   "cleared": false,
+   "by": ""
+  },
+  "hramchiangmai.pravorg.ru": {
+   "name": "Church of St Vladimir, Chiang Mai (hramchiangmai.pravorg.ru)",
+   "cleared": false,
+   "by": ""
+  }
+ }
+}

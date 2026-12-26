@@ -242,3 +242,18 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
   (S$18,000 / S$20,529 / S$2,529 carried over), both bars at 100%, and the appeal box marked `covered`
   (gold dot instead of the orange alert dot). For December, start a `DON_DEC` block and drop `covered`
   until the month is met again.
+
+## Update of 26 December 2026 — richer parish pages (42 parishes)
+
+- `tools/parishes/rich.py` lists the 42 parishes (`SLUGS`) whose pages have the fuller look, in all 20 languages. Sections and
+  their order are unchanged; added are a taller hero with directions, the official website and the video first, a strip with
+  service times, address and contacts under it, a framed gallery, and a **Map** section with the parish's official pages.
+- **Google map**: pinned to the church's own Google listing (its CID is read from the *place ID* in `parishes.json`). Where only the
+  town is known there is no embedded map, so nobody is sent to the wrong door. The map loads from Google when scrolled into view.
+- **Walkthrough videos** (Bangkok, Phuket, Ratchaburi, Chiang Mai): silent loops made by `tools/parishes/walk.py` from the
+  Wikimedia Commons photos already shown on those pages, credited in the video caption; files in `parish/media/<slug>/`. Those made from CC BY-SA photos are CC BY-SA.
+  Behind the hero they play only on screens 768 px and wider, never with "reduce motion" or data-saver, and have a pause button.
+- **A parish's own website photos still need its permission.** `tools/parishes/permissions.json` lists the sources; when a parish or
+  diocese agrees in writing, set `cleared` to `true` (and note who and when), copy its photos to `parish/media/<slug>/` and their list to
+  `tools/parishes/own.json`, then build. `build_parishes.py --preview <media dir> <out dir>` makes a local preview without publishing.
+- The new strings (`STR` in `rich.py`) are machine-translated except English — please review.
