@@ -11,6 +11,9 @@ Claims and corrections go to WhatsApp with a pre-filled message (no backend).
 import html, json, os, re, sys
 from urllib.parse import quote
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import design
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tools", "parishes")
 SITE = "https://orthodox.sg"
@@ -179,9 +182,26 @@ CSS = """<style id="parishcss">
 .reslinks span{font-size:.86rem;color:var(--ink-2)}
 .srcs{font-size:.88rem;padding-inline-start:20px}.srcs li{margin:4px 0}
 .disc{font-size:.84rem;color:var(--ink-2);margin:18px 0 30px}
+main.parish .ph-head .kicker{color:var(--acc-deep)}
+main.parish .psec h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc-mid);margin-inline-end:10px;vertical-align:middle;position:relative;top:-2px}
+.phero{margin:18px 0 0;background:var(--raised);padding:12px;border:1px solid var(--gold)}
+.phero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--acc-wash)}
+.phero .orn{display:block;width:100%;height:auto}
+.phero .orn.band{aspect-ratio:720/200}.phero img+.orn.band{display:none}.phero.noimg img,.phero.noimg figcaption{display:none}.phero.noimg img+.orn.band{display:block}.phero .orn.strip{aspect-ratio:720/30;margin-top:10px}
+.phero figcaption{font-size:.78rem;color:var(--ink-2);margin-top:8px}
+.phero figcaption a{color:var(--ink-2)}
+.phero .add{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:10px;font-size:.86rem;color:var(--ink-2)}
+.phero .add a{color:var(--acc-deep);font-weight:600}
+.lead{font:400 1.18rem/1.55 var(--serif);color:var(--ink);border-inline-start:3px solid var(--acc-mid);background:var(--raised);padding:14px 18px;margin-bottom:14px;max-width:none}
+.fbbox{border:1px solid var(--hairline);background:var(--raised);padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fbbox iframe{border:0;width:100%;max-width:500px;height:560px;display:block}
 @media(max-width:560px){.glance{grid-template-columns:1fr}.glance dt{border-bottom:0;padding-bottom:0}.svc li{grid-template-columns:64px 1fr}.svc li .w{grid-column:1/-1;color:var(--ink-2);font-size:.86rem}}
 </style>"""
 
+FBJS = ("<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fb]');if(!b)return;"
+        "var f=document.createElement('iframe');f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(b.getAttribute('data-fb'))"
+        "+'&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';"
+        "f.title=b.getAttribute('data-t');f.loading='lazy';f.setAttribute('allow','encrypted-media');b.parentNode.replaceChild(f,b)});</script>")
 ICON_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18l1.1-3.3A7.5 7.5 0 1 1 10 17.6L6 18Z"/><path d="M9 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>'
 ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>'
 
@@ -262,6 +282,27 @@ def build_page(p, lang, T, tmpl):
         about.append(fill(T[FACT[f["k"]]], **f["p"]))
     about_html = "<p>" + " ".join(esc(a) for a in about) + "</p>"
 
+    # bespoke description (page language, else English) and the per-parish look
+    dtext, dlang = design.description(p, lang)
+    if dtext:
+        about_html = '<p class="lead%s"%s>%s</p>' % ("", (' lang="%s"' % HREFLANG.get(dlang, dlang)) if dlang != lang else "", esc(dtext)) + about_html
+    colour = design.accent(p["slug"])
+    motif = design.MOTIF.get(p["mother"], "byz")
+    deep, mid, wash = design.PAL[colour]
+    ph = design.photo(p["slug"])
+    if ph:
+        hero = ('<figure class="phero"><img src="%s" alt="%s"%s loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.className+=\' noimg\'">'
+                '%s%s<figcaption>%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>, Wikimedia Commons</figcaption></figure>') % (
+            esc(ph["src"]), esc(p["name"]), (' style="object-position:%s"' % ph["pos"]) if ph["pos"] else "",
+            design.ornament(p["slug"], motif, colour).replace('class="orn"', 'class="orn band"'), design.ornament(p["slug"], motif, colour, 30, strip=True).replace('class="orn"', 'class="orn strip"'),
+            esc(T["photoBy"]), esc(ph["page"]), esc(ph["author"]), esc(ph["licurl"]), esc(ph["lic"]))
+    else:
+        hero = '<figure class="phero">%s%s</figure>' % (design.ornament(p["slug"], motif, colour).replace('class="orn"', 'class="orn band"'),
+            "" if claimed else '<figcaption class="add"><span>%s</span><a href="%s" target="_blank" rel="noopener">%s</a></figcaption>' % (esc(T["photoAdd"]), esc(wa_claim), esc(T["claimBtn"])))
+    fbs = design.fb_pages(p)
+    fb_html = "".join('<div class="fbbox"><p class="ph-note">%s</p><button class="btn gho" type="button" data-fb="%s" data-t="%s">%s</button></div>' % (
+        esc(T["fbNote"]), esc(u), esc(p["name"]), esc(T["fbBtn"])) for u in fbs[:1])
+
     # give
     give = ('<div class="give"><div class="blur" aria-hidden="true"><span class="qr"></span><div style="width:70%%"></div><div style="width:55%%"></div>'
             '<div style="width:62%%"></div><div style="width:40%%"></div></div><div class="over"><p>%s</p><a class="btn pri" href="%s" target="_blank" rel="noopener">%s%s</a></div></div>'
@@ -287,20 +328,25 @@ def build_page(p, lang, T, tmpl):
         return '<section class="psec" id="%s"><h2>%s</h2>%s%s</section>' % (id_, esc(h), body, edit if editable else "")
 
     dir_href = up + "index.html#parishes"
-    main = ('<main class="narrow"><nav class="crumb" aria-label="Breadcrumb"><a href="%sindex.html">%s</a> › <a href="%s">%s</a> › %s</nav>'
+    main = ('<main class="narrow parish" style="--acc-deep:%s;--acc-mid:%s;--acc-wash:%s"><nav class="crumb" aria-label="Breadcrumb"><a href="%sindex.html">%s</a> › <a href="%s">%s</a> › %s</nav>'
             '<header class="ph-head"><span class="kicker">%s</span><h1>%s</h1><p class="where">%s</p>%s%s</header>') % (
-        up, esc(tmpl["home"]), esc(dir_href), esc(T["crumbDir"]), esc(country),
+        deep, mid, wash, up, esc(tmpl["home"]), esc(dir_href), esc(T["crumbDir"]), esc(country),
         esc(T["kicker"]), "<bdi>%s</bdi>" % esc(p["name"]), esc(place), badge, ctas)
+    main = main.replace("</nav>", "</nav>" + hero, 1)
+    main += sec("about", T["hAbout"], about_html)
     main += sec("glance", T["hGlance"], glance_html)
     main += sec("services", T["hServices"], svc)
     main += sec("clergy", T["hClergy"], cl)
     main += sec("contacts", T["hContacts"], ct)
-    main += sec("about", T["hAbout"], about_html)
+    if fb_html:
+        main += sec("facebook", T["hFb"], fb_html, editable=False)
     main += sec("give", T["hGive"], give, editable=False)
     main += claimbox
     main += sec("read", T["hMore"], res_html, editable=False)
     main += sec("sources", T["hSources"], srcs, editable=False)
     main += '<p class="disc">%s</p><p><a href="%s">%s %s</a></p></main>' % (esc(T["disclaimer"]), esc(dir_href), "→" if lang == "ar" else "←", esc(T["backDir"]))
+    if fb_html:
+        main = main.replace("</main>", FBJS + "</main>")
 
     # head
     title = "%s — %s | orthodox.sg" % (p["name"], fill(T["titleTail"], place=place))
@@ -309,13 +355,15 @@ def build_page(p, lang, T, tmpl):
     alts += '<link rel="alternate" hreflang="x-default" href="%s">' % page_url(p["slug"], "en")
     sv_text = "; ".join("%s %s %s" % (T[WHEN[s["when"]]], s["time"], T[SVC[s["svc"]]]) for s in p["services"]) or T["svcNone"]
     church = {"@type": "Church", "@id": url + "#church", "name": p["name"], "url": url, "inLanguage": HREFLANG.get(lang, lang),
-              "description": " ".join(about), "address": {"@type": "PostalAddress", "addressCountry": iso, "addressLocality": p["city"]},
+              "description": (dtext if dtext and dlang == lang else " ".join(about)), "address": {"@type": "PostalAddress", "addressCountry": iso, "addressLocality": p["city"]},
               "hasMap": maps, "isAccessibleForFree": True, "publicAccess": True}
     if p["address"]:
         church["address"]["streetAddress"] = p["address"]
     same = p["website"] + p["facebook"] + p["instagram"] + p["other"]
     if same:
         church["sameAs"] = same
+    if ph:
+        church["image"] = ph["src"]
     if p["phone"]:
         church["telephone"] = p["phone"].split("/")[0].strip()
     hours = []
@@ -343,6 +391,8 @@ def build_page(p, lang, T, tmpl):
             "<meta property=\"og:url\" content=\"%s\"><meta property=\"og:site_name\" content=\"orthodox.sg\"><meta name=\"twitter:card\" content=\"summary\">\n"
             "<script type=\"application/ld+json\">%s</script>\n%s\n%s\n</head>\n") % (
         tmpl["headtop"], esc(title), esc(desc), url, alts, esc(title), esc(desc), url, ld, tmpl["style"], CSS)
+    if ph:
+        head = head.replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % esc(ph["src"]))
     hdr, ftr = chrome(tmpl, lang, p["slug"])
     return "<!DOCTYPE html>\n" + tmpl["htmltag"] + "\n" + head + hdr + main + ftr
 

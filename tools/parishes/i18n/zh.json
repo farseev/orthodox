@@ -133,5 +133,10 @@
  "lkFastD": "今天可以吃什么，以及堂区附近适合斋期的餐饮。",
  "lkBlog": "信仰读物",
  "lkBlogD": "关于祈祷、斋戒、告解和教会生活的短文。",
- "editCta": "资料过时或缺失？认领此页面即可编辑。"
+ "editCta": "资料过时或缺失？认领此页面即可编辑。",
+ "hFb": "Facebook 最新动态",
+ "fbBtn": "显示 Facebook 帖子",
+ "fbNote": "将加载堂区的公开 Facebook 页面，Facebook 可能会设置 Cookie。",
+ "photoBy": "照片",
+ "photoAdd": "这是您的堂区吗？认领此页面，即可添加您自己的照片、消息和礼拜时间。"
 }

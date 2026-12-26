@@ -133,5 +133,10 @@
  "lkFastD": "What to eat today, and fasting-friendly food near the parishes.",
  "lkBlog": "Readings on the faith",
  "lkBlogD": "Short articles on prayer, fasting, confession and church life.",
- "editCta": "Out of date or missing? Claim this page to edit it."
+ "editCta": "Out of date or missing? Claim this page to edit it.",
+ "hFb": "Latest from Facebook",
+ "fbBtn": "Show Facebook posts",
+ "fbNote": "Loads the parish's public Facebook page. Facebook may set cookies.",
+ "photoBy": "Photo",
+ "photoAdd": "Is this your parish? Claim the page to add your own photos, news and service times."
 }

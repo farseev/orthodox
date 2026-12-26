@@ -133,5 +133,10 @@
   "rocor": "Église orthodoxe russe hors frontières",
   "syr": "Église syriaque orthodoxe",
   "goc": "Vieux-calendaristes grecs (sans communion avec les autres Églises orthodoxes)"
- }
+ },
+ "hFb": "Dernières nouvelles sur Facebook",
+ "fbBtn": "Afficher les publications Facebook",
+ "fbNote": "Charge la page Facebook publique de la paroisse. Facebook peut déposer des cookies.",
+ "photoBy": "Photo",
+ "photoAdd": "C’est votre paroisse ? Revendiquez la page pour ajouter vos propres photos, nouvelles et horaires."
 }
