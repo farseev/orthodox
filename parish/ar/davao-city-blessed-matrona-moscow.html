@@ -366,7 +366,8 @@ if(o.data){window.pcal=function(z){F=z;draw()};var j=D.createElement('script');j
 <a href="../../blog/ar/index.html?lang=ar">مطالعات</a><a href="../../bible.html?lang=en">الكتاب المقدس المسموع</a><a href="../../index.html?lang=ar#parishes">الرعايا</a><a href="../../index.html?lang=ar#donate">ادعم المشروع</a></nav><p class="d"><a href="../../index.html">orthodox.sg</a> · المسيحية الأرثوذكسية في آسيا. هذه الصفحة جزء من دليل الرعايا الأرثوذكسية في جنوب شرق آسيا على orthodox.sg. وليست صفحة رسمية للرعية ما لم تُعلَّم بأنها موثقة. يُرجى التأكد من مواعيد الصلوات مع الرعية قبل الذهاب.</p></div></footer><script>(function(){var a=document.querySelector('.top .nav a[aria-current="page"]');
 if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}})();</script>
 <script id="langparam">(function(){
-  var LANGS={en:1,ru:1,zh:1,ms:1,ta:1,id:1,vi:1,th:1,ko:1,ja:1,tl:1,es:1,pt:1,fr:1,de:1,el:1,ar:1,ro:1,"zh-hant":1,"hi":1};
+  var LANGS={en:1,ru:1,zh:1,ms:1,ta:1,id:1,vi:1,th:1,ko:1,ja:1,tl:1,es:1,pt:1,fr:1,de:1,el:1,ar:1,ro:1,"zh-hant":1,"hi":1,"my":1,"km":1,"lo":1,"ml":1};
+  var NOREAD={my:1,km:1,lo:1,ml:1};
   function ok(l){return !!LANGS[l];}
   var params; try{params=new URLSearchParams(location.search);}catch(e){params=new URLSearchParams();}
   var q=params.get("lang");
@@ -393,7 +394,8 @@ if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});
     var base=body, qs="", qi=body.indexOf("?");
     if(qi>=0){ base=body.slice(0,qi); qs=body.slice(qi+1); }
     var sp=new URLSearchParams(qs);
-    if(/bible\.html$/.test(base)){ sp.set("lang", lang==="ru"?"ru":"en"); }
+    if(/bible\.html$/.test(base)){ sp.set("lang", lang==="ru"||NOREAD[lang]?lang:"en"); }
+    else if(NOREAD[lang] && /(?:^|\/)blog\//.test(base)) sp.delete("lang");
     else if(lang==="en" && !force) sp.delete("lang"); else sp.set("lang", lang);
     var s=sp.toString();
     return base+(s?"?"+s:"")+hash;

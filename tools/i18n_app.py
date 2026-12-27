@@ -22,10 +22,11 @@ import hashlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_PAGES = ["russian-orthodox-church.html", "calendar.html", "fasting.html", "liturgy.html", "bible.html"]
 EXISTING = ["en", "ru", "zh", "ms", "ta", "id", "vi", "th", "ko", "ja", "tl", "es", "pt", "fr", "de", "el", "ar", "ro"]
-NEW = ["zh-hant", "hi"]
-OPTION = {"zh-hant": "繁體中文", "hi": "हिन्दी"}
-LOCALE = {"zh-hant": "zh-TW", "hi": "hi-IN"}
-AFTER = {"zh-hant": "zh", "hi": "ta"}          # position in lists and <select>
+NEW = ["zh-hant", "hi", "ml", "my", "km", "lo"]
+APP_ONLY = ["my", "km", "lo", "ml"]      # the main pages have these languages, the Readings do not (yet): links to the Readings open the English text
+OPTION = {"zh-hant": "繁體中文", "hi": "हिन्दी", "ml": "മലയാളം", "my": "မြန်မာ", "km": "ខ្មែរ", "lo": "ລາວ"}
+LOCALE = {"zh-hant": "zh-TW", "hi": "hi-IN", "ml": "ml", "my": "my", "km": "km", "lo": "lo"}   # the last four are formatted by lang-names.js
+AFTER = {"zh-hant": "zh", "hi": "ta", "ml": "ta", "my": "th", "km": "my", "lo": "km"}          # position in lists and <select>
 PH_RE = re.compile(r"</?g\d+>|<x\d+/>|\{[a-z]\}")
 # language-keyed objects that describe content languages (prayer tabs etc.), not the interface language
 NOT_UI = {"LANG_LABEL", "TABLABEL", "TABTITLE", "map", "LEAD", "TABS"}
@@ -500,6 +501,19 @@ def add_to_langparam(doc, codes):
                        r"var bm=path.match(/\/blog\/([a-z]{2}(?:-[a-z]{4})?)(?:\/|$)/);")
 
 
+def app_only_links(doc):
+    """?lang= handler of a main or parish page: keep the APP_ONLY languages in every link except those to the Readings."""
+    doc = add_to_langparam(doc, APP_ONLY)
+    if "NOREAD" not in doc:
+        doc = doc.replace("  function ok(l){return !!LANGS[l];}", "  var NOREAD={%s};\n  function ok(l){return !!LANGS[l];}" % ",".join("%s:1" % c for c in APP_ONLY), 1)
+        doc = doc.replace("    else if(lang===\"en\" && !force) sp.delete(\"lang\");", "    else if(NOREAD[lang] && /(?:^|\\/)blog\\//.test(base)) sp.delete(\"lang\");\n    else if(lang===\"en\" && !force) sp.delete(\"lang\");", 1)
+        if "sp.set(\"lang\", lang===\"ru\"?\"ru\":\"en\")" in doc:         # the Audio Bible page has these languages too
+            doc = doc.replace("sp.set(\"lang\", lang===\"ru\"?\"ru\":\"en\")", "sp.set(\"lang\", lang===\"ru\"||NOREAD[lang]?lang:\"en\")", 1)
+        else:                                                              # path without the Bible rule (Dormition and home page)
+            doc = doc.replace("    if(lang===\"en\" && !force) sp.delete(\"lang\");", "    if((lang===\"en\" && !force) || (NOREAD[lang] && /(?:^|\\/)blog\\//.test(base))) sp.delete(\"lang\");", 1)
+    return doc
+
+
 def build(tms):
     """Called by tools/i18n.py build. Adds every fully translated language to the app pages."""
     live = []
@@ -525,7 +539,9 @@ def build(tms):
         files = [os.path.join(ROOT, p) for p in APP_PAGES] + glob.glob(os.path.join(ROOT, "blog", "**", "*.html"), recursive=True)
         for f in files:
             s = read(f)
-            n = add_to_langparam(s, live)
+            n = add_to_langparam(s, [c for c in live if c not in APP_ONLY])
+            if os.path.basename(f) in APP_PAGES and os.path.dirname(f) == ROOT and all(c in live for c in APP_ONLY):
+                n = app_only_links(n)
             if n != s:
                 write(f, n)
     return live

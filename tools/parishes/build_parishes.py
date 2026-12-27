@@ -9,6 +9,8 @@ the same order; unknown facts show an empty state with a "claim this page" promp
 Claims and corrections go to WhatsApp with a pre-filled message (no backend).
 """
 import html, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import i18n_app
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -172,6 +174,7 @@ def chrome(t, lang, slug, p=None, place=""):
     ftr = re.sub(r'<p class="d">.*?</p>', "", ftr, flags=re.S)
     ftr = ftr.replace("/\\/blog\\/([a-z]{2}(?:-[a-z]{4})?)(?:\\/|$)/", "/\\/(?:blog|parish)\\/([a-z]{2}(?:-[a-z]{4})?)(?:\\/|$)/")
     ftr = ftr.replace("/\\/blog(?:\\/|$)/.test(path)", "/\\/(?:blog|parish)(?:\\/|$)/.test(path)")
+    ftr = i18n_app.app_only_links(ftr)   # Burmese, Khmer, Lao, Malayalam: links keep the language, except those to the Readings
     return hdr, ftr
 
 

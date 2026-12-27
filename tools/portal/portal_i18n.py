@@ -1300,3 +1300,7 @@ for _l, _v in MAP.items():
     T[_l]["pMap"] = _v
     T[_l]["pMapLbl"] = MAP_LBL.get(_l, "Google Maps")
     T[_l]["pMapTown"] = MAP_TOWN[_l]
+
+# Burmese, Khmer, Lao and Malayalam
+from portal_i18n4 import T4
+T.update(T4)

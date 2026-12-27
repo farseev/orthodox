@@ -366,7 +366,8 @@ if(o.data){window.pcal=function(z){F=z;draw()};var j=D.createElement('script');j
 <a href="../../blog/ta/index.html?lang=ta">வாசிப்பு</a><a href="../../bible.html?lang=en">ஒலி வேதாகமம்</a><a href="../../index.html?lang=ta#parishes">பங்குகள்</a><a href="../../index.html?lang=ta#donate">திட்டத்தை ஆதரிக்க</a></nav><p class="d"><a href="../../index.html">orthodox.sg</a> · ஆசியாவில் ஆர்த்தடாக்ஸ் கிறிஸ்தவம். இந்தப் பக்கம் orthodox.sg-இன் தென்கிழக்கு ஆசிய ஆர்த்தடாக்ஸ் பங்குகளின் அடைவின் ஒரு பகுதி. உரிமை கோரப்பட்டது எனக் குறிக்கப்படாத வரை இது பங்கின் அதிகாரப்பூர்வப் பக்கம் அல்ல. செல்லும் முன் வழிபாட்டு நேரங்களைப் பங்கிடம் உறுதிப்படுத்துங்கள்.</p></div></footer><script>(function(){var a=document.querySelector('.top .nav a[aria-current="page"]');
 if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}})();</script>
 <script id="langparam">(function(){
-  var LANGS={en:1,ru:1,zh:1,ms:1,ta:1,id:1,vi:1,th:1,ko:1,ja:1,tl:1,es:1,pt:1,fr:1,de:1,el:1,ar:1,ro:1,"zh-hant":1,"hi":1};
+  var LANGS={en:1,ru:1,zh:1,ms:1,ta:1,id:1,vi:1,th:1,ko:1,ja:1,tl:1,es:1,pt:1,fr:1,de:1,el:1,ar:1,ro:1,"zh-hant":1,"hi":1,"my":1,"km":1,"lo":1,"ml":1};
+  var NOREAD={my:1,km:1,lo:1,ml:1};
   function ok(l){return !!LANGS[l];}
   var params; try{params=new URLSearchParams(location.search);}catch(e){params=new URLSearchParams();}
   var q=params.get("lang");
@@ -393,7 +394,8 @@ if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});
     var base=body, qs="", qi=body.indexOf("?");
     if(qi>=0){ base=body.slice(0,qi); qs=body.slice(qi+1); }
     var sp=new URLSearchParams(qs);
-    if(/bible\.html$/.test(base)){ sp.set("lang", lang==="ru"?"ru":"en"); }
+    if(/bible\.html$/.test(base)){ sp.set("lang", lang==="ru"||NOREAD[lang]?lang:"en"); }
+    else if(NOREAD[lang] && /(?:^|\/)blog\//.test(base)) sp.delete("lang");
     else if(lang==="en" && !force) sp.delete("lang"); else sp.set("lang", lang);
     var s=sp.toString();
     return base+(s?"?"+s:"")+hash;

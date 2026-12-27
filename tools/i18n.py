@@ -709,6 +709,7 @@ def cmd_build():
     clusters = {f: [c for c in ORDER if f in avail[c]] for f in files}
     try:
         import i18n_app
+        tms.update({c: load_tm(c) for c in i18n_app.NEW if c not in tms})   # languages of the main pages only
         app_live = i18n_app.build(tms)                     # app pages first: may extend LANGS in every page
     except ImportError:
         app_live = []

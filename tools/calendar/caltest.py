@@ -1,6 +1,6 @@
 import asyncio,sys
 from playwright.async_api import async_playwright
-L="ru en zh zh-hant ms ta hi id vi th ko ja tl es pt fr de el ar ro".split()
+L="ru en zh zh-hant ms ta hi id vi th ko ja tl es pt fr de el ar ro my km lo ml".split()
 DS=['2026-12-27','2026-12-28','2026-12-31','2027-01-03','2027-01-06','2027-01-07','2027-01-09','2027-01-13']
 async def main():
     async with async_playwright() as p:

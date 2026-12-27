@@ -1,7 +1,7 @@
 import sys,json,re;sys.path.insert(0,'/tmp/calendar-work')
 from dsl import *; from chk import load
 P=json.load(open('plan.json')); FI={v:i for i,(k,v) in enumerate(P['F'])}; TI={t:i for i,t in enumerate(P['T'])}; QI={q:i for i,q in enumerate(P['Q'])}; EI={e:i for i,e in enumerate(P['E'])}
-LANGS="zh ms ta id vi th ko ja tl es pt fr de el ar ro hi".split()
+LANGS="zh ms ta id vi th ko ja tl es pt fr de el ar ro hi my km lo ml".split()
 R={l:load(l) for l in LANGS}
 C=dict(comma=', ',semi='; ',colon=': ',and_=' and ',dash=' — ',sp=' ',end='.',q=('«','»'),join=' ')
 CFG={l:dict(C) for l in LANGS}
@@ -11,6 +11,11 @@ CFG['ja'].update(comma='、',semi='；',colon='：',and_='、',dash='——',sp=
 CFG['ko'].update(q=('「','」')); CFG['hi'].update(end='।'); CFG['th'].update(comma=' ',end='')
 CFG['ar'].update(comma='، ',semi='؛ '); CFG['el'].update(semi='· '); CFG['de'].update(q=('„','“')); CFG['ro'].update(q=('„','”'))
 CFG['fr'].update(q=('«\u00a0','\u00a0»'),semi=' ; ',colon=' : ')
+CFG['my'].update(comma='၊ ',semi='။ ',colon=' - ',and_='နှင့် ',dash=' - ',end='။',q=('“','”'))
+CFG['km'].update(comma=' ',semi=' ',colon='៖ ',and_=' និង',dash=' ',end='។',q=('«','»'))
+CFG['lo'].update(and_=' ແລະ ',dash=', ',q=('«','»'))
+CFG['ml'].update(and_=', ',dash=', ',q=('“','”'))
+BUR=str.maketrans('0123456789','၀၁၂၃၄၅၆၇၈၉')
 KEEP=dict(es='Evangelio Epístola Gran Litia Hora Entrada',pt='Evangelho Epístola Grande Lítia',fr='Évangile Épître Grande Entrée Litie Prime',
  ro='Evanghelie Evanghelia Apostol Doxologia Ectenia Litie Fericirile Fericirile: Cântarea: Psalmul Dogmatica Binecuvântările Ceasul',vi='Theotokion Tin Alleluia Dogmatikon Đại Kinh Nhập Evlogitaria Litia Thánh Typika',
  ms='Theotokion Injil Bacaan Doksologi Sabda Dogmatikon Perarakan Evlogitaria Litia Kidung Mazmur Litani Nada Jam',id='Theotokion Injil Bacaan Doksologi Sabda Dogmatikon Perarakan Evlogitaria Litia Kidung Mazmur Litani Jam',
@@ -59,7 +64,8 @@ def sent(l,s):
     if l=='fr': out=re.sub(r' ([;:?])','\u00a0\\1',out)
     return out+(c['end'] if not out.endswith(c['end']) or not c['end'] else '')
 def para(l,q):
-    c=CFG[l]['join']; return c.join(sent(l,x) for x in q)
+    c=CFG[l]['join']; o=c.join(sent(l,x) for x in q)
+    return re.sub(r'\d+',lambda m:m.group(0).translate(BUR),o) if l=='my' else o
 if __name__=='__main__':
     from sents import P as PP
     ids=[int(x) for x in sys.argv[2:]]; ls=sys.argv[1].split(',') if sys.argv[1]!='all' else LANGS

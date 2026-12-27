@@ -366,7 +366,8 @@ if(o.data){window.pcal=function(z){F=z;draw()};var j=D.createElement('script');j
 <a href="../../blog/index.html">អត្ថបទអាន</a><a href="../../bible.html?lang=en">ព្រះគម្ពីរជាសំឡេង</a><a href="../../index.html#parishes">ព្រះសហគមន៍</a><a href="../../index.html#donate">គាំទ្រគម្រោងនេះ</a></nav><p class="d"><a href="../../index.html">orthodox.sg</a> · គ្រិស្តសាសនាអ័រថូដុក្សនៅអាស៊ី. ទំព័រនេះជាផ្នែកមួយនៃបញ្ជីព្រះសហគមន៍អ័រថូដុក្សនៅអាស៊ីអាគ្នេយ៍របស់ orthodox.sg។ វាមិនមែនជាទំព័រផ្លូវការរបស់ព្រះសហគមន៍ទេ លុះត្រាតែមានសម្គាល់ថាបានទទួលគ្រប់គ្រង។ សូមបញ្ជាក់ម៉ោងធ្វើពិធីជាមួយព្រះសហគមន៍មុនពេលធ្វើដំណើរ។</p></div></footer><script>(function(){var a=document.querySelector('.top .nav a[aria-current="page"]');
 if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}})();</script>
 <script id="langparam">(function(){
-  var LANGS={en:1,ru:1,zh:1,ms:1,ta:1,id:1,vi:1,th:1,ko:1,ja:1,tl:1,es:1,pt:1,fr:1,de:1,el:1,ar:1,ro:1,"zh-hant":1,"hi":1};
+  var LANGS={en:1,ru:1,zh:1,ms:1,ta:1,id:1,vi:1,th:1,ko:1,ja:1,tl:1,es:1,pt:1,fr:1,de:1,el:1,ar:1,ro:1,"zh-hant":1,"hi":1,"my":1,"km":1,"lo":1,"ml":1};
+  var NOREAD={my:1,km:1,lo:1,ml:1};
   function ok(l){return !!LANGS[l];}
   var params; try{params=new URLSearchParams(location.search);}catch(e){params=new URLSearchParams();}
   var q=params.get("lang");
@@ -393,7 +394,8 @@ if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});
     var base=body, qs="", qi=body.indexOf("?");
     if(qi>=0){ base=body.slice(0,qi); qs=body.slice(qi+1); }
     var sp=new URLSearchParams(qs);
-    if(/bible\.html$/.test(base)){ sp.set("lang", lang==="ru"?"ru":"en"); }
+    if(/bible\.html$/.test(base)){ sp.set("lang", lang==="ru"||NOREAD[lang]?lang:"en"); }
+    else if(NOREAD[lang] && /(?:^|\/)blog\//.test(base)) sp.delete("lang");
     else if(lang==="en" && !force) sp.delete("lang"); else sp.set("lang", lang);
     var s=sp.toString();
     return base+(s?"?"+s:"")+hash;

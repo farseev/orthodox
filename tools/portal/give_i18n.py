@@ -22,4 +22,6 @@ GIVE = {
  "ar": ("المشروع", "لا يحتوي orthodox.sg على إعلانات ولا يتقاضى أي رسوم. إن كانت هذه الصفحات قد نفعتكم، فساهموا من فضلكم في استمرارها."),
  "ro": ("Proiectul", "orthodox.sg nu are reclame și nu cere nimic. Dacă aceste pagini v-au fost de folos, vă rugăm să ajutați ca ele să continue."),
 }
+from portal_i18n4 import GIVE4
+GIVE.update(GIVE4)
 NAV = {l: T[l]["pNavGive"] for l in T}

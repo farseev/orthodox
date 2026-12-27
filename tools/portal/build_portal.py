@@ -25,7 +25,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-
     _f.write(JS[:JS.index("/* ---- parish-life slideshow")] + "\nconsole.log(JSON.stringify(I18N));")
 I18N = json.loads(subprocess.run(["node", _f.name], capture_output=True, text=True, check=True).stdout)
 os.unlink(_f.name)
-LANGS = ["en","ru","zh","zh-hant","ms","ta","hi","id","vi","th","ko","ja","tl","es","pt","fr","de","el","ar","ro"]
+LANGS = ["en","ru","zh","zh-hant","ms","ta","ml","hi","id","vi","th","my","km","lo","ko","ja","tl","es","pt","fr","de","el","ar","ro"]
 
 # ---------------------------------------------------------------- Stripe payment links (SOMIN PTE LTD, live)
 PAY = {
@@ -354,6 +354,7 @@ function applyLang(lang){
   function D(){ return I18N[document.documentElement.lang]||I18N.en; }
   function cname(cc){
     let l=document.documentElement.lang; if(l==="tl") l="fil"; if(l==="zh-hant") l="zh-Hant";
+    const own=window.OXL&&OXL.region(cc,l); if(own) return own;
     try{ return new Intl.DisplayNames([l],{type:"region"}).of(cc)||EN_NAMES[cc]; }catch(e){ return EN_NAMES[cc]; }
   }
   function host(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } }
@@ -527,7 +528,7 @@ extra_css = '''<style id="portal">
 desc = ("A home for Orthodox Christians across Asia: the Divine Liturgy and prayers, the Audio Bible, the church calendar "
         "and fasting, readings on the faith and Orthodox churches in Singapore, Malaysia, Indonesia, Thailand, the Philippines "
         "and the rest of South-East Asia — in twenty languages.")
-OG_LOCALES = ["en_SG", "ru_RU", "zh_CN", "zh_TW", "ms_MY", "ta_IN", "hi_IN", "id_ID", "vi_VN", "th_TH", "ko_KR", "ja_JP",
+OG_LOCALES = ["en_SG", "ru_RU", "zh_CN", "zh_TW", "ms_MY", "ta_IN", "ml_IN", "hi_IN", "id_ID", "vi_VN", "th_TH", "my_MM", "km_KH", "lo_LA", "ko_KR", "ja_JP",
               "fil_PH", "es_ES", "pt_PT", "fr_FR", "de_DE", "el_GR", "ar_AR", "ro_RO"]
 IMG_ALT = "Candles before the Crucifix and the icons in an Orthodox church; text: orthodox.sg — a home for Orthodox Christians across Asia."
 KEYWORDS = ("Orthodox Christianity Asia, Orthodox church Singapore, Orthodox church Malaysia, Orthodox church Indonesia, "
@@ -618,7 +619,7 @@ head = f'''<!DOCTYPE html>
 {styles}{extra_css}</head>
 '''
 
-out = (head + body + "\n<script>\n" + portal_js + "\n" + video_js + "\n" + prayer_js + "\n</script>\n"
+out = (head + body + '\n<script src="lang-names.js"></script>\n<script>\n' + portal_js + "\n" + video_js + "\n" + prayer_js + "\n</script>\n"
        + "".join("<script>%s</script>\n" % s for s in small_scripts)
        + langparam + "\n" + navsel + "\n"
        + '<script src="site-enhance.js" defer></script>\n</body>\n</html>\n')
