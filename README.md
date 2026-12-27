@@ -254,11 +254,16 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
   clergy, claim box, "Pray and read" band, footer. (This replaces the separate "richer look" for 42 parishes.)
 - **Service calendar**: seven days from today in the parish's own time zone. Regular services come from `parishes.json`. Feasts and fasting come from
   `calendar-data/brief/<lang>.js`, made from the big calendar files by every build, and are shown only for parishes of the Russian tradition.
-  After adding a month to `calendar-data/`, run `build_parishes.py` again. The data ends on 31 January 2027.
+  After adding a month to `calendar-data/`, run `build_parishes.py` again. The data ends on 31 January 2027 (detailed service instructions: 13 January 2027, the last day Azbyka has published).
 - **Photos of a parish**: list the chosen files in `tools/parishes/picks.json` and run `python3 tools/parishes/import_media.py tools/parishes/picks.json <download dir>`;
   it writes `parish/media/<slug>/` and `photos.json`. They appear only when their source is `"cleared": true` in `permissions.json`.
   `PREVIEW=1 python3 tools/parishes/build_parishes.py` shows them in a local build (never commit that build). No child's face, even in the background.
 - The new wording is machine-translated except English — please review.
+- **Church calendar in every language**: from 27 December the service instructions, saints, titles, fasting notes and readings are translated into all
+  20 languages, Hindi included; Traditional Chinese is stored for every date. How to add the next days when Azbyka publishes them: `tools/calendar/README.md`.
+- **YouTube videos**: 30 parish pages have a framed player (`youtube()` in `tools/parishes/layout.py`): preview picture, title, channel, date and length;
+  the YouTube player loads only after a click (youtube-nocookie). Details per video are in `tools/parishes/videos.json`: `embed: false` turns the card into a
+  link to YouTube; an empty `thumb` shows the parish ornament instead of the preview, used where the preview shows a child.
 
 ## Update of 26 December 2026 — richer parish pages (42 parishes)
 

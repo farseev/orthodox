@@ -64,7 +64,8 @@ PHOTOS = {
 REGION = {}       # filled in below
 PARISH_REGION = {}
 
-# YouTube: (video id, title, channel). Embedded with YouTube's player; nothing is copied.
+# YouTube: (video id, title, channel). Embedded with YouTube's player; nothing is copied. Length, date, channel and best preview
+# picture are in videos.json. Check that the video shows THIS church: "Holy Resurrection" (pDkNseC0PFU) was a parish in Maryland, USA.
 VIDEOS = {
     "hua-hin-royal-passion-bearers": [("Ocg_70nxZGc", "Храм Святых Царственных Страстотерпцев. Хуа Хин. Таиланд", "Vitaliy Tsoy")],
     "bangkok-nicholas": [("N3ORXwVPiTE", "Престольные торжества Свято-Николаевского собора гор. Бангкока и 15-летие Православия в Таиланде", "OrthodoxThailand")],
@@ -90,7 +91,6 @@ VIDEOS = {
     "medan-demetrios": [("NFaIP8cBwr4", "St. Demetrios Orthodox Church Medan | Kristus T'lah Lahir, Muliakanlah Dia", "Orthodox Indonesia Official")],
     "surakarta-trinity-gereja-indonesia": [("V2HU7gO2CAc", "Ibadah Paskah Kebangkitan Yesus Kristus - Gereja Orthodox Indonesia", "Gereja Orthodox Solo")],
     "bekasi-vladimir": [("uaqor2-n3l8", "Cuplikan Perayaan Malam Paskah di Gereja Ortodoks Rusia, Gereja St. Vladimir, Bekasi", "Ada Ada Adja Channel")],
-    "singapore-holy-resurrection": [("pDkNseC0PFU", "Welcome to Holy Resurrection Orthodox Church!", "HROC Media")],
     "singapore-armenian-apostolic-gregory-illuminator": [("C1inPb-Xq3U", "Armenian Church", "Roots Sg")],
     "singapore-st-mark-coptic": [("FuKc_C7sm14", "Holy Family Flight to Egypt - Global Coptic Day - St. Mark Coptic Orthodox Church, Singapore", "Saint Mark Coptic Orthodox Church - Singapore")],
     "singapore-st-thomas-syrian": [("LkxB8V63Nk0", "Holy Qurbana", "St. Thomas Orthodox Syrian Cathedral")],

@@ -347,13 +347,11 @@ def build_page(p, lang, T, tmpl):
     if show:
         vid += '<div class="vids">%s</div>' % "".join('<figure class="ark" style="--r:%.3f"><video controls playsinline preload="none" poster="%s" src="%s"></video></figure>' % (
             v["w"] / v["h"], esc(v["poster"]), esc(v["src"])) for v in show)
-    if walk:
+    if walk and not yts:  # with a real video on the page, the silent loop stays in the hero only
         vid += '<figure class="ark"><video controls muted loop playsinline preload="none" poster="%s" src="%s" style="display:block;width:100%%;aspect-ratio:16/9"></video><figcaption class="cred">%s %s</figcaption></figure>' % (
             esc(walk[1]), esc(walk[0]), esc(rich.STR[lang][2]), hero_f["cred"])
-    if yts:
-        v = yts[0]
-        vid += ('<figure class="ark"%s><div class="vid" style="background-image:url(https://i.ytimg.com/vi/%s/hqdefault.jpg)"><button type="button" data-yt="%s" aria-label="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>%s</span></button></div>'
-                '<figcaption class="cred"><bdi>%s</bdi> — %s · %s</figcaption></figure>') % (' style="margin-top:20px"' if vid else "", esc(v[0]), esc(v[0]), esc(T["videoBtn"]), esc(T["videoBtn"]), esc(v[1]), esc(v[2]), esc(T["videoNote"]))
+    for v in yts:
+        vid += layout.youtube(v, T, lang, design.ornament(p["slug"], motif, colour, 405, strip=True))
 
     # visit: map, address, contacts, clergy
     src = rich.map_embed(p, lang)
@@ -385,11 +383,9 @@ def build_page(p, lang, T, tmpl):
            (up + "bible.html", T["lkBible"], T["lkBibleD"]), (blog + "index.html", T["lkBlog"], T["lkBlogD"])]
     res_html = '<div class="reslinks">' + "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (esc(h), esc(a), esc(c)) for h, a, c in res) + "</div>"
 
-    main = '<main class="parish">' + visit + sec("services", S["cal"], cal) + sec("about", T["hAbout"], txt) + band("glance", T["hGlance"], glance_html, band1)
+    main = '<main class="parish">' + visit + sec("services", S["cal"], cal) + sec("about", T["hAbout"], txt) + (sec("video", T["hVideo"], vid) if vid else "") + band("glance", T["hGlance"], glance_html, band1)
     if gal:
         main += sec("photos", T["hPhotos"], gal)
-    if vid:
-        main += sec("video", T["hVideo"], vid)
     main += sec("contacts", S["visit"], find) + people + claim + band("read", T["hMore"], res_html, band2) + "</main>" + layout.JS
     main = hero + main
 
@@ -430,6 +426,7 @@ def build_page(p, lang, T, tmpl):
                  {"@type": "Question", "name": q1, "acceptedAnswer": {"@type": "Answer", "text": a1}},
                  {"@type": "Question", "name": q2, "acceptedAnswer": {"@type": "Answer", "text": sv_text}},
                  {"@type": "Question", "name": q3, "acceptedAnswer": {"@type": "Answer", "text": jur}}]}]
+    graph += [dict(layout.video_ld(v, p["name"]), about={"@id": url + "#church"}) for v in yts]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     head = ("<head>%s<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n<link rel=\"canonical\" href=\"%s\">\n%s\n"
             "<meta property=\"og:type\" content=\"place\"><meta property=\"og:title\" content=\"%s\"><meta property=\"og:description\" content=\"%s\">"

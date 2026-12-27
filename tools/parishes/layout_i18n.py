@@ -28,3 +28,25 @@ _S = {
 }
 STR = {l: dict(zip(KEYS, v)) for l, v in _S.items()}
 assert all(len(v) == len(KEYS) for v in _S.values())
+
+for _l, _t in {"en": "Watch on YouTube",
+    "ru": "Смотреть на YouTube",
+    "zh": "在 YouTube 上观看",
+    "zh-hant": "在 YouTube 上觀看",
+    "ms": "Tonton di YouTube",
+    "ta": "YouTube இல் பார்க்க",
+    "hi": "YouTube पर देखें",
+    "id": "Tonton di YouTube",
+    "vi": "Xem trên YouTube",
+    "th": "ดูบน YouTube",
+    "ko": "YouTube에서 보기",
+    "ja": "YouTube で見る",
+    "tl": "Panoorin sa YouTube",
+    "es": "Ver en YouTube",
+    "pt": "Ver no YouTube",
+    "fr": "Regarder sur YouTube",
+    "de": "Auf YouTube ansehen",
+    "el": "Δείτε το στο YouTube",
+    "ar": "شاهد على YouTube",
+    "ro": "Vedeți pe YouTube"}.items():
+    STR[_l]["onYt"] = _t
