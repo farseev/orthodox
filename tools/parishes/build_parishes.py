@@ -175,14 +175,21 @@ def gather(p, T, up):
     Each: src, thumb, w, h, credit (HTML)."""
     L = layout.local_media(p["slug"])
     base = "%sparish/media/%s/" % (up, p["slug"])
+    if L and not layout.cleared(L):
+        L = {}
+    host = L.get("source", "")
+    page = next((u for u in p["website"] if host and host in u), "https://" + host)
+    cred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(T["credPhoto"]), esc(page), esc(host)) if host else ""
     out = []
     for f in L.get("photos", []):
-        out.append({"src": base + f["f"], "thumb": base + f["t"], "w": f["w"], "h": f["h"], "cred": "", "local": True, "pos": f.get("pos", ""), "nohero": f.get("nohero")})
+        out.append({"src": base + f["f"], "thumb": base + f["t"], "w": f["w"], "h": f["h"], "cred": cred, "local": True, "pos": f.get("pos", ""), "nohero": f.get("nohero")})
     M = media.media(p["slug"])
     for f in M["photos"]:
         out.append({"src": f["src"], "thumb": f["thumb"], "w": 0, "h": 0, "local": False, "pos": f["pos"],
                     "cred": '%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>' % (
                         esc(T["credPhoto"]), esc(f["page"]), esc(f["author"]), esc(f["licurl"]), esc(f["lic"]))})
+    if L.get("after_commons"):
+        out = [f for f in out if not f["local"]] + [f for f in out if f["local"]]
     region = None
     if not out and M["region"]:
         r = M["region"]
@@ -232,17 +239,19 @@ def build_page(p, lang, T, tmpl):
     contact = ("tel:" + tel) if tel else ("mailto:" + mails[0]) if mails else (p["facebook"] or p["website"] or p["instagram"] or [""])[0]
 
     photos, region, vids, yts, L = gather(p, T, up)
-    heros = [f for f in photos if not f.get("nohero")] or photos
+    heros = [f for f in photos if not f.get("nohero") and not f["h"] > f["w"]] or photos  # backgrounds: wide photos only
     hero_f = heros[0] if heros else region
     rest = [f for f in heros if f is not hero_f]
-    about_f = rest[0] if rest else None
+    about_f = rest[0] if rest else hero_f if hero_f in photos else None
     band1 = rest[1] if len(rest) > 1 else (about_f or hero_f)
     band2 = rest[2] if len(rest) > 2 else (rest[-1] if rest else hero_f)
 
     # hero
-    walk = rich.walk(p["slug"], up, False) if not any(f["local"] for f in photos) else None
+    walk = rich.walk(p["slug"], up) if not L.get("photos") or L.get("after_commons") else None
     hv = next((v for v in vids if v["bg"]), None)
     loop = (hv["src"], hv["poster"]) if hv else walk
+    if len(photos) == 1:
+        band1 = band2 = hero_f
     if walk:  # the loop's own first frame is hosted here, so the hero does not depend on another server
         hero_f = {"src": walk[1], "thumb": walk[1], "local": False, "pos": "", "cred": photos[rich.WALKS[p["slug"]][0] - 1]["cred"]}
     bg = bgimg(hero_f, True) if hero_f else '<div class="bgorn">%s</div>' % design.ornament(p["slug"], motif, colour, 400, strip=True)
@@ -317,14 +326,14 @@ def build_page(p, lang, T, tmpl):
         n = len(photos)
         cells, creds, seen = [], [], set()
         for i, f in enumerate(photos):
-            shape = "p" if f["h"] > f["w"] * 1.15 else ("l" if i % 7 == 0 else "")
-            cells.append('<button type="button"%s data-f="%s"><img src="%s" alt="%s %d" loading="lazy" decoding="async"%s></button>' % (
-                ' class="%s"' % shape if shape else "", esc(f["src"]), esc(f["thumb"]), esc(p["name"]), i + 1, "" if f["local"] else ' referrerpolicy="no-referrer" onerror="this.closest(\'button\').remove()"'))
+            r = f["w"] / f["h"] if f["h"] else 1.4
+            cells.append('<button type="button" style="--r:%.2f" data-f="%s"><img src="%s" alt="%s %d" loading="lazy" decoding="async"%s></button>' % (
+                r, esc(f["src"]), esc(f["thumb"]), esc(p["name"]), i + 1, "" if f["local"] else ' referrerpolicy="no-referrer" onerror="this.closest(\'button\').remove()"'))
             key = re.sub(r'<a href="[^"]*"', "", f["cred"])  # one line per author and licence
             if key and key not in seen:
                 seen.add(key)
                 creds.append(f["cred"])
-        gal = '<div class="gal%s%s">%s</div>' % (" g%d" % n if n < 4 else "", " cut" if n > 12 else "", "".join(cells))
+        gal = '<div class="gal%s%s">%s</div>' % (" few" if n < 4 else "", " cut" if n > 12 else "", "".join(cells))
         if n > 12:
             gal += '<div class="ctas"><button class="btn gho" type="button" id="allph">%s</button></div>' % esc(S["more"])
         if creds:
@@ -336,9 +345,8 @@ def build_page(p, lang, T, tmpl):
     vid = ""
     show = [v for v in vids if not v["loop"]]
     if show:
-        tall = all(v["h"] > v["w"] for v in show)
-        vid += '<div class="vids%s">%s</div>' % (" tall" if tall else "", "".join('<figure class="ark%s"><video controls playsinline preload="none" poster="%s" src="%s"></video></figure>' % (
-            " v" if v["h"] > v["w"] else "", esc(v["poster"]), esc(v["src"])) for v in show))
+        vid += '<div class="vids">%s</div>' % "".join('<figure class="ark" style="--r:%.3f"><video controls playsinline preload="none" poster="%s" src="%s"></video></figure>' % (
+            v["w"] / v["h"], esc(v["poster"]), esc(v["src"])) for v in show)
     if walk:
         vid += '<figure class="ark"><video controls muted loop playsinline preload="none" poster="%s" src="%s" style="display:block;width:100%%;aspect-ratio:16/9"></video><figcaption class="cred">%s %s</figcaption></figure>' % (
             esc(walk[1]), esc(walk[0]), esc(rich.STR[lang][2]), hero_f["cred"])

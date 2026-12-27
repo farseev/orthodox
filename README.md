@@ -243,6 +243,23 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
   (gold dot instead of the orange alert dot). For December, start a `DON_DEC` block and drop `covered`
   until the month is met again.
 
+## Update of 27 December 2026 — parish pages redesigned (all 105, all 20 languages)
+
+- **One name per page.** Calendar, fasting, Liturgy, Audio Bible and the Readings carry **orthodox.sg** top left and in the footer; a parish's
+  page carries that parish's own name, church, address and contacts in its header and footer. Every menu has a **Parishes** link, and a menu
+  that does not fit in one line folds into a list instead of hiding links. Edit `tools/shell_i18n.json`, then run `python3 tools/shell.py`,
+  `tools/i18n.py extract / merge / build` and `tools/parishes/build_parishes.py`.
+- **One layout for every parish** (`tools/parishes/layout.py`, wording in `layout_i18n.py`): one 1048 px column, the width of the header; hero with
+  a shaded photo, facts strip, **service calendar**, about, shaded "At a glance" band, gallery with a full-screen viewer, video, map and contacts,
+  clergy, claim box, "Pray and read" band, footer. (This replaces the separate "richer look" for 42 parishes.)
+- **Service calendar**: seven days from today in the parish's own time zone. Regular services come from `parishes.json`. Feasts and fasting come from
+  `calendar-data/brief/<lang>.js`, made from the big calendar files by every build, and are shown only for parishes of the Russian tradition.
+  After adding a month to `calendar-data/`, run `build_parishes.py` again. The data ends on 31 January 2027.
+- **Photos of a parish**: list the chosen files in `tools/parishes/picks.json` and run `python3 tools/parishes/import_media.py tools/parishes/picks.json <download dir>`;
+  it writes `parish/media/<slug>/` and `photos.json`. They appear only when their source is `"cleared": true` in `permissions.json`.
+  `PREVIEW=1 python3 tools/parishes/build_parishes.py` shows them in a local build (never commit that build). No child's face, even in the background.
+- The new wording is machine-translated except English — please review.
+
 ## Update of 26 December 2026 — richer parish pages (42 parishes)
 
 - `tools/parishes/rich.py` lists the 42 parishes (`SLUGS`) whose pages have the fuller look, in all 20 languages. Sections and
@@ -254,6 +271,5 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
   Wikimedia Commons photos already shown on those pages, credited in the video caption; files in `parish/media/<slug>/`. Those made from CC BY-SA photos are CC BY-SA.
   Behind the hero they play only on screens 768 px and wider, never with "reduce motion" or data-saver, and have a pause button.
 - **A parish's own website photos still need its permission.** `tools/parishes/permissions.json` lists the sources; when a parish or
-  diocese agrees in writing, set `cleared` to `true` (and note who and when), copy its photos to `parish/media/<slug>/` and their list to
-  `tools/parishes/own.json`, then build. `build_parishes.py --preview <media dir> <out dir>` makes a local preview without publishing.
+  diocese agrees in writing, set `cleared` to `true` (and note who and when), then import its photos (see 27 December above) and build.
 - The new strings (`STR` in `rich.py`) are machine-translated except English — please review.

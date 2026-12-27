@@ -691,6 +691,10 @@ border-radius:3px;font:500 .8rem/1 var(--sans);padding:8px 7px;max-width:30vw}
     background-repeat:no-repeat;background-position:right 8px center}
   html[dir=rtl] .top .navsel{padding:9px 10px 9px 28px;background-position:left 8px center}
 }
+/* when the menu does not fit in one line (long names, small tablets) it folds into the same list as on phones, so no link is hidden */
+@media(min-width:701px){html.navfold .top .nav{display:none}
+  html.navfold .top .navsel{display:block;flex:0 1 280px;margin-inline-start:auto;min-width:0;appearance:none;-webkit-appearance:none;background:var(--raised);color:var(--ink);
+    border:1px solid var(--hairline);border-radius:0;font:500 .84rem/1 var(--sans);padding:9px 10px;cursor:pointer}}
 </style>
 <style id="portal">
 /* ---- parish directory ---- */
@@ -1340,15 +1344,18 @@ if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});
       var o=document.createElement("option");
       o.value=a.getAttribute("href")||"";
       o.textContent=(a.textContent||"").replace(/\s+/g," ").trim();
-      if(a.getAttribute("aria-current")==="page"){o.selected=true;current=o.value;}
+      if(a.getAttribute("aria-current")==="page"){o.selected=true;o.setAttribute("data-c","");current=o.value;}
       sel.appendChild(o);
     });
     if(!current){
       var path=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"");
       [].forEach.call(sel.options,function(o){
         var u=o.value.split("#")[0].replace(/\/$/,"");
-        if(u && path.endsWith(u)) o.selected=true;
+        if(u && path.endsWith(u)){o.selected=true;o.setAttribute("data-c","");}
       });
+    }
+    if(![].some.call(sel.options,function(o){return o.hasAttribute("data-c");})){
+      var m=document.createElement("option"); m.value=""; m.textContent="☰"; m.disabled=true; sel.insertBefore(m,sel.firstChild); m.selected=true;
     }
   }
   fill();
@@ -1356,6 +1363,10 @@ if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'});
   var lang=document.getElementById("lang")||document.querySelector(".langpick,.langsel");
   if(lang) lang.addEventListener("change",function(){ setTimeout(fill,0); });
   nav.parentNode.insertBefore(sel,nav);
+  var root=document.documentElement;
+  function fit(){ if(innerWidth<=700){root.classList.remove("navfold");return;} root.classList.remove("navfold"); if(nav.scrollWidth>nav.clientWidth+2) root.classList.add("navfold"); }
+  fit(); addEventListener("resize",fit); addEventListener("load",fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  if(lang) lang.addEventListener("change",function(){ setTimeout(fit,50); });
 })();</script>
 <script src="site-enhance.js" defer></script>
 </body>

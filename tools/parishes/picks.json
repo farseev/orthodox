@@ -1,0 +1,157 @@
+{
+ "singapore-holy-resurrection": {
+  "dir": "003",
+  "source": "orthodoxchurch.sg",
+  "photos": [
+   "images__IMG_0099-scaled_b9d1db626a.jpg",
+   "images__IMG_3058_9a3bde1b4a.jpg",
+   "images__IMG_6757-2-scaled_c787354cce.jpg",
+   "images__IMG_3174_7a968d5520.jpg",
+   "images__IMG_3245_c23fbf00ca.jpg",
+   "images__9FEB8ECE-E93F-43FE-98DE-6C20FB33EFBC-scaled_d6499775f1.jpeg",
+   "images__IMG_3303_7bba769052.jpg",
+   "images__IMG_3172_2f97d34592.jpg",
+   "images__IMG_3249-1_e2e2adc5a1.jpg",
+   "images__IMG_3305_4ba525433f.jpg",
+   "images__IMG_3222_16810d77fe.jpg",
+   "images__IMG_1468_275d012736.jpg"
+  ],
+  "walk": [
+   1,
+   3,
+   2,
+   11
+  ],
+  "clips": [
+   [
+    "videos__IMG_3073_52b72537c0.m4v",
+    [
+     [
+      40.5,
+      46
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    540
+   ],
+   [
+    "videos__IMG_6879_24c9f08482.mov",
+    [
+     [
+      0,
+      12.5
+     ]
+    ],
+    1280
+   ]
+  ]
+ },
+ "singapore-st-thomas-syrian": {
+  "dir": "006",
+  "source": "stosc.com",
+  "photos": [
+   "images__2020_2_e08ff8f6b2.jpg",
+   "images__20190330_1_7f9b6d0274.jpg",
+   "images__2016_CP_1_bf4729c514.jpg",
+   "images__stosc_banner1-4_b3ca157059.png",
+   "images__2016_Easter_5_0a41e2aabc.jpg",
+   "images__2020_3_c06ec65ffa.jpg",
+   "images__2Jun2014_1_943044e282.jpg",
+   "images__20231015_084000_814417fe44.jpg",
+   "images__2020-04-20_21-18-03_266ddc6e53.jpg",
+   "images__2016_2_86c9778b52.jpg",
+   "images__2016_CP_5_66292dc5c8.jpg"
+  ],
+  "walk": [
+   1,
+   2,
+   3,
+   7
+  ]
+ },
+ "koh-chang-sergius-radonezh": {
+  "dir": "044",
+  "source": "hramkochang.pravorg.ru",
+  "photos": [
+   "images__cropped-DSC_0522_d342ff58ab.jpg",
+   "images__Berkut-0633_ecb207720e.jpg",
+   "images__IMG_5597_896bcf7c71.jpg",
+   "images__DSC_0450_d0495fa1f3.jpg",
+   "images__Berkut-0644_8343c0eff5.jpg",
+   "images__DSC_0470_56b39ab3f2.jpg",
+   "images__20201008_093428_d881294963.jpg",
+   "images__IMG_7510_9f6ee9d609.jpg",
+   "images__307B7232_1ccec1cbf7.jpg",
+   "images__image3_c7f79567c9.jpeg",
+   "images__IMG_4280_c7fb5e6c87.jpg",
+   "images__IMG_5603_cd38a3a6a5.jpg"
+  ],
+  "walk": [
+   1,
+   3,
+   2,
+   4
+  ]
+ },
+ "pattaya-protection-mother-god": {
+  "dir": "048",
+  "source": "khram-pokrova.blogspot.com",
+  "photos": [
+   "images__photo_2022-09-27_14-58-33_3751f6ff78.jpg",
+   "images__01_a83d3ee067.jpg",
+   "images__DSC02206_2f3ea3a4bf.jpg",
+   "images__01_3890dbb516.jpg",
+   "images__1_ec634f7dac.jpg",
+   "images__1_e186bd8597.jpg",
+   "images__5_8967e67f90.jpg",
+   "images__photo_2023-01-10_19-37-09_0e58433aa6.jpg",
+   "images__20200607_084727-EFFECTS_a80df7cf2a.jpg",
+   "images__20140927_114432_7dfa7f65d9.jpg",
+   "images__2_4caa4ecaf5.jpg",
+   "images__2_f24ad62245.jpg",
+   "images__hg_d65f90258b.jpg",
+   "images__20200419_133133_8ef78a38b6.jpg"
+  ],
+  "walk": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chiang-mai-vladimir": {
+  "dir": "042",
+  "source": "hramchiangmai.pravorg.ru",
+  "after_commons": 1,
+  "photos": [
+   "images__116291787_3227896243957027_6855935617548678545_n-2_fe476efe66.jpg",
+   "images__104193474_2624065251164550_2121411912289672259_n_411e5ae990.jpg",
+   "images__116709254_725754318202787_2680274651537048166_n_993f7f5bad.jpg",
+   "images__104275801_543067703031677_2545529740633029015_n_f1e6bac992.jpg",
+   "images__DSC_0361_960fe6419d.jpg",
+   "images__116433171_289948862107340_1876586422522613597_n_868b9302e5.jpg",
+   "images__ikmxiGWT_5Q_d8b9a2d0fb.jpg",
+   "images__qv-XXnYZACw_9daf4ca98a.jpg",
+   "images__ChiangMai_2015_big_fabb22ba75.jpg",
+   "images__ChiangMai_church_2015_September_big_8b7e241c71.jpg"
+  ]
+ },
+ "alabel-blessed-isidore-rostov": {
+  "dir": "061",
+  "source": "",
+  "photos": [
+   {
+    "f": "images__Alabel_db32c4b584.jpg",
+    "crop": [
+     0.325,
+     0.02,
+     1,
+     0.98
+    ]
+   }
+  ]
+ }
+}
