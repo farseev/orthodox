@@ -197,7 +197,7 @@ var a=D.getElementById('allph');if(a)a.onclick=function(){g.classList.remove('cu
 D.addEventListener('click',function(e){var y=e.target.closest&&e.target.closest('[data-yt],[data-fb]');if(!y)return;var f=D.createElement('iframe');
 if(y.hasAttribute('data-yt')){f.src='https://www.youtube-nocookie.com/embed/'+y.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title=y.getAttribute('data-t');f.referrerPolicy='strict-origin-when-cross-origin';f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');var w=y.parentNode;w.innerHTML='';w.classList.add('on');w.appendChild(f);f.focus()}
 else{f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(y.getAttribute('data-fb'))+'&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';f.title=y.getAttribute('data-t');f.loading='lazy';y.parentNode.replaceChild(f,y)}});
-var C=D.querySelector('.cal');if(C){var o=JSON.parse(C.getAttribute('data-c')),ol=C.querySelector('ol'),ti=C.querySelector('.bar b'),pn=C.querySelectorAll('.bar button'),F=null,wk=0;
+var C=D.querySelector('.cal[data-c]');if(C){var o=JSON.parse(C.getAttribute('data-c')),ol=C.querySelector('ol'),ti=C.querySelector('.bar b'),pn=C.querySelectorAll('.bar button'),F=null,wk=0;
 /* today where the parish is, not where the visitor is */
 var t=new Date(new Date().toLocaleString('en-US',{timeZone:o.tz}));t=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));
 function day(k){return new Date(t.getTime()+k*864e5)}function iso(d){return d.toISOString().slice(0,10)}
