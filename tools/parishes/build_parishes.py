@@ -12,7 +12,7 @@ import html, json, os, re, sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import design, media, rich
+import design, layout, media, rich
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tools", "parishes")
@@ -25,6 +25,12 @@ BABEL = {"zh": "zh_Hans", "zh-hant": "zh_Hant", "tl": "fil"}
 ISO = {"Singapore": "SG", "Malaysia": "MY", "Indonesia": "ID", "Thailand": "TH", "Cambodia": "KH", "Laos": "LA",
        "Myanmar": "MM", "Vietnam": "VN", "Philippines": "PH"}
 SKIP = {0}  # the Dormition parish has its own hand-made page
+# web fonts: the Latin / Cyrillic / Greek pair everywhere, plus the page language's own script only
+FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+             '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600%s&amp;display=swap" rel="stylesheet">')
+FONTS = {l: "&amp;family=Noto+Sans+%s:wght@400;500;600&amp;family=Noto+%s:wght@400;500;600" % (a, b) for l, a, b in (
+    ("zh", "SC", "Serif+SC"), ("zh-hant", "TC", "Serif+TC"), ("ja", "JP", "Serif+JP"), ("ko", "KR", "Serif+KR"), ("ta", "Tamil", "Serif+Tamil"),
+    ("hi", "Devanagari", "Serif+Devanagari"), ("th", "Thai", "Serif+Thai"), ("ar", "Arabic", "Naskh+Arabic"))}
 DORMITION = "russian-orthodox-church.html"
 
 # Short questions for the FAQ block (structured data for answer engines)
@@ -67,6 +73,14 @@ try:
     from babel import Locale
 except ImportError:
     Locale = None
+
+
+def font_vars(lang):
+    m = re.findall(r"family=(Noto\+[A-Za-z+]+):", FONTS.get(lang, ""))
+    if not m:
+        return ""
+    a, b = [x.replace("+", " ") for x in m]
+    return ";--sans:'Inter','%s',system-ui,sans-serif;--serif:'EB Garamond','%s',Georgia,serif" % (a, b)
 
 
 def esc(s):
@@ -112,6 +126,7 @@ def load_template(lang):
     t["footer"] = s[s.index("</main>"):]
     m = re.search(r'<nav class="crumb"[^>]*><a href="[^"]*">([^<]*)</a>', s)
     t["home"] = m.group(1) if m else "Home"
+    t["tagline"] = html.unescape(re.search(r'<div class="fe">([^<]*)</div>', s).group(1))
     return t
 
 
@@ -143,110 +158,6 @@ def chrome(t, lang, slug, p=None, place=""):
     return hdr, ftr
 
 
-CSS = """<style id="parishcss">
-.ph-head{padding:26px 0 8px}
-.ph-head .kicker{font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text)}
-.ph-head h1{font:600 clamp(1.8rem,4.6vw,2.5rem)/1.15 var(--serif);margin:10px 0 6px}
-.ph-head .where{color:var(--ink-2);font-size:1rem}
-.badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;border:1px solid var(--hairline);background:var(--raised);font:600 .78rem/1.2 var(--sans);color:var(--ink-2)}
-.badge i{width:9px;height:9px;border-radius:50%;background:#9A9086;display:inline-block}
-.badge.ok{border-color:var(--gold)}.badge.ok i{background:#2E7D4F}
-.ph-note{font-size:.88rem;color:var(--ink-2);margin-top:8px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;font:600 .9rem/1 var(--sans);text-decoration:none;border:1px solid var(--gold);transition:.15s}
-.btn.pri{background:var(--gold-text);color:#FDFBF7;border-color:var(--gold-text)}.btn.pri:hover{background:#5f4719}
-.btn.gho{background:var(--raised);color:var(--ink)}.btn.gho:hover{background:#EDE4D7}
-.btn svg{width:16px;height:16px;flex:none}
-.psec{border-top:1px solid var(--hairline);padding:22px 0 6px}
-.psec h2{font:600 1.35rem/1.25 var(--serif);margin-bottom:12px}
-.glance{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:0;border:1px solid var(--hairline);background:var(--raised)}
-.glance dt,.glance dd{padding:10px 14px;border-bottom:1px solid var(--hairline);font-size:.95rem}
-.glance dt{color:var(--ink-2);font-weight:500}
-.glance dt:nth-last-of-type(1),.glance dd:last-of-type{border-bottom:0}
-.glance .muted,.muted{color:var(--ink-soft)}
-.maplinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:.88rem}
-.svc{list-style:none;border:1px solid var(--hairline);background:var(--raised)}
-.svc li{display:grid;grid-template-columns:minmax(140px,40%) 64px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid var(--hairline);font-size:.95rem}
-.svc li:last-child{border-bottom:0}.svc .t{font-variant-numeric:tabular-nums;font-weight:600}
-.clist{list-style:none}.clist li{padding:6px 0;border-bottom:1px dashed var(--hairline)}.clist li:last-child{border-bottom:0}
-.clist .r{color:var(--ink-2);font-size:.88rem;display:block}
-.edit{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.86rem;color:var(--gold-text)}
-.edit svg{width:14px;height:14px}
-.give{position:relative;border:1px solid var(--gold);background:var(--raised);padding:22px;overflow:hidden}
-.give .blur{filter:blur(6px);user-select:none;pointer-events:none;opacity:.75}
-.give .blur div{height:12px;background:#D8CDBB;margin:10px 0;border-radius:2px}
-.give .blur .qr{width:92px;height:92px;background:repeating-linear-gradient(45deg,#CFC3AE 0 6px,#E9E1D3 6px 12px);float:right;margin-left:16px}
-.give .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;background:rgba(253,251,247,.55)}
-.give .over p{font-weight:600;max-width:420px}
-.claimbox{border:1px solid var(--gold);background:#F1EADF;padding:20px 22px;margin:22px 0}
-.claimbox h2{font:600 1.25rem/1.25 var(--serif);margin-bottom:6px}
-.reslinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.reslinks a{display:block;border:1px solid var(--hairline);background:var(--raised);padding:14px;text-decoration:none;color:var(--ink)}
-.reslinks a:hover{border-color:var(--gold)}
-.reslinks b{display:block;font:600 1rem/1.3 var(--serif);color:var(--gold-text);margin-bottom:4px}
-.reslinks span{font-size:.86rem;color:var(--ink-2)}
-.disc{font-size:.84rem;color:var(--ink-2);margin:18px 0 30px}
-.pbrand svg{width:20px!important;height:24px!important}.pbrand .ru{white-space:normal!important;max-width:17em;line-height:1.12}.pbrand .en{white-space:normal}
-@media(max-width:760px){.pbrand .bt{display:flex!important}.pbrand .ru{max-width:11em;font-size:.8rem}}@media(max-width:420px){.pbrand .ru{max-width:8.5em;font-size:.74rem}}
-main.parish .ph-head .kicker{color:var(--acc-deep)}
-main.parish .psec h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc-mid);margin-inline-end:10px;vertical-align:middle;position:relative;top:-2px}
-.phero{margin:18px 0 0;background:var(--raised);padding:12px;border:1px solid var(--gold)}
-.phero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--acc-wash)}
-.phero .orn{display:block;width:100%;height:auto}
-.phero .orn.band{aspect-ratio:720/200}.phero img+.orn.band{display:none}.phero.noimg img,.phero.noimg figcaption{display:none}.phero.noimg img+.orn.band{display:block}.phero .orn.strip{aspect-ratio:720/30;margin-top:10px}
-.phero figcaption{font-size:.78rem;color:var(--ink-2);margin-top:8px}
-.phero figcaption a{color:var(--ink-2)}
-.phero .add{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:10px;font-size:.86rem;color:var(--ink-2)}
-.phero .add a{color:var(--acc-deep);font-weight:600}
-.lead{font:400 1.18rem/1.55 var(--serif);color:var(--ink);border-inline-start:3px solid var(--acc-mid);background:var(--raised);padding:14px 18px;margin-bottom:14px;max-width:none}
-.fbbox{border:1px solid var(--hairline);background:var(--raised);padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.fbbox iframe{border:0;width:100%;max-width:500px;height:560px;display:block}
-html,body{overflow-x:clip}
-.phx{position:relative;isolation:isolate;overflow:hidden;color:#F4EFE6;background:#14110F;padding:8px 0 64px;border-bottom:4px solid var(--acc-mid)}
-.phx>.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.phx::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,15,13,.78) 0%,rgba(18,15,13,.62) 42%,rgba(16,13,11,.93) 100%),radial-gradient(130% 100% at 14% 120%,rgba(191,162,121,.24) 0%,rgba(191,162,121,.05) 42%,transparent 68%)}
-.phx.nophoto::before{background:radial-gradient(120% 90% at 50% 118%,rgba(191,162,121,.30) 0%,rgba(191,162,121,.10) 34%,transparent 62%),radial-gradient(80% 60% at 50% -10%,color-mix(in srgb,var(--acc-mid) 38%,transparent) 0%,transparent 60%),rgba(27,25,23,.86)}
-.phx .bgorn{position:absolute;inset:0;z-index:-2;opacity:.55}.phx .bgorn svg{width:100%;height:100%;display:block}
-.phx .in{width:min(100% - 32px,720px);margin-inline:auto}
-.phx .crumb,.phx .crumb a{color:#B7ADA0}.phx .crumb{padding-bottom:28px}
-.phx .xc{width:40px;height:56px;display:block;margin-bottom:22px}
-.phx .kicker{display:block;font:500 .78rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.phx h1{font:500 clamp(2.1rem,5.4vw,3.4rem)/1.1 var(--serif);color:#F4EFE6;margin:12px 0 10px;max-width:18ch}
-.phx .where{font-size:1.12rem;color:#E3DACB}
-.phx .badge{background:rgba(24,20,16,.55);border-color:rgba(191,162,121,.55);color:#E3DACB}
-.phx .ph-note{color:#B7ADA0}
-.phx .btn.pri{background:var(--gold);border-color:var(--gold);color:#231d10}.phx .btn.pri:hover{background:#cbb188}
-.phx .btn.gho{background:rgba(24,20,16,.45);color:#F4EFE6;border-color:rgba(191,162,121,.7)}.phx .btn.gho:hover{background:rgba(24,20,16,.75)}
-.phx .pcred{position:absolute;inset-inline-end:14px;bottom:10px;max-width:min(560px,90%);font-size:.72rem;line-height:1.4;color:#A89E91;text-align:end}
-.phx .pcred a{color:#C9BBA5}
-.addph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:14px;padding:12px 16px;border:1px dashed var(--gold);background:var(--raised);font-size:.9rem;color:var(--ink-2)}
-.addph a{display:inline-flex;align-items:center;gap:6px;color:var(--acc-deep);font-weight:600}.addph svg{width:15px;height:15px}
-.gal{columns:2 220px;column-gap:12px}
-.gal figure{break-inside:avoid;margin:0 0 12px;background:var(--raised);padding:8px;border:1px solid var(--gold)}
-.gal img{display:block;width:100%;height:auto}
-.gal figcaption{font-size:.74rem;color:var(--ink-2);margin-top:6px}.gal figcaption a{color:var(--ink-2)}
-.vid{position:relative;aspect-ratio:16/9;background:#14110F center/cover no-repeat;border:1px solid var(--gold)}
-.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,13,.15),rgba(18,15,13,.55))}
-.vid button{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;background:none;border:0;color:#F4EFE6;font:600 .95rem/1 var(--sans);cursor:pointer}
-.vid button svg{width:64px;height:64px;padding:16px;border:1px solid var(--gold);background:rgba(24,20,16,.6)}
-.vid button:hover svg{background:rgba(24,20,16,.85)}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pband{position:relative;isolation:isolate;overflow:hidden;margin:26px calc(50% - 50vw) 0;padding:44px max(16px,calc(50vw - 360px)) 40px;background:#14110F;border-top:0;color:#F4EFE6}
-.pband>.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.pband::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,15,13,.86),rgba(17,15,13,.76) 45%,rgba(17,15,13,.9))}
-.pband h2{color:#F4EFE6}.pband h2::before{background:var(--gold)!important}
-.pband .reslinks a{background:rgba(24,20,16,.6);border-color:rgba(191,162,121,.45);color:#F4EFE6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pband .reslinks a:hover{border-color:var(--gold)}.pband .reslinks b{color:var(--gold)}.pband .reslinks span{color:#D8CEC1}
-@media(max-width:560px){.phx{padding-bottom:70px}.phx .ctas .btn{width:100%;justify-content:center}.phx .pcred{inset-inline-start:14px;text-align:start}}
-@media(max-width:560px){.glance{grid-template-columns:1fr}.glance dt{border-bottom:0;padding-bottom:0}.svc li{grid-template-columns:64px 1fr}.svc li .w{grid-column:1/-1;color:var(--ink-2);font-size:.86rem}}
-</style>"""
-
-FBJS = ("<script>document.addEventListener('click',function(e){var y=e.target.closest&&e.target.closest('[data-yt]');if(y){var v=document.createElement('iframe');"
-        "v.src='https://www.youtube-nocookie.com/embed/'+y.getAttribute('data-yt')+'?autoplay=1&rel=0';v.title=y.getAttribute('aria-label');v.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');v.setAttribute('allowfullscreen','');"
-        "var w=y.parentNode;w.innerHTML='';w.appendChild(v);return}var b=e.target.closest&&e.target.closest('[data-fb]');if(!b)return;"
-        "var f=document.createElement('iframe');f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(b.getAttribute('data-fb'))"
-        "+'&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';"
-        "f.title=b.getAttribute('data-t');f.loading='lazy';f.setAttribute('allow','encrypted-media');b.parentNode.replaceChild(f,b)});</script>")
 ICON_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18l1.1-3.3A7.5 7.5 0 1 1 10 17.6L6 18Z"/><path d="M9 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>'
 ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>'
 
@@ -255,75 +166,43 @@ def abs_url(u, up):
     return SITE + "/" + u[len(up):] if u.startswith(up) else u
 
 
-def own_figure(p, f):
-    return ('<figure><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption><a href="%s" target="_blank" rel="noopener">%s</a></figcaption></figure>' % (
-        esc(f["src"]), f["w"], f["h"], esc(p["name"]), esc(f["page"]), esc(f["author"])))
-
-
-def walk_credit(p, T, ownp, photos):
-    """photographers and licences of the stills in the video (the loop is shared under the same licence)"""
-    fs = ownp[:1] or [photos[i - 1] for i in rich.WALKS[p["slug"]]]
-    seen = []
-    for f in fs:
-        c = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(f["page"]), esc(f["author"]))
-        if f["lic"]:
-            c += ', <a href="%s" target="_blank" rel="noopener license">%s</a>' % (esc(f["licurl"]), esc(f["lic"]))
-        if (f["author"], f["lic"]) not in [x[0] for x in seen]:
-            seen.append(((f["author"], f["lic"]), c))
-    return "%s: %s" % (esc(T["credPhoto"]), "; ".join(c for _, c in seen))
-
-
 def domain(u):
     return re.sub(r"^https?://(www\.)?", "", u).rstrip("/")
 
 
-def rich_hero(p, T, lang, bg, bgimg, up, tmpl, dir_href, country, xcross, mother, place, badge, claimed, dirs, wa_claim, wa_fix, videos, walk, pcred):
-    """same hero content as the other pages, with the visitor's needs first: how to get there, the parish's own site, a look inside"""
-    b = ['<a class="btn pri" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(dirs), esc(T["mapBtn"]))]
-    if p["website"]:
-        b.append('<a class="btn gho" href="%s" target="_blank" rel="noopener">%s: %s</a>' % (esc(p["website"][0]), esc(T["lWebsite"]), esc(domain(p["website"][0]))))
-    if walk or videos:
-        b.append('<a class="btn gho" href="#%s">&#9654; %s</a>' % ("walk" if walk else "video", esc(T["watchBtn"])))
-    tools = "" if claimed else '<div class="tools2"><a href="%s" target="_blank" rel="noopener">%s</a><a href="%s" target="_blank" rel="noopener">%s</a></div>' % (
-        esc(wa_claim), esc(T["claimBtn"]), esc(wa_fix), esc(T["fixBtn"]))
-    return ('<section class="phx rich%s" aria-label="%s">%s%s<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="%sindex.html">%s</a> › <a href="%s">%s</a> › %s</nav>'
-            '%s<span class="kicker">%s · %s</span><h1><bdi>%s</bdi></h1><p class="where">%s</p><div class="ctas">%s</div>%s%s</div>%s</section>') % (
-        "" if bgimg else " nophoto", esc(p["name"]), bg, rich.hero_video(walk, T, lang, esc), up, esc(tmpl["home"]), esc(dir_href), esc(T["crumbDir"]), esc(country),
-        xcross, esc(T["kicker"]), esc(mother), esc(p["name"]), esc(place), "".join(b), badge, tools, ('<p class="pcred">%s</p>' % pcred) if pcred else "")
+def gather(p, T, up):
+    """photos of the parish, best first: its own (photos.json), then freely licensed ones from Wikimedia Commons.
+    Each: src, thumb, w, h, credit (HTML)."""
+    L = layout.local_media(p["slug"])
+    base = "%sparish/media/%s/" % (up, p["slug"])
+    out = []
+    for f in L.get("photos", []):
+        out.append({"src": base + f["f"], "thumb": base + f["t"], "w": f["w"], "h": f["h"], "cred": "", "local": True, "pos": f.get("pos", ""), "nohero": f.get("nohero")})
+    M = media.media(p["slug"])
+    for f in M["photos"]:
+        out.append({"src": f["src"], "thumb": f["thumb"], "w": 0, "h": 0, "local": False, "pos": f["pos"],
+                    "cred": '%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>' % (
+                        esc(T["credPhoto"]), esc(f["page"]), esc(f["author"]), esc(f["licurl"]), esc(f["lic"]))})
+    region = None
+    if not out and M["region"]:
+        r = M["region"]
+        region = {"src": r["src"], "thumb": r["thumb"], "pos": "", "local": False, "cred": '<a href="%s" target="_blank" rel="noopener">%s</a> · %s: %s, <a href="%s" target="_blank" rel="noopener license">%s</a>. %s' % (
+            esc(r["page"]), esc(r["label"]), esc(T["credPhoto"]), esc(r["author"]), esc(r["licurl"]), esc(r["lic"]), esc(T["regionNote"]))}
+    vids = [{"src": base + v["f"], "poster": base + v["p"], "w": v["w"], "h": v["h"], "bg": v.get("bg"), "loop": v.get("loop")} for v in L.get("videos", [])]
+    return out, region, vids, M["videos"], L
 
 
-def rich_visit(p, T):
-    """service times, address and contacts straight under the hero"""
-    if p["services"]:
-        sv = "".join('<p>%s <span class="t">%s</span> %s</p>' % (esc(T[WHEN[s["when"]]]), esc(s["time"]), esc(T[SVC[s["svc"]]])) for s in p["services"][:4])
-    else:
-        sv = '<p class="muted">%s</p>' % esc(T["svcNone"])
-    ad = "<p><bdi>%s</bdi></p>" % esc(p["address"]) if p["address"] else '<p class="muted">%s</p>' % esc(T["noFixed"] if p["no_fixed"] else T["noAddress"])
-    co = ""
-    if p["phone"]:
-        co += '<p><a href="tel:%s" dir="ltr">%s</a></p>' % (esc(re.sub(r"[^\d+]", "", p["phone"].split("/")[0])), esc(p["phone"]))
-    if p["email"]:
-        e = p["email"].split("/")[0].strip()
-        co += '<p><a href="mailto:%s" dir="ltr">%s</a></p>' % (esc(e), esc(e))
-    co = co or '<p class="muted">%s</p>' % esc(T["contactsNone"])
-    return '<div class="visit"><div><b>%s</b>%s</div><div><b>%s</b>%s</div><div><b>%s</b>%s</div></div>' % (esc(T["hServices"]), sv, esc(T["lAddress"]), ad, esc(T["hContacts"]), co)
-
-
-def rich_find(p, T, lang, dirs, maps, addr):
-    """map pinned to the church's own Google listing, with the parish's official pages beside it"""
-    src = rich.map_embed(p, lang)
-    frame = '<iframe src="%s" title="%s: %s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' % (esc(src), esc(T["mapLabel"]), esc(p["name"])) if src else ""
-    links = [(T["lWebsite"], u) for u in p["website"]] + [("Facebook", u) for u in p["facebook"]] + [("Instagram", u) for u in p["instagram"]] + [
-        ("VK" if "vk.com" in u else T["lOther"], u) for u in p["other"]]
-    off = '<ul class="off">%s</ul>' % "".join('<li><a href="%s" target="_blank" rel="noopener">%s<span>%s</span></a></li>' % (
-        esc(u), esc(l), esc(domain(u).split("/")[0])) for l, u in links) if links else ""
-    ad = "<bdi>%s</bdi>" % esc(p["address"]) if p["address"] else esc(T["noFixed"] if p["no_fixed"] else T["noAddress"])
-    return ('<div class="find wide%s">%s<div class="side"><p class="ad">%s</p><div class="ctas"><a class="btn pri" href="%s" target="_blank" rel="noopener">%s</a>'
-            '<a class="btn gho" href="%s" target="_blank" rel="noopener">%s</a></div>%s</div></div>') % (
-        "" if src else " nomap", frame, ad, esc(dirs), esc(T["mapBtn"]), esc(maps), esc(T["mapOpen"]), off)
+def bgimg(f, eager=False):
+    if not f:
+        return ""
+    ref = "" if f["local"] else ' referrerpolicy="no-referrer" onerror="this.remove()"'
+    ss = ' srcset="%s 720w, %s 1600w" sizes="100vw"' % (esc(f["thumb"]), esc(f["src"])) if f["local"] else ""
+    return '<img class="bg" src="%s"%s alt="" %s decoding="async"%s%s>' % (
+        esc(f["src"]), ss, 'fetchpriority="high"' if eager else 'loading="lazy"', (' style="object-position:%s"' % f["pos"]) if f.get("pos") else "", ref)
 
 
 def build_page(p, lang, T, tmpl):
+    S = layout.STR[lang]
     terr, langs = names(lang)
     iso = ISO[p["country"]]
     country = terr.get(iso) or p["country"]
@@ -333,193 +212,178 @@ def build_page(p, lang, T, tmpl):
     wa_claim = "https://wa.me/%s?text=%s" % (WA, quote(fill(T["waClaim"], name=p["name"], url=url)))
     wa_fix = "https://wa.me/%s?text=%s" % (WA, quote(fill(T["waFix"], name=p["name"], url=url)))
     claimed = p["claim"]["status"] == "claimed"
-    jur = T["J"][p["jur"]]
-    mother = T["M"][p["mother"]]
+    jur, mother = T["J"][p["jur"]], T["M"][p["mother"]]
     trad = T["tradOO"] if p["trad"] == "OO" else T["tradEO"]
-    edit = "" if claimed else '<a class="edit" href="%s" target="_blank" rel="noopener">%s%s</a>' % (esc(wa_claim), ICON_EDIT, esc(T["editCta"]))
+    colour = design.accent(p["slug"])
+    motif = design.MOTIF.get(p["mother"], "byz")
+    deep, mid, wash = design.PAL[colour]
+    ext = ' target="_blank" rel="noopener"'
 
     # maps
     q = p["address"] or p["map_dest"] or (p["name"] + ", " + p["city"])
     maps = "https://www.google.com/maps/search/?api=1&query=" + quote(q) + ("&query_place_id=" + quote(p["place_id"]) if p["place_id"] else "")
     dirs = "https://www.google.com/maps/dir/?api=1&destination=" + quote(q) + ("&destination_place_id=" + quote(p["place_id"]) if p["place_id"] else "")
-    if p["address"]:
-        addr = "<bdi>%s</bdi>" % esc(p["address"])
-    elif p["no_fixed"]:
-        addr = '<span class="muted">%s</span>' % esc(T["noFixed"])
-    else:
-        addr = '<span class="muted">%s</span>' % esc(T["noAddress"])
-    addr += '<div class="maplinks"><a href="%s" target="_blank" rel="noopener">%s</a><a href="%s" target="_blank" rel="noopener">%s</a></div>' % (
-        esc(dirs), esc(T["mapBtn"]), esc(maps), esc(T["mapOpen"]))
+    addr = "<bdi>%s</bdi>" % esc(p["address"]) if p["address"] else esc(T["noFixed"] if p["no_fixed"] else T["noAddress"])
     sep = {"ar": "، ", "zh": "、", "zh-hant": "、", "ja": "、"}.get(lang, ", ")
     lnames = sep.join((langs.get(c) or c) for c in p["langs"])
     lnames = lnames[:1].upper() + lnames[1:] if lnames else ""
+    tel = re.sub(r"[^\d+]", "", p["phone"].split("/")[0]) if p["phone"] else ""
+    mails = [e.strip() for e in (p["email"] or "").split("/") if e.strip()]
+    contact = ("tel:" + tel) if tel else ("mailto:" + mails[0]) if mails else (p["facebook"] or p["website"] or p["instagram"] or [""])[0]
 
-    glance = [(T["lCountry"], esc(country)), (T["lPlace"], "<bdi>%s</bdi>" % esc(p["area"])), (T["lJur"], esc(jur)), (T["lTrad"], esc(trad)),
-              (T["lMother"], esc(mother)), (T["lAddress"], addr),
-              (T["lLangs"], esc(lnames) if lnames else '<span class="muted">—</span>')]
-    glance_html = '<dl class="glance">' + "".join("<dt>%s</dt><dd>%s</dd>" % (esc(a), b) for a, b in glance) + "</dl>"
+    photos, region, vids, yts, L = gather(p, T, up)
+    heros = [f for f in photos if not f.get("nohero")] or photos
+    hero_f = heros[0] if heros else region
+    rest = [f for f in heros if f is not hero_f]
+    about_f = rest[0] if rest else None
+    band1 = rest[1] if len(rest) > 1 else (about_f or hero_f)
+    band2 = rest[2] if len(rest) > 2 else (rest[-1] if rest else hero_f)
 
-    # services
+    # hero
+    walk = rich.walk(p["slug"], up, False) if not any(f["local"] for f in photos) else None
+    hv = next((v for v in vids if v["bg"]), None)
+    loop = (hv["src"], hv["poster"]) if hv else walk
+    if walk:  # the loop's own first frame is hosted here, so the hero does not depend on another server
+        hero_f = {"src": walk[1], "thumb": walk[1], "local": False, "pos": "", "cred": photos[rich.WALKS[p["slug"]][0] - 1]["cred"]}
+    bg = bgimg(hero_f, True) if hero_f else '<div class="bgorn">%s</div>' % design.ornament(p["slug"], motif, colour, 400, strip=True)
+    video = rich.hero_video(loop, T, lang, esc)
+    b = ['<a class="btn pri" href="%s"%s>%s</a>' % (esc(dirs), ext, esc(T["mapBtn"]))]
+    if p["website"]:
+        b.append('<a class="btn gho" href="%s"%s>%s: <span dir="ltr">%s</span></a>' % (esc(p["website"][0]), ext, esc(T["lWebsite"]), esc(domain(p["website"][0]).split("/")[0])))
+    elif p["facebook"]:
+        b.append('<a class="btn gho" href="%s"%s>Facebook</a>' % (esc(p["facebook"][0]), ext))
+    if len(photos) > 1:
+        b.append('<a class="btn gho" href="#photos">%s</a>' % esc(T["hPhotos"]))
+    if vids or yts or walk:
+        b.append('<a class="btn gho" href="#video">%s</a>' % esc(T["watchBtn"]))
+    dir_href = up + "index.html#parishes"
+    st = "" if claimed else '<p class="st"><span>%s</span><a href="%s"%s>%s</a></p>' % (esc(T["unclaimedNote"]), esc(wa_fix), ext, esc(T["fixBtn"]))
+    hero = ('<section class="phx%s" aria-label="%s">%s%s<div class="pw"><nav class="crumb" aria-label="Breadcrumb"><a href="%sindex.html">%s</a> › <a href="%s">%s</a> › %s</nav>'
+            '<svg class="xc" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#BFA279" stroke-width="1.3" stroke-linecap="round">%s</g></svg>'
+            '<span class="kicker">%s</span><h1><bdi>%s</bdi></h1><p class="where">%s</p><div class="ctas">%s</div>%s</div>%s</section>') % (
+        "" if hero_f else " nophoto", esc(p["name"]), bg, video, up, esc(tmpl["home"]), esc(dir_href), esc(T["crumbDir"]), esc(country), design.CROSS[motif],
+        esc(mother), esc(p["name"]), esc(place), "".join(b), st, '<p class="pcred">%s</p>' % hero_f["cred"] if hero_f and hero_f["cred"] else "")
+
+    # facts strip
     if p["services"]:
-        svc = '<ul class="svc">' + "".join('<li><span class="w">%s</span><span class="t">%s</span><span>%s</span></li>' % (
-            esc(T[WHEN[s["when"]]]), esc(s["time"]), esc(T[SVC[s["svc"]]])) for s in p["services"]) + "</ul>"
-        svc += '<p class="ph-note">%s%s</p>' % (esc(T["svcCheck"]), (' <a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(p["schedule_url"]), esc(T["svcLink"]))) if p["schedule_url"] else "")
+        sv = "".join('<p>%s <span class="t">%s</span> %s</p>' % (esc(T[WHEN[s["when"]]]), esc(s["time"]), esc(T[SVC[s["svc"]]])) for s in p["services"][:4])
     else:
-        svc = '<p class="muted">%s</p>' % esc(T["svcNone"])
-        if p["schedule_url"]:
-            svc += '<p class="ph-note"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (esc(p["schedule_url"]), esc(T["svcLink"]))
+        sv = "<p>%s</p>" % esc(S["askTimes"])
+    co = ('<p><a href="tel:%s" dir="ltr">%s</a></p>' % (esc(tel), esc(p["phone"])) if tel else "") + "".join('<p><a href="mailto:%s" dir="ltr">%s</a></p>' % (esc(e), esc(e)) for e in mails[:2])
+    if not co:
+        co = "".join('<p><a href="%s"%s>%s</a></p>' % (esc(u), ext, n) for n, u in [("Facebook", u) for u in p["facebook"][:1]] + [(esc(domain(u)), u) for u in p["website"][:1]]) or '<p class="muted">%s</p>' % esc(T["contactsNone"])
+    visit = '<div class="visit pw"><div><b>%s</b>%s</div><div><b>%s</b><p>%s</p></div><div><b>%s</b>%s</div></div>' % (
+        esc(T["hServices"]), sv, esc(T["lAddress"]), addr, esc(T["hContacts"]), co)
 
-    # clergy
-    if p["clergy"]:
-        cl = '<ul class="clist">' + "".join('<li><span class="r">%s</span><bdi>%s</bdi></li>' % (esc(T[ROLE[c["role"]]]), esc(c["name"])) for c in p["clergy"]) + "</ul>"
-        cl += '<p class="ph-note">%s</p>' % esc(T["clergyNote"])
-    else:
-        cl = '<p class="muted">%s</p>' % esc(T["clergyNone"])
+    def sec(id_, h, body):
+        return '<section class="ps" id="%s"><div class="pw"><h2>%s</h2>%s</div></section>' % (id_, esc(h), body)
 
-    # contacts
-    rows = []
-    for u in p["website"]:
-        rows.append((T["lWebsite"], '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), esc(re.sub(r"^https?://(www\.)?", "", u).rstrip("/")))))
-    for u in p["facebook"]:
-        rows.append(("Facebook", '<a href="%s" target="_blank" rel="noopener">Facebook</a>' % esc(u)))
-    for u in p["instagram"]:
-        rows.append(("Instagram", '<a href="%s" target="_blank" rel="noopener">Instagram</a>' % esc(u)))
-    for u in p["other"]:
-        rows.append((T["lOther"], '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), esc(re.sub(r"^https?://(www\.)?", "", u).split("/")[0]))))
-    if p["phone"]:
-        tel = re.sub(r"[^\d+]", "", p["phone"].split("/")[0])
-        rows.append((T["lPhone"], '<a href="tel:%s" dir="ltr">%s</a>' % (esc(tel), esc(p["phone"]))))
-    if p["email"]:
-        rows.append((T["lEmail"], " / ".join('<a href="mailto:%s" dir="ltr">%s</a>' % (esc(e.strip()), esc(e.strip())) for e in p["email"].split("/"))))
-    ct = ('<dl class="glance">' + "".join("<dt>%s</dt><dd>%s</dd>" % (esc(a), b) for a, b in rows) + "</dl>") if rows else '<p class="muted">%s</p>' % esc(T["contactsNone"])
+    # calendar of services
+    cal = layout.calendar(p, T, lang, up, lambda s: T[SVC[s["svc"]]], contact)
+    odd = [s for s in p["services"] if s["when"] not in layout.DAYS]
+    if odd or not cal:
+        if p["services"]:
+            cal += '<ul class="svc"%s>' % (' style="margin-top:16px"' if cal else "") + "".join('<li><span class="w">%s</span><span class="t">%s</span><span>%s</span></li>' % (
+                esc(T[WHEN[s["when"]]]), esc(s["time"]), esc(T[SVC[s["svc"]]])) for s in (odd if cal else p["services"])) + "</ul>"
+        else:
+            cal = '<div class="cal"><div class="ft" style="border-top:0"><p>%s</p>%s</div></div>' % (esc(T["svcNone"]), (
+                '<a class="btn gho" href="%s"%s>%s</a>' % (esc(p["schedule_url"]), ext, esc(T["svcLink"])) if p["schedule_url"] else
+                '<a class="btn gho" href="%s"%s>%s</a>' % (esc(contact), ext if contact.startswith("http") else "", esc(S["askTimes"])) if contact else ""))
 
     # about
     about = [fill(T["aIntro"], name=p["name"], place=place), fill(T["aJur"], jur=jur)]
     for f in p["facts"]:
         about.append(fill(T[FACT[f["k"]]], **f["p"]))
-    about_html = "<p>" + " ".join(esc(a) for a in about) + "</p>"
-
-    # bespoke description (page language, else English) and the per-parish look
     dtext, dlang = design.description(p, lang)
-    if dtext:
-        about_html = '<p class="lead%s"%s>%s</p>' % ("", (' lang="%s"' % HREFLANG.get(dlang, dlang)) if dlang != lang else "", esc(dtext)) + about_html
-    colour = design.accent(p["slug"])
-    motif = design.MOTIF.get(p["mother"], "byz")
-    deep, mid, wash = design.PAL[colour]
-    M = media.media(p["slug"])
-    photos, region, videos = M["photos"], M["region"], M["videos"]
-    R = p["slug"] in rich.SLUGS
-    RS = rich.STR[lang]
-    ownp = rich.own(p["slug"], up) if R else []
-    if ownp:
-        photos, region = ownp + photos, None
-    walk = rich.walk(p["slug"], up, bool(ownp)) if R else None
-    ph = photos[0] if photos else None
-    bgimg = ph or region
-    fbs = design.fb_pages(p)
-    fb_html = "".join('<div class="fbbox"><p class="ph-note">%s</p><button class="btn gho" type="button" data-fb="%s" data-t="%s">%s</button></div>' % (
-        esc(T["fbNote"]), esc(u), esc(p["name"]), esc(T["fbBtn"])) for u in fbs[:1])
-
-    # give
-    give = ('<div class="give"><div class="blur" aria-hidden="true"><span class="qr"></span><div style="width:70%%"></div><div style="width:55%%"></div>'
-            '<div style="width:62%%"></div><div style="width:40%%"></div></div><div class="over"><p>%s</p><a class="btn pri" href="%s" target="_blank" rel="noopener">%s%s</a></div></div>'
-            '<p class="ph-note">%s</p>') % (esc(T["giveLocked"]), esc(wa_claim), ICON_WA, esc(T["claimBtn"]), esc(T["giveNote"]))
-
-    blog = up + "blog/" + ("" if lang == "en" else lang + "/")
-    res = [(up + "bible.html", T["lkBible"], T["lkBibleD"]), (up + "calendar.html", T["lkCal"], T["lkCalD"]),
-           (up + "liturgy.html", T["lkLit"], T["lkLitD"]), (up + "fasting.html", T["lkFast"], T["lkFastD"]),
-           (blog + "index.html", T["lkBlog"], T["lkBlogD"])]
-    res_html = '<div class="reslinks">' + "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (esc(h), esc(a), esc(b)) for h, a, b in res) + "</div>"
-
-    badge = ('<span class="badge ok"><i></i>%s</span>' % esc(T["badgeClaimed"])) if claimed else (
-        '<span class="badge"><i></i>%s</span><p class="ph-note">%s</p>' % (esc(T["badgeUnclaimed"]), esc(T["unclaimedNote"])))
-    ctas = "" if claimed else '<div class="ctas"><a class="btn pri" href="%s" target="_blank" rel="noopener">%s%s</a><a class="btn gho" href="%s" target="_blank" rel="noopener">%s</a></div>' % (
-        esc(wa_claim), ICON_WA, esc(T["claimBtn"]), esc(wa_fix), esc(T["fixBtn"]))
-    claimbox = "" if claimed else '<div class="claimbox"><h2>%s</h2><p>%s</p><div class="ctas"><a class="btn pri" href="%s" target="_blank" rel="noopener">%s%s</a><a class="btn gho" href="%s" target="_blank" rel="noopener">%s</a></div></div>' % (
-        esc(T["claimBoxH"]), esc(T["claimBoxP"]), esc(wa_claim), ICON_WA, esc(T["claimBtn"]), esc(wa_fix), esc(T["fixBtn"]))
-
-    def sec(id_, h, body, editable=True):
-        return '<section class="psec" id="%s"><h2>%s</h2>%s%s</section>' % (id_, esc(h), body, edit if editable else "")
-
-    dir_href = up + "index.html#parishes"
-    # full-width shaded hero, as on the Dormition parish page
-    xcross = '<svg class="xc" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#BFA279" stroke-width="1.3" stroke-linecap="round">%s</g></svg>' % design.CROSS[motif]
-    if bgimg:
-        bg = '<img class="bg" src="%s" alt="" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"%s onerror="this.remove()">' % (
-            esc(bgimg["src"]), (' style="object-position:%s"' % bgimg["pos"]) if bgimg.get("pos") else "")
-        if ph and ph.get("own"):
-            pcred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(T["credPhoto"]), esc(ph["page"]), esc(ph["author"]))
-        elif ph:
-            pcred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>' % (
-                esc(T["credPhoto"]), esc(ph["page"]), esc(ph["author"]), esc(ph["licurl"]), esc(ph["lic"]))
-        else:
-            pcred = '<a href="%s" target="_blank" rel="noopener">%s</a> · %s: %s, <a href="%s" target="_blank" rel="noopener license">%s</a>. %s' % (
-                esc(region["page"]), esc(region["label"]), esc(T["credPhoto"]), esc(region["author"]), esc(region["licurl"]), esc(region["lic"]), esc(T["regionNote"]))
+    txt = ('<p class="lead"%s>%s</p>' % ((' lang="%s"' % HREFLANG.get(dlang, dlang)) if dlang != lang else "", esc(dtext)) if dtext else "") + "<p>%s</p>" % " ".join(esc(a) for a in about)
+    if about_f:
+        im = '<figure class="ark"><img class="crop" src="%s" alt="%s" loading="lazy" decoding="async"%s>%s</figure>' % (
+            esc(about_f["thumb"]), esc(p["name"]), "" if about_f["local"] else ' referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"', '<figcaption class="cred">%s</figcaption>' % about_f["cred"] if about_f["cred"] else "")
+        txt = '<div class="two about"><div>%s</div>%s</div>' % (txt, im)
     else:
-        bg = '<div class="bgorn">%s</div>' % design.ornament(p["slug"], motif, colour, 400, strip=True)
-        pcred = ""
-    hctas = ctas
-    if videos:
-        vbtn = '<a class="btn gho" href="#video">&#9654; %s</a>' % esc(T["watchBtn"])
-        hctas = hctas.replace("</div>", vbtn + "</div>") if hctas else '<div class="ctas">%s</div>' % vbtn
-    hero = ('<section class="phx%s" aria-label="%s">%s<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="%sindex.html">%s</a> › <a href="%s">%s</a> › %s</nav>'
-            '%s<span class="kicker">%s · %s</span><h1><bdi>%s</bdi></h1><p class="where">%s</p>%s%s</div>%s</section>') % (
-        "" if bgimg else " nophoto", esc(p["name"]), bg, up, esc(tmpl["home"]), esc(dir_href), esc(T["crumbDir"]), esc(country),
-        xcross, esc(T["kicker"]), esc(mother), esc(p["name"]), esc(place), badge, hctas,
-        ('<p class="pcred">%s</p>' % pcred) if pcred else "")
-    if not ph and not claimed:
-        hero += '<div class="addph narrow"><span>%s</span><a href="%s" target="_blank" rel="noopener">%s%s</a></div>' % (esc(T["photoAdd"]), esc(wa_claim), ICON_WA, esc(T["claimBtn"]))
-    if R and walk:  # the video's own first frame as the still: hosted here, so the hero never depends on another server
-        if not ownp:
-            f0 = photos[rich.WALKS[p["slug"]][0] - 1]
-            pcred = '%s: <a href="%s" target="_blank" rel="noopener">%s</a>, <a href="%s" target="_blank" rel="noopener license">%s</a>' % (
-                esc(T["credPhoto"]), esc(f0["page"]), esc(f0["author"]), esc(f0["licurl"]), esc(f0["lic"]))
-        bg = '<img class="bg" src="%s" alt="" fetchpriority="high" decoding="async">' % esc(walk[1])
-    if R:
-        hero = rich_hero(p, T, lang, bg, bgimg, up, tmpl, dir_href, country, xcross, mother, place, badge, claimed, dirs, wa_claim, wa_fix, videos, walk, pcred)
-        hero += rich_visit(p, T)
-        if not ph and not claimed:
-            hero += '<div class="addph narrow"><span>%s</span><a href="%s" target="_blank" rel="noopener">%s%s</a></div>' % (esc(T["photoAdd"]), esc(wa_claim), ICON_WA, esc(T["claimBtn"]))
-    main = '<main class="narrow parish">'
-    # gallery: the parish's own freely licensed photos, uncropped, in icon-ark frames
+        txt = '<div class="about" style="max-width:72ch">%s</div>' % txt
+
+    def band(id_, h, body, f):
+        o = bgimg(f) if f else '<div class="bgorn">%s</div>' % design.ornament(p["slug"], motif, colour, 400, strip=True)
+        return '<section class="pb%s" id="%s">%s<div class="pw"><h2>%s</h2>%s</div></section>' % ("" if f else " plain", id_, o, esc(h), body)
+
+    glance = [(T["lCountry"], esc(country)), (T["lPlace"], "<bdi>%s</bdi>" % esc(p["area"])), (T["lTrad"], esc(trad)), (T["lMother"], esc(mother)), (T["lJur"], esc(jur)),
+              (T["lLangs"], esc(lnames)) if lnames else (T["hClergy"], "; ".join("%s: <bdi>%s</bdi>" % (esc(T[ROLE[c["role"]]]), esc(c["name"])) for c in p["clergy"][:1]) or esc(T["clergyNone"]))]
+    glance_html = '<dl class="facts">' + "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(a), v) for a, v in glance) + "</dl>"
+
+    # gallery: every photo of the parish, opened full screen without cropping
     gal = ""
     if len(photos) > 1:
-        gal = '<div class="gal%s">' % ((" wide" + (" two" if len(photos) < 4 else "")) if R else "") + "".join(own_figure(p, f) if f.get("own") else '<figure><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></a><figcaption>%s, <a href="%s" target="_blank" rel="noopener license">%s</a></figcaption></figure>' % (
-            esc(f["page"]), esc(f["thumb"]), esc(p["name"]), esc(f["author"]), esc(f["licurl"]), esc(f["lic"])) for f in photos[1:]) + "</div>"
+        n = len(photos)
+        cells, creds, seen = [], [], set()
+        for i, f in enumerate(photos):
+            shape = "p" if f["h"] > f["w"] * 1.15 else ("l" if i % 7 == 0 else "")
+            cells.append('<button type="button"%s data-f="%s"><img src="%s" alt="%s %d" loading="lazy" decoding="async"%s></button>' % (
+                ' class="%s"' % shape if shape else "", esc(f["src"]), esc(f["thumb"]), esc(p["name"]), i + 1, "" if f["local"] else ' referrerpolicy="no-referrer" onerror="this.closest(\'button\').remove()"'))
+            key = re.sub(r'<a href="[^"]*"', "", f["cred"])  # one line per author and licence
+            if key and key not in seen:
+                seen.add(key)
+                creds.append(f["cred"])
+        gal = '<div class="gal%s%s">%s</div>' % (" g%d" % n if n < 4 else "", " cut" if n > 12 else "", "".join(cells))
+        if n > 12:
+            gal += '<div class="ctas"><button class="btn gho" type="button" id="allph">%s</button></div>' % esc(S["more"])
+        if creds:
+            gal += '<p class="cred">%s</p>' % " · ".join(creds)
+        gal += ('<dialog class="lb" aria-label="%s"><img alt=""><button class="x" type="button" aria-label="%s">×</button><button class="pv" type="button" aria-label="%s">‹</button><p aria-live="polite"></p>'
+                '<button class="nx" type="button" aria-label="%s">›</button></dialog>') % (esc(T["hPhotos"]), esc(S["close"]), esc(S["prev"]), esc(S["next"]))
+
+    # video: the parish's own files, then YouTube through its own player
     vid = ""
-    if videos:
-        v = videos[0]
-        vid = ('<div class="vid" style="background-image:url(https://i.ytimg.com/vi/%s/hqdefault.jpg)"><button type="button" data-yt="%s" aria-label="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>%s</span></button></div>'
-               '<p class="ph-note">%s — %s · %s</p>') % (esc(v[0]), esc(v[0]), esc(T["videoBtn"]), esc(T["videoBtn"]), "<bdi>%s</bdi>" % esc(v[1]), esc(v[2]), esc(T["videoNote"]))
-    # photo band behind the "pray and read" links
-    bandimg = (photos[1] if len(photos) > 1 else bgimg)
-    band_bg = ('<img class="bg" src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' % esc(bandimg["thumb"])) if bandimg else ""
-    main += sec("about", T["hAbout"], about_html)
+    show = [v for v in vids if not v["loop"]]
+    if show:
+        tall = all(v["h"] > v["w"] for v in show)
+        vid += '<div class="vids%s">%s</div>' % (" tall" if tall else "", "".join('<figure class="ark%s"><video controls playsinline preload="none" poster="%s" src="%s"></video></figure>' % (
+            " v" if v["h"] > v["w"] else "", esc(v["poster"]), esc(v["src"])) for v in show))
     if walk:
-        main += sec("walk", RS[0], '<figure class="walk wide"><video controls muted loop playsinline preload="none" poster="%s" src="%s"></video><figcaption>%s</figcaption></figure>' % (
-            esc(walk[1]), esc(walk[0]), esc(RS[2]) + " " + walk_credit(p, T, ownp, photos)), editable=False)
-    main += sec("glance", T["hGlance"], glance_html)
-    if R:
-        main += sec("map", T["mapLabel"], rich_find(p, T, lang, dirs, maps, addr), editable=False)
-    main += sec("services", T["hServices"], svc)
-    main += sec("clergy", T["hClergy"], cl)
-    main += sec("contacts", T["hContacts"], ct)
+        vid += '<figure class="ark"><video controls muted loop playsinline preload="none" poster="%s" src="%s" style="display:block;width:100%%;aspect-ratio:16/9"></video><figcaption class="cred">%s %s</figcaption></figure>' % (
+            esc(walk[1]), esc(walk[0]), esc(rich.STR[lang][2]), hero_f["cred"])
+    if yts:
+        v = yts[0]
+        vid += ('<figure class="ark"%s><div class="vid" style="background-image:url(https://i.ytimg.com/vi/%s/hqdefault.jpg)"><button type="button" data-yt="%s" aria-label="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>%s</span></button></div>'
+                '<figcaption class="cred"><bdi>%s</bdi> — %s · %s</figcaption></figure>') % (' style="margin-top:20px"' if vid else "", esc(v[0]), esc(v[0]), esc(T["videoBtn"]), esc(T["videoBtn"]), esc(v[1]), esc(v[2]), esc(T["videoNote"]))
+
+    # visit: map, address, contacts, clergy
+    src = rich.map_embed(p, lang)
+    frame = '<iframe src="%s" title="%s: %s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' % (esc(src), esc(T["mapLabel"]), esc(p["name"])) if src else ""
+    rows = [(T["lPhone"], '<a href="tel:%s" dir="ltr">%s</a>' % (esc(tel), esc(p["phone"])))] if tel else []
+    rows += [(T["lEmail"], '<a href="mailto:%s" dir="ltr">%s</a>' % (esc(e), esc(e))) for e in mails]
+    rows += [(T["lWebsite"], '<a href="%s"%s dir="ltr">%s</a>' % (esc(u), ext, esc(domain(u).split("/")[0]))) for u in p["website"]]
+    rows += [(n, '<a href="%s"%s>%s</a>' % (esc(u), ext, n)) for n, us in (("Facebook", p["facebook"]), ("Instagram", p["instagram"])) for u in us]
+    rows += [(T["lOther"], '<a href="%s"%s dir="ltr">%s</a>' % (esc(u), ext, esc(domain(u).split("/")[0]))) for u in p["other"]]
+    kv = '<ul class="kv">%s</ul>' % "".join("<li><span>%s</span><div>%s</div></li>" % (esc(a), v) for a, v in rows) if rows else '<p class="muted">%s</p>' % esc(T["contactsNone"])
+    find = ('<div class="find%s">%s<div class="side"><p class="ad">%s</p><div class="ctas"><a class="btn pri" href="%s"%s>%s</a><a class="btn gho" href="%s"%s>%s</a></div>%s</div></div>') % (
+        "" if src else " nomap", frame, addr, esc(dirs), ext, esc(T["mapBtn"]), esc(maps), ext, esc(T["mapOpen"]), kv)
+    if p["clergy"]:
+        cl = '<ul class="kv">%s</ul>' % "".join("<li><span>%s</span><div><bdi>%s</bdi></div></li>" % (esc(T[ROLE[c["role"]]]), esc(c["name"])) for c in p["clergy"])
+    else:
+        cl = '<p class="muted">%s</p>' % esc(T["clergyNone"])
+    fbs = design.fb_pages(p)
+    fb = '<div class="fbbox"><p>%s</p><button class="btn gho" type="button" data-fb="%s" data-t="%s">%s</button></div>' % (esc(T["fbNote"]), esc(fbs[0]), esc(p["name"]), esc(T["fbBtn"])) if fbs else ""
+    people = '<section class="ps" id="clergy"><div class="pw%s"><div><h2>%s</h2>%s</div>%s</div></section>' % (
+        " two" if fb else "", esc(T["hClergy"]), cl, '<div id="facebook"><h2>%s</h2>%s</div>' % (esc(T["hFb"]), fb) if fb else "")
+
+    # claim: one place on the page, with the giving note
+    claim = "" if claimed else ('<section class="ps" id="give"><div class="pw"><div class="two"><div><h2>%s</h2><p>%s</p><p class="note">%s</p></div><div class="claim"><h3>%s</h3><p>%s</p>'
+        '<div class="ctas"><a class="btn pri" href="%s"%s>%s%s</a><a class="btn gho" href="%s"%s>%s</a></div></div></div></div></section>') % (
+        esc(T["hGive"]), esc(T["giveLocked"]), esc(T["giveNote"]), esc(T["claimBoxH"]), esc(T["claimBoxP"]), esc(wa_claim), ext, ICON_WA, esc(T["claimBtn"]), esc(wa_fix), ext, esc(T["fixBtn"]))
+
+    blog = up + "blog/" + ("" if lang == "en" else lang + "/")
+    res = [(up + "calendar.html", T["lkCal"], T["lkCalD"]), (up + "liturgy.html", T["lkLit"], T["lkLitD"]), (up + "fasting.html", T["lkFast"], T["lkFastD"]),
+           (up + "bible.html", T["lkBible"], T["lkBibleD"]), (blog + "index.html", T["lkBlog"], T["lkBlogD"])]
+    res_html = '<div class="reslinks">' + "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (esc(h), esc(a), esc(c)) for h, a, c in res) + "</div>"
+
+    main = '<main class="parish">' + visit + sec("services", S["cal"], cal) + sec("about", T["hAbout"], txt) + band("glance", T["hGlance"], glance_html, band1)
     if gal:
-        main += sec("photos", T["hPhotos"], gal, editable=False)
+        main += sec("photos", T["hPhotos"], gal)
     if vid:
-        main += sec("video", T["hVideo"], vid, editable=False)
-    if fb_html:
-        main += sec("facebook", T["hFb"], fb_html, editable=False)
-    main += sec("give", T["hGive"], give, editable=False)
-    main += claimbox
-    main += '<section class="psec pband" id="read">%s<h2>%s</h2>%s</section>' % (band_bg, esc(T["hMore"]), res_html)
-    # no Sources / credits list at the bottom: every photo carries its author and licence next to it (hero, gallery)
-    main += '<p class="disc">%s</p><p><a href="%s">%s %s</a></p></main>' % (esc(T["disclaimer"]), esc(dir_href), "→" if lang == "ar" else "←", esc(T["backDir"]))
-    if fb_html or vid:
-        main = main.replace("</main>", FBJS + "</main>")
-    if walk:
-        main = main.replace("</main>", rich.JS + "</main>")
-    main = hero + main.replace('<main class="narrow parish">', '<main class="narrow parish">', 1)
+        main += sec("video", T["hVideo"], vid)
+    main += sec("contacts", S["visit"], find) + people + claim + band("read", T["hMore"], res_html, band2) + "</main>" + layout.JS
+    main = hero + main
 
     # head
     title = "%s — %s | orthodox.sg" % (p["name"], fill(T["titleTail"], place=place))
@@ -535,8 +399,8 @@ def build_page(p, lang, T, tmpl):
     same = p["website"] + p["facebook"] + p["instagram"] + p["other"]
     if same:
         church["sameAs"] = same
-    if ph:
-        church["image"] = [abs_url(f["src"], up) for f in photos]
+    if photos:
+        church["image"] = [abs_url(f["src"], up) for f in photos[:12]]
     if p["phone"]:
         church["telephone"] = p["phone"].split("/")[0].strip()
     hours = []
@@ -562,17 +426,20 @@ def build_page(p, lang, T, tmpl):
     head = ("<head>%s<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n<link rel=\"canonical\" href=\"%s\">\n%s\n"
             "<meta property=\"og:type\" content=\"place\"><meta property=\"og:title\" content=\"%s\"><meta property=\"og:description\" content=\"%s\">"
             "<meta property=\"og:url\" content=\"%s\"><meta property=\"og:site_name\" content=\"orthodox.sg\"><meta name=\"twitter:card\" content=\"summary\">\n"
-            "<script type=\"application/ld+json\">%s</script>\n%s\n%s\n</head>\n") % (
-        tmpl["headtop"], esc(title), esc(desc), url, alts, esc(title), esc(desc), url, ld, tmpl["style"], CSS + (rich.CSS if R else "") + "<style>:root{--acc-deep:%s;--acc-mid:%s;--acc-wash:%s}</style>" % (deep, mid, wash))
-    if ph:
-        head = head.replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % esc(abs_url(ph["src"], up)))
+            "<script type=\"application/ld+json\">%s</script>\n%s\n%s\n%s\n</head>\n") % (
+        tmpl["headtop"], esc(title), esc(desc), url, alts, esc(title), esc(desc), url, ld, FONTS.get(lang, "") and FONT_LINK % FONTS[lang] or FONT_LINK % "", tmpl["style"], layout.CSS + "<style>:root{--acc-deep:%s;--acc-mid:%s;--acc-wash:%s%s}</style>" % (deep, mid, wash, font_vars(lang)))
+    og = "%sparish/media/%s/%s" % (up, p["slug"], L["og"]) if L.get("og") else photos[0]["src"] if photos else ""
+    if og:
+        head = head.replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % esc(abs_url(og, up)))
     hdr, ftr = chrome(tmpl, lang, p["slug"], p, place)
+    ftr = re.sub(r"<footer.*?</footer>", lambda m: layout.footer(p, T, lang, up, place, jur, mother, re.search(r"<nav>(.*?)</nav>", m.group(0), re.S).group(1), (up + "index.html", tmpl["tagline"])), ftr, count=1, flags=re.S)
     return "<!DOCTYPE html>\n" + tmpl["htmltag"] + "\n" + head + hdr + main + ftr
 
 
 def main():
     data = json.load(open(os.path.join(HERE, "parishes.json"), encoding="utf-8"))
     n = 0
+    layout.write_brief(LANGS)
     for lang in LANGS:
         T = json.load(open(os.path.join(HERE, "i18n", lang + ".json"), encoding="utf-8"))
         tmpl = load_template(lang)
@@ -628,29 +495,5 @@ def write_llms(data):
     open(lp, "w", encoding="utf-8").write(s)
 
 
-def preview(mediadir, out):
-    """local preview with every church's own photos, cleared or not (English and Russian); nothing here is for publishing"""
-    rich.PREVIEW = os.path.abspath(mediadir)
-    data = json.load(open(os.path.join(HERE, "parishes.json"), encoding="utf-8"))
-    for lang in ("en", "ru"):
-        T = json.load(open(os.path.join(HERE, "i18n", lang + ".json"), encoding="utf-8"))
-        tmpl = load_template(lang)
-        d = os.path.join(out, "parish", "" if lang == "en" else lang)
-        os.makedirs(d, exist_ok=True)
-        for p in data:
-            if p["slug"] not in rich.SLUGS:
-                continue
-            s = build_page(p, lang, T, tmpl)
-            up = rel_up(lang)
-            s = re.sub(r'(href|src)="%s(?!parish/media)' % re.escape(up), r'\1="%s/' % SITE, s)
-            s = re.sub(r'data-u="(?!(?:\.\./|ru/)?[a-z0-9-]+\.html")(?:\.\./)?', 'data-u="%s/parish/' % SITE, s)
-            s = re.sub(r'<script async src="https://www.googletagmanager[^>]*></script>\s*<script>.*?</script>', "", s, count=1, flags=re.S)
-            s = s.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
-            open(os.path.join(d, p["slug"] + ".html"), "w", encoding="utf-8").write(s)
-
-
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "--preview":
-        preview(sys.argv[2], sys.argv[3])
-    else:
-        main()
+    main()

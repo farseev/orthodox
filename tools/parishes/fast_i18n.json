@@ -1,0 +1,162 @@
+{
+ "en": {
+  "fastNone": "No fast",
+  "fastLight": "Fast day",
+  "fastFish": "Fish allowed",
+  "fastStrict": "Strict fast",
+  "fastFree": "Fast-free",
+  "todayBtn": "Today"
+ },
+ "ru": {
+  "fastNone": "Поста нет",
+  "fastLight": "Постный день",
+  "fastFish": "Разрешена рыба",
+  "fastStrict": "Строгий пост",
+  "fastFree": "Сплошная седмица",
+  "todayBtn": "Сегодня"
+ },
+ "zh": {
+  "fastNone": "无斋期",
+  "fastLight": "斋戒日",
+  "fastFish": "可食鱼",
+  "fastStrict": "严格斋戒",
+  "fastFree": "免斋周",
+  "todayBtn": "今天"
+ },
+ "zh-hant": {
+  "fastNone": "無齋戒",
+  "fastLight": "齋戒日",
+  "fastFish": "可食魚",
+  "fastStrict": "嚴格齋戒",
+  "fastFree": "免齋週",
+  "todayBtn": "今天"
+ },
+ "ms": {
+  "fastNone": "Tiada puasa",
+  "fastLight": "Hari puasa",
+  "fastFish": "Ikan dibenarkan",
+  "fastStrict": "Puasa ketat",
+  "fastFree": "Minggu bebas puasa",
+  "todayBtn": "Hari ini"
+ },
+ "ta": {
+  "fastNone": "நோன்பு இல்லை",
+  "fastLight": "நோன்பு நாள்",
+  "fastFish": "மீன் அனுமதி",
+  "fastStrict": "கடும் நோன்பு",
+  "fastFree": "நோன்பு இல்லா வாரம்",
+  "todayBtn": "இன்று"
+ },
+ "hi": {
+  "fastNone": "उपवास नहीं",
+  "fastLight": "उपवास का दिन",
+  "fastFish": "मछली की अनुमति",
+  "fastStrict": "कठोर उपवास",
+  "fastFree": "उपवास-मुक्त",
+  "todayBtn": "आज"
+ },
+ "id": {
+  "fastNone": "Tidak berpuasa",
+  "fastLight": "Hari puasa",
+  "fastFish": "Ikan diperbolehkan",
+  "fastStrict": "Puasa ketat",
+  "fastFree": "Pekan bebas puasa",
+  "todayBtn": "Hari ini"
+ },
+ "vi": {
+  "fastNone": "Không chay",
+  "fastLight": "Ngày chay",
+  "fastFish": "Được ăn cá",
+  "fastStrict": "Chay nghiêm ngặt",
+  "fastFree": "Tuần miễn chay",
+  "todayBtn": "Hôm nay"
+ },
+ "th": {
+  "fastNone": "ไม่ถือศีลอด",
+  "fastLight": "วันถือศีลอด",
+  "fastFish": "อนุญาตให้ทานปลา",
+  "fastStrict": "ถือศีลอดเข้มงวด",
+  "fastFree": "สัปดาห์งดถือศีลอด",
+  "todayBtn": "วันนี้"
+ },
+ "ko": {
+  "fastNone": "금식 없음",
+  "fastLight": "금식일",
+  "fastFish": "생선 허용",
+  "fastStrict": "엄격한 금식",
+  "fastFree": "금식 없는 주간",
+  "todayBtn": "오늘"
+ },
+ "ja": {
+  "fastNone": "斎なし",
+  "fastLight": "斎日",
+  "fastFish": "魚が許可",
+  "fastStrict": "厳格な斎",
+  "fastFree": "斎のない週",
+  "todayBtn": "今日"
+ },
+ "tl": {
+  "fastNone": "Walang ayuno",
+  "fastLight": "Araw ng pag-aayuno",
+  "fastFish": "Pinapayagan ang isda",
+  "fastStrict": "Mahigpit na ayuno",
+  "fastFree": "Linggong walang ayuno",
+  "todayBtn": "Ngayon"
+ },
+ "es": {
+  "fastNone": "Sin ayuno",
+  "fastLight": "Día de ayuno",
+  "fastFish": "Se permite pescado",
+  "fastStrict": "Ayuno estricto",
+  "fastFree": "Sin ayuno",
+  "todayBtn": "Hoy"
+ },
+ "pt": {
+  "fastNone": "Sem jejum",
+  "fastLight": "Dia de jejum",
+  "fastFish": "Peixe permitido",
+  "fastStrict": "Jejum estrito",
+  "fastFree": "Sem jejum",
+  "todayBtn": "Hoje"
+ },
+ "fr": {
+  "fastNone": "Pas de jeûne",
+  "fastLight": "Jour de jeûne",
+  "fastFish": "Poisson autorisé",
+  "fastStrict": "Jeûne strict",
+  "fastFree": "Sans jeûne",
+  "todayBtn": "Aujourd'hui"
+ },
+ "de": {
+  "fastNone": "Kein Fasten",
+  "fastLight": "Fastentag",
+  "fastFish": "Fisch erlaubt",
+  "fastStrict": "Strenges Fasten",
+  "fastFree": "Fastenfrei",
+  "todayBtn": "Heute"
+ },
+ "el": {
+  "fastNone": "Χωρίς νηστεία",
+  "fastLight": "Ημέρα νηστείας",
+  "fastFish": "Επιτρέπεται το ψάρι",
+  "fastStrict": "Αυστηρή νηστεία",
+  "fastFree": "Κατάλυση",
+  "todayBtn": "Σήμερα"
+ },
+ "ar": {
+  "fastNone": "بلا صوم",
+  "fastLight": "يوم صوم",
+  "fastFish": "السمك مسموح",
+  "fastStrict": "صوم صارم",
+  "fastFree": "فطر",
+  "todayBtn": "اليوم"
+ },
+ "ro": {
+  "fastNone": "Fără post",
+  "fastLight": "Zi de post",
+  "fastFish": "Pește permis",
+  "fastStrict": "Post aspru",
+  "fastFree": "Fără post",
+  "todayBtn": "Astăzi"
+ }
+}

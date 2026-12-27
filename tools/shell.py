@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Shared header and footer of the orthodox.sg pages:  python3 tools/shell.py
+
+- Calendar, fasting, Liturgy, Audio Bible and the Readings carry the portal's own name (orthodox.sg) top left and in the
+  footer, in all 20 languages. Only a parish's own page carries that parish's name.
+- Every header and footer menu has a "Parishes" link to the directory (index.html#parishes).
+Strings come from tools/shell_i18n.json. Running it again changes nothing. After a change run  tools/i18n.py extract / merge /
+build  (hi, zh-hant are rendered from English) and  tools/parishes/build_parishes.py  (its chrome comes from the Readings).
+"""
+import glob, html, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = json.load(open(os.path.join(ROOT, "tools", "shell_i18n.json"), encoding="utf-8"))
+E = lambda s: html.escape(s, quote=False)
+
+
+def const(s, name):
+    """(value, start, end) of  const NAME = {json}"""
+    i = s.index("const %s = " % name) + len("const %s = " % name)
+    v, n = json.JSONDecoder().raw_decode(s[i:])
+    return v, i, i + n
+
+
+def app(f):
+    p = os.path.join(ROOT, f)
+    s = o = open(p, encoding="utf-8").read()
+    parish = f == "russian-orthodox-church.html"
+    a = "data-k" if parish else "data-t"
+    lang = "ru" if f == "bible.html" else "en"
+    if a + '="navPar"' not in s:
+        s = re.sub(r'(<a class="navgive" href="[^"]*" )', lambda m: '<a href="index.html#parishes" %s="navPar">%s</a>' % (a, S[lang]["navPar"]) + m.group(1), s, count=1)
+    v, i, j = const(s, "NAV_T")
+    for l in v:
+        v[l]["navPar"] = S[l]["navPar"]
+    s = s[:i] + json.dumps(v, ensure_ascii=False) + s[j:]
+    if not parish:
+        v, i, j = const(s, "BRAND_T")
+        for l in v:
+            v[l] = {"brandRu": "orthodox.sg", "brandEn": S[l]["pBrandS"]}
+        s = s[:i] + json.dumps(v, ensure_ascii=False) + s[j:]
+        s = re.sub(r'(data-t="brandRu">)[^<]*', r"\1orthodox.sg", s)
+        s = re.sub(r'(data-t="brandEn">)[^<]*', lambda m: m.group(1) + S[lang]["pBrandS"], s)
+        s = re.sub(r'footlink:"[^"]*"', 'footlink:"orthodox.sg →"', s)
+        s = re.sub(r'("footlink":\s*)"[^"]*"', r'\1"orthodox.sg →"', s)
+        s = re.sub(r'(data-t="footlink">)[^<]*', r"\1orthodox.sg →", s)
+        s = s.replace('<a href="index.html">orthodox.sg</a> · <span data-t="brandRu">orthodox.sg</span> · ', '<a href="index.html">orthodox.sg</a> · ')
+        s = s.replace(" Parish of the Dormition of the Mother of God, Singapore.\">", '">')
+    if s != o:
+        open(p, "w", encoding="utf-8").write(s)
+    return s != o
+
+
+def blog(p, lang):
+    t = S[lang]
+    s = o = open(p, encoding="utf-8").read()
+    s = re.sub(r'(<a class="brand".*?<span class="ru">)[^<]*(</span><span class="en">)[^<]*', lambda m: m.group(1) + "orthodox.sg" + m.group(2) + E(t["pBrandS"]), s, count=1, flags=re.S)
+    if "#parishes" not in s[s.index('<header class="top"'):s.index("</header>", s.index('<header class="top"'))]:
+        s = re.sub(r'<a class="navgive" href="([^"]*)#donate"', lambda m: '<a href="%s#parishes">%s</a>' % (m.group(1), E(t["navPar"])) + m.group(0), s, count=1)
+    i = s.index("<footer>")
+    j = s.index("</footer>", i)
+    f = s[i:j]
+    f = re.sub(r'<div class="fr">[^<]*</div>', '<div class="fr">orthodox.sg</div>', f)
+    f = re.sub(r'<div class="fe">[^<]*</div>', lambda m: '<div class="fe">%s</div>' % E(t["pBrandS"]), f)
+    f = re.sub(r'<div class="h">.*?</div>\n?', "", f, flags=re.S)
+    if "#parishes" not in f:
+        f = re.sub(r'<a href="([^"]*)#donate"', lambda m: '<a href="%s#parishes">%s</a>' % (m.group(1), E(t["navPar"])) + m.group(0), f, count=1)
+    f = re.sub(r'<p class="d">.*?</p>', lambda m: '<p class="d">%s</p>' % E(t["pFootD"] + ("" if lang in ("zh", "zh-hant", "ja") else " ") + t["reading"]), f, flags=re.S)
+    s = s[:i] + f + s[j:]
+    if s != o:
+        open(p, "w", encoding="utf-8").write(s)
+    return s != o
+
+
+if __name__ == "__main__":
+    n = sum(app(f) for f in ("calendar.html", "fasting.html", "liturgy.html", "bible.html", "russian-orthodox-church.html"))
+    for l in S:
+        for p in glob.glob(os.path.join(ROOT, "blog", "" if l == "en" else l, "*.html")):
+            n += blog(p, l)
+    print("changed", n)

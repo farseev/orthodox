@@ -1,0 +1,122 @@
+{
+ "en": {
+  "navPar": "Parishes",
+  "pBrandS": "Orthodox Christianity in Asia",
+  "pFootD": "An independent portal, not an official site of any Church or diocese. Please confirm service times and addresses with each parish.",
+  "reading": "These articles are offered for reading and reflection; for pastoral questions, speak with a priest."
+ },
+ "ru": {
+  "navPar": "Приходы",
+  "pBrandS": "Православие в Азии",
+  "pFootD": "Независимый портал, не официальный сайт какой-либо Церкви или епархии. Время служб и адреса уточняйте в каждом приходе.",
+  "reading": "Эти статьи предлагаются для чтения и размышления; с пастырскими вопросами обращайтесь к священнику."
+ },
+ "zh": {
+  "navPar": "堂区",
+  "pBrandS": "亚洲的东正教",
+  "pFootD": "独立门户，并非任何教会或教区的官方网站。请向各堂区确认礼仪时间和地址。",
+  "reading": "这些文章供阅读和思考之用；牧灵方面的问题请咨询司祭。"
+ },
+ "zh-hant": {
+  "navPar": "堂區",
+  "pBrandS": "亞洲的東正教",
+  "pFootD": "獨立入口網站，並非任何教會或教區的官方網站。請向各堂區確認禮儀時間和地址。",
+  "reading": "這些文章供閱讀與默想之用；牧靈方面的問題，請與神父談談。"
+ },
+ "ms": {
+  "navPar": "Paroki",
+  "pBrandS": "Kristian Ortodoks di Asia",
+  "pFootD": "Portal bebas, bukan laman rasmi mana-mana Gereja atau keuskupan. Sila sahkan waktu ibadat dan alamat dengan setiap paroki.",
+  "reading": "Rencana-rencana ini ditawarkan untuk bacaan dan renungan; bagi soal kerohanian peribadi, berbincanglah dengan seorang paderi."
+ },
+ "ta": {
+  "navPar": "பங்குகள்",
+  "pBrandS": "ஆசியாவில் ஆர்த்தடாக்ஸ் கிறிஸ்தவம்",
+  "pFootD": "இது ஒரு சுயாதீன இணையவாயில், எந்தத் திருச்சபையின் அல்லது மறைமாவட்டத்தின் அதிகாரப்பூர்வ தளமும் அல்ல. வழிபாட்டு நேரங்களையும் முகவரிகளையும் ஒவ்வொரு பங்கிடமும் உறுதிப்படுத்துங்கள்.",
+  "reading": "இக்கட்டுரைகள் வாசிப்பிற்கும் சிந்தனைக்கும் வழங்கப்படுகின்றன; ஆன்மிக வழிகாட்டுதல் தேவைப்பட்டால் ஒரு குருவிடம் பேசுங்கள்."
+ },
+ "hi": {
+  "navPar": "पल्लियाँ",
+  "pBrandS": "एशिया में ऑर्थोडॉक्स ईसाई धर्म",
+  "pFootD": "एक स्वतंत्र पोर्टल, किसी कलीसिया या धर्मप्रांत की आधिकारिक साइट नहीं। कृपया आराधना के समय और पते हर पल्ली से पुष्टि करें।",
+  "reading": "ये लेख पढ़ने और मनन के लिए प्रस्तुत हैं; पास्टरीय प्रश्नों के लिए किसी पुरोहित से बात करें।"
+ },
+ "id": {
+  "navPar": "Paroki",
+  "pBrandS": "Kekristenan Ortodoks di Asia",
+  "pFootD": "Portal independen, bukan situs resmi Gereja atau keuskupan mana pun. Harap konfirmasi jadwal ibadah dan alamat dengan setiap paroki.",
+  "reading": "Artikel-artikel ini disajikan untuk dibaca dan direnungkan; untuk pertanyaan pastoral, berbicaralah dengan seorang imam."
+ },
+ "vi": {
+  "navPar": "Giáo xứ",
+  "pBrandS": "Chính Thống giáo tại châu Á",
+  "pFootD": "Một cổng thông tin độc lập, không phải trang chính thức của Giáo hội hay giáo phận nào. Xin xác nhận giờ lễ và địa chỉ với từng giáo xứ.",
+  "reading": "Những bài viết này được đưa ra để đọc và suy ngẫm; với các câu hỏi mục vụ, xin thưa chuyện với một linh mục."
+ },
+ "th": {
+  "navPar": "วัด",
+  "pBrandS": "คริสต์ศาสนาออร์โธด็อกซ์ในเอเชีย",
+  "pFootD": "พอร์ทัลอิสระ ไม่ใช่เว็บไซต์ทางการของคริสตจักรหรือสังฆมณฑลใด โปรดยืนยันเวลาพิธีและที่อยู่กับแต่ละวัด",
+  "reading": "บทความเหล่านี้จัดทำขึ้นเพื่อการอ่านและใคร่ครวญ หากมีคำถามด้านจิตวิญญาณ โปรดปรึกษาบาทหลวง"
+ },
+ "ko": {
+  "navPar": "본당",
+  "pBrandS": "아시아의 정교회",
+  "pFootD": "독립 포털이며, 어떤 교회나 교구의 공식 사이트도 아닙니다. 예배 시간과 주소는 각 본당에 확인해 주세요.",
+  "reading": "이 글들은 읽고 묵상하시라고 올린 것이며, 사목적인 문제는 사제와 상의하시기 바랍니다."
+ },
+ "ja": {
+  "navPar": "教会",
+  "pBrandS": "アジアの正教会",
+  "pFootD": "独立したポータルであり、いずれの教会・主教区の公式サイトでもありません。奉神礼の時刻と住所は各教会にご確認ください。",
+  "reading": "これらの記事は読み、思い巡らすために供するものです。司牧上のご相談は司祭にお願いいたします。"
+ },
+ "tl": {
+  "navPar": "Mga parokya",
+  "pBrandS": "Kristiyanismong Ortodokso sa Asya",
+  "pFootD": "Isang malayang portal, hindi opisyal na site ng anumang Simbahan o diyosesis. Pakikumpirma ang oras ng pagsamba at mga address sa bawat parokya.",
+  "reading": "Ang mga artikulong ito ay inihahain para sa pagbabasa at pagninilay; para sa mga tanong na pampastoral, kausapin ang isang pari."
+ },
+ "es": {
+  "navPar": "Parroquias",
+  "pBrandS": "Cristianismo ortodoxo en Asia",
+  "pFootD": "Un portal independiente, no un sitio oficial de ninguna Iglesia ni diócesis. Confirme los horarios y las direcciones con cada parroquia.",
+  "reading": "Estos artículos se ofrecen para la lectura y la reflexión; para cuestiones pastorales, hable con un sacerdote."
+ },
+ "pt": {
+  "navPar": "Paróquias",
+  "pBrandS": "Cristianismo ortodoxo na Ásia",
+  "pFootD": "Um portal independente, não um site oficial de qualquer Igreja ou diocese. Confirme horários e moradas com cada paróquia.",
+  "reading": "Estes artigos são oferecidos para leitura e reflexão; para questões pastorais, fale com um sacerdote."
+ },
+ "fr": {
+  "navPar": "Paroisses",
+  "pBrandS": "Le christianisme orthodoxe en Asie",
+  "pFootD": "Un portail indépendant, et non le site officiel d'une Église ou d'un diocèse. Vérifiez les horaires et les adresses auprès de chaque paroisse.",
+  "reading": "Ces articles sont proposés à la lecture et à la réflexion ; pour les questions pastorales, adressez-vous à un prêtre."
+ },
+ "de": {
+  "navPar": "Gemeinden",
+  "pBrandS": "Orthodoxes Christentum in Asien",
+  "pFootD": "Ein unabhängiges Portal, keine offizielle Seite einer Kirche oder Diözese. Bitte bestätigen Sie Gottesdienstzeiten und Adressen bei jeder Gemeinde.",
+  "reading": "Diese Artikel sind zum Lesen und Nachdenken gedacht; bei seelsorgerlichen Fragen wenden Sie sich an einen Priester."
+ },
+ "el": {
+  "navPar": "Ενορίες",
+  "pBrandS": "Η Ορθοδοξία στην Ασία",
+  "pFootD": "Μια ανεξάρτητη πύλη, όχι επίσημος ιστότοπος κάποιας Εκκλησίας ή μητρόπολης. Επιβεβαιώστε τις ώρες και τις διευθύνσεις με κάθε ενορία.",
+  "reading": "Τα κείμενα αυτά προσφέρονται για μελέτη και προβληματισμό· για ποιμαντικά ζητήματα απευθυνθείτε σε ιερέα."
+ },
+ "ar": {
+  "navPar": "الرعايا",
+  "pBrandS": "المسيحية الأرثوذكسية في آسيا",
+  "pFootD": "بوابة مستقلة، وليست موقعًا رسميًا لأي كنيسة أو أبرشية. يُرجى التأكد من أوقات الصلوات والعناوين مع كل رعية.",
+  "reading": "تُقدَّم هذه المقالات للمطالعة والتأمّل؛ أمّا الأسئلة الرعائية فاطرحوها على كاهن."
+ },
+ "ro": {
+  "navPar": "Parohii",
+  "pBrandS": "Creștinismul ortodox în Asia",
+  "pFootD": "Un portal independent, nu site-ul oficial al vreunei Biserici sau eparhii. Vă rugăm să confirmați orele slujbelor și adresele cu fiecare parohie.",
+  "reading": "Aceste articole sunt oferite spre citire și cugetare; pentru întrebări duhovnicești, vorbiți cu un preot."
+ }
+}
