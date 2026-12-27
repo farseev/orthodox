@@ -460,6 +460,9 @@ def main():
     write_llms(data)
 
 
+UPDATED = "2026-12-27"   # day of the last change to the design or content of all parish pages; bump it with such a change
+
+
 def write_sitemap(data):
     """parish pages go in their own sitemap (sitemap-parishes.xml), listed in robots.txt"""
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -471,7 +474,7 @@ def write_sitemap(data):
         alts += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url(p["slug"], "en")
         for L in LANGS:
             out.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>%s</priority>%s\n  </url>" % (
-                page_url(p["slug"], L), p["checked"], "0.6" if L == "en" else "0.5", alts))
+                page_url(p["slug"], L), max(p["checked"], UPDATED), "0.6" if L == "en" else "0.5", alts))
     out.append("</urlset>\n")
     open(os.path.join(ROOT, "sitemap-parishes.xml"), "w", encoding="utf-8").write("\n".join(out))
     rb = os.path.join(ROOT, "robots.txt")
