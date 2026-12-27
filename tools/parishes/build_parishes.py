@@ -3,7 +3,7 @@
 
 Reads tools/parishes/parishes.json (one record per parish, every fact with a source) and
 tools/parishes/i18n/<lang>.json (page wording), and writes parish/<slug>.html (English) and
-parish/<lang>/<slug>.html for the other 19 languages. Header, styles and footer come from the
+parish/<lang>/<slug>.html for the other 23 languages. Header, styles and footer come from the
 matching blog page, so the parish pages share the site chrome. Every page has the same sections in
 the same order; unknown facts show an empty state with a "claim this page" prompt.
 Claims and corrections go to WhatsApp with a pre-filled message (no backend).
@@ -12,14 +12,14 @@ import html, json, os, re, sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import design, layout, media, rich
+import design, layout, layout_i18n, media, rich
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tools", "parishes")
 SITE = "https://orthodox.sg"
 WA = "6591227009"
 TEMPLATE = "humility-in-orthodox-christianity.html"
-LANGS = ["en", "ru", "zh", "zh-hant", "ms", "ta", "hi", "id", "vi", "th", "ko", "ja", "tl", "es", "pt", "fr", "de", "el", "ar", "ro"]
+LANGS = ["en", "ru", "zh", "zh-hant", "ms", "ta", "ml", "hi", "id", "vi", "th", "my", "km", "lo", "ko", "ja", "tl", "es", "pt", "fr", "de", "el", "ar", "ro"]
 HREFLANG = {"zh": "zh-Hans", "zh-hant": "zh-Hant", "tl": "fil"}
 BABEL = {"zh": "zh_Hans", "zh-hant": "zh_Hant", "tl": "fil"}
 ISO = {"Singapore": "SG", "Malaysia": "MY", "Indonesia": "ID", "Thailand": "TH", "Cambodia": "KH", "Laos": "LA",
@@ -30,7 +30,9 @@ FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link r
              '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600%s&amp;display=swap" rel="stylesheet">')
 FONTS = {l: "&amp;family=Noto+Sans+%s:wght@400;500;600&amp;family=Noto+%s:wght@400;500;600" % (a, b) for l, a, b in (
     ("zh", "SC", "Serif+SC"), ("zh-hant", "TC", "Serif+TC"), ("ja", "JP", "Serif+JP"), ("ko", "KR", "Serif+KR"), ("ta", "Tamil", "Serif+Tamil"),
-    ("hi", "Devanagari", "Serif+Devanagari"), ("th", "Thai", "Serif+Thai"), ("ar", "Arabic", "Naskh+Arabic"))}
+    ("hi", "Devanagari", "Serif+Devanagari"), ("th", "Thai", "Serif+Thai"), ("ar", "Arabic", "Naskh+Arabic"),
+    ("my", "Myanmar", "Serif+Myanmar"), ("km", "Khmer", "Serif+Khmer"), ("lo", "Lao", "Serif+Lao"), ("ml", "Malayalam", "Serif+Malayalam"))}
+NEW = layout_i18n.NEW["ui"]   # languages whose Readings are not translated yet: their header and footer come from NEW, their Readings link opens the English ones
 DORMITION = "russian-orthodox-church.html"
 
 # Short questions for the FAQ block (structured data for answer engines)
@@ -56,6 +58,7 @@ FAQ = {
  "ar": ("أين تقع {name}؟", "ما مواعيد الصلوات في {name}؟", "إلى أي كنيسة تنتمي {name}؟"),
  "ro": ("Unde se află {name}?", "Când sunt slujbele la {name}?", "Cărei Biserici aparține {name}?"),
 }
+FAQ.update({l: (u["Q"]["1"], u["Q"]["2"], u["Q"]["3"]) for l, u in NEW.items()})
 WHEN = {"sun": "wSun", "sat": "wSat", "daily": "wDaily", "sun_feast": "wSunFeast", "eve_sun_feast": "wEveSunFeast", "selected_sun": "wSelectedSun"}
 SVC = {"liturgy": "sLiturgy", "matins": "sMatins", "matins_liturgy": "sMatinsLiturgy", "hours_liturgy": "sHoursLiturgy",
        "evening_service": "sEvening", "vespers": "sVespers", "morning_prayer": "sMorningPrayer", "evening_prayer": "sEveningPrayer",
@@ -111,9 +114,23 @@ def rel_up(lang):
     return "../" if lang == "en" else "../../"
 
 
+def localise_chrome(s, lang, N):
+    """header, menu and footer of an English Readings page in a language that has no Readings yet"""
+    s = s.replace('<html lang="en"', '<html lang="%s"' % lang, 1)
+    for a, b in (("Church calendar", "cal"), ("Fasting", "fast"), ("Divine Liturgy", "lit"), ("Readings", "read"), ("Audio Bible", "bible"),
+                 ("Parishes", "par"), ("Support the project", "give"), ("Home", "home")):
+        s, k = re.subn(r"(<a [^>]*>)%s(</a>)" % a, lambda m: m.group(1) + esc(N[b]) + m.group(2), s)
+        assert k, a
+    s = s.replace("Orthodox Christianity in Asia", esc(N["tag"])).replace('aria-label="Site sections"', 'aria-label="%s"' % esc(N["sections"]))
+    s = s.replace('class="langpick" aria-label="Language"', 'class="langpick" aria-label="%s"' % esc(N["word"]))
+    return re.sub(r'href="(\.\./[^"]*)"', r'href="../\1"', s)
+
+
 def load_template(lang):
-    p = os.path.join(ROOT, "blog", "" if lang == "en" else lang, TEMPLATE)
+    p = os.path.join(ROOT, "blog", "" if lang == "en" or lang in NEW else lang, TEMPLATE)
     s = open(p, encoding="utf-8").read()
+    if lang in NEW:
+        s = localise_chrome(s, lang, NEW[lang]["N"])
     t = {}
     t["htmltag"] = re.search(r"<html[^>]*>", s).group(0)
     head = s[s.index("<head>") + 6:s.index("<title>")]
@@ -132,7 +149,7 @@ def load_template(lang):
 
 def chrome(t, lang, slug, p=None, place=""):
     up = rel_up(lang)
-    blog = up + "blog/" + ("" if lang == "en" else lang + "/")
+    blog = up + "blog/" + ("" if lang == "en" or lang in NEW else lang + "/")
     hdr = t["header"]
     hdr = re.sub(r' aria-current="page"', "", hdr)
     if p is not None:  # the parish's own name and cross in the header, not the Dormition wordmark
@@ -147,7 +164,7 @@ def chrome(t, lang, slug, p=None, place=""):
             u = ("" if L == "en" else L + "/") + slug + ".html"
         else:
             u = ("../" if L == "en" else "../" + L + "/") + slug + ".html"
-        label = re.search(r'<option value="%s"[^>]*>([^<]*)</option>' % re.escape(L), hdr).group(1)
+        label = NEW[L]["N"]["label"] if L in NEW else re.search(r'<option value="%s"[^>]*>([^<]*)</option>' % re.escape(L), hdr).group(1)
         opts.append('<option value="%s" data-u="%s"%s>%s</option>' % (L, u, " selected" if L == lang else "", label))
     hdr = re.sub(r"(<select class=\"langpick\"[^>]*>).*?(</select>)", lambda m: m.group(1) + "".join(opts) + m.group(2), hdr, flags=re.S)
     ftr = t["footer"]
@@ -378,7 +395,7 @@ def build_page(p, lang, T, tmpl):
         '<div class="ctas"><a class="btn pri" href="%s"%s>%s%s</a><a class="btn gho" href="%s"%s>%s</a></div></div></div></div></section>') % (
         esc(T["hGive"]), esc(T["giveLocked"]), esc(T["giveNote"]), esc(T["claimBoxH"]), esc(T["claimBoxP"]), esc(wa_claim), ext, ICON_WA, esc(T["claimBtn"]), esc(wa_fix), ext, esc(T["fixBtn"]))
 
-    blog = up + "blog/" + ("" if lang == "en" else lang + "/")
+    blog = up + "blog/" + ("" if lang == "en" or lang in NEW else lang + "/")
     res = [(up + "calendar.html", T["lkCal"], T["lkCalD"]), (up + "liturgy.html", T["lkLit"], T["lkLitD"]), (up + "fasting.html", T["lkFast"], T["lkFastD"]),
            (up + "bible.html", T["lkBible"], T["lkBibleD"]), (blog + "index.html", T["lkBlog"], T["lkBlogD"])]
     res_html = '<div class="reslinks">' + "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (esc(h), esc(a), esc(c)) for h, a, c in res) + "</div>"
@@ -486,9 +503,9 @@ def write_sitemap(data):
 def write_llms(data):
     T = json.load(open(os.path.join(HERE, "i18n", "en.json"), encoding="utf-8"))
     lines = ["## Parish pages", "",
-             "One page per Orthodox parish in South-East Asia, in 20 languages (English at /parish/<slug>.html, other languages at "
+             "One page per Orthodox parish in South-East Asia, in %d languages (English at /parish/<slug>.html, other languages at "
              "/parish/<lang>/<slug>.html). Pages marked \"Unclaimed\" were compiled by orthodox.sg from public sources and have not "
-             "been checked by the parish; donation details are shown only after a parish claims its page.", ""]
+             "been checked by the parish; donation details are shown only after a parish claims its page." % len(LANGS), ""]
     for p in data:
         url = SITE + "/" + (DORMITION if p["row"] in SKIP else "parish/%s.html" % p["slug"])
         lines.append("- [%s, %s](%s): %s" % (p["name"], p["city"], url, T["J"][p["jur"]]))

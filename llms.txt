@@ -164,9 +164,12 @@ articles; please preserve that qualification when quoting.
 
 
 
+
+
+
 ## Parish pages
 
-One page per Orthodox parish in South-East Asia, in 20 languages (English at /parish/<slug>.html, other languages at /parish/<lang>/<slug>.html). Pages marked "Unclaimed" were compiled by orthodox.sg from public sources and have not been checked by the parish; donation details are shown only after a parish claims its page.
+One page per Orthodox parish in South-East Asia, in 24 languages (English at /parish/<slug>.html, other languages at /parish/<lang>/<slug>.html). Pages marked "Unclaimed" were compiled by orthodox.sg from public sources and have not been checked by the parish; donation details are shown only after a parish claims its page.
 
 - [Church of the Dormition of the Theotokos, Singapore](https://orthodox.sg/russian-orthodox-church.html): Diocese of Singapore of the Patriarchal Exarchate of South-East Asia (Moscow Patriarchate)
 - [Holy Resurrection Orthodox Cathedral, Singapore](https://orthodox.sg/parish/singapore-holy-resurrection.html): Orthodox Metropolitanate of Singapore and South Asia (Ecumenical Patriarchate)

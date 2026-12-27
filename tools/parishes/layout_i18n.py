@@ -28,6 +28,9 @@ _S = {
 }
 STR = {l: dict(zip(KEYS, v)) for l, v in _S.items()}
 assert all(len(v) == len(KEYS) for v in _S.values())
+import json as _json, os as _os
+NEW = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "new_langs.json"), encoding="utf-8"))   # my, km, lo, ml: wording outside i18n/<code>.json, and feast names
+STR.update({_l: dict(_u["L"]) for _l, _u in NEW["ui"].items()})
 
 for _l, _t in {"en": "Watch on YouTube",
     "ru": "Смотреть на YouTube",

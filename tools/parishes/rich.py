@@ -35,6 +35,10 @@ STR = {  # hWalk, pause, walkNote
  "ro": ("O privire asupra bisericii", "Pune videoclipul pe pauză", "Videoclip fără sunet, realizat din fotografii."),
 }
 
+from layout_i18n import NEW as _NEW
+STR.update({_l: (_u["R"]["1"], _u["R"]["2"], _u["R"]["3"]) for _l, _u in _NEW["ui"].items()})
+
+
 def walk(slug, up):
     """(mp4, poster) URLs or None"""
     if slug in WALKS:

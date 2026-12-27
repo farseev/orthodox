@@ -255,6 +255,10 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
 - **Service calendar**: seven days from today in the parish's own time zone. Regular services come from `parishes.json`. Feasts and fasting come from
   `calendar-data/brief/<lang>.js`, made from the big calendar files by every build, and are shown only for parishes of the Russian tradition.
   After adding a month to `calendar-data/`, run `build_parishes.py` again. The data ends on 31 January 2027 (detailed service instructions: 13 January 2027, the last day Azbyka has published).
+- **Burmese, Khmer, Lao, Malayalam** (`my`, `km`, `lo`, `ml`; 27 December 2026): on the parish pages only, because parishes in Myanmar, Cambodia and Laos, and
+  the Malankara cathedral, had no page in their own language. Wording is in `tools/parishes/i18n/<code>.json`, descriptions in `desc_tr/<code>.json`, menus, layout wording
+  and feast names (27 December to 31 January; later dates fall back to English) in `new_langs.json`. The portal, calendar, fasting, Liturgy, Bible pages and the
+  Readings are not translated into them yet, so their links open the English versions. All of it is machine-translated and needs a native reader.
 - **Photos of a parish**: list the chosen files in `tools/parishes/picks.json` and run `python3 tools/parishes/import_media.py tools/parishes/picks.json <download dir>`;
   it writes `parish/media/<slug>/` and `photos.json`. They appear only when their source is `"cleared": true` in `permissions.json`.
   `PREVIEW=1 python3 tools/parishes/build_parishes.py` shows them in a local build (never commit that build). No child's face, even in the background.

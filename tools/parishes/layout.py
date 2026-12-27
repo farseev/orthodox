@@ -6,7 +6,7 @@ Week calendar: feasts and fasting come from calendar-data/brief/<lang>.js (writt
 """
 import datetime, glob, html, json, os, re, subprocess
 import design
-from layout_i18n import STR
+from layout_i18n import NEW, STR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -174,7 +174,7 @@ footer.pf .d{margin-top:20px;color:#A89E91;max-width:84ch}footer.pf .d a{color:#
 .cal ol{grid-template-columns:minmax(0,1fr)}.cal li{border-inline-start:0;border-top:1px solid var(--hairline)}.cal li:first-child{border-top:0}
 .cal .d{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;min-height:0;padding:12px 16px}.cal .hd{grid-row:1/span 4}.cal .d>*:not(.hd){grid-column:2}.cal .fe{-webkit-line-clamp:3;font-size:.92rem}.cal .fa,.cal .sv{font-size:.84rem}.cal li.now{box-shadow:inset 3px 0 0 var(--acc-deep)}}
 @media(max-width:560px){.yt{padding:8px}.vid{aspect-ratio:4/3}.vid iframe{aspect-ratio:16/9}.vid .ring{width:68px;height:68px;outline-offset:5px;margin-bottom:44px}.vid .ring svg{width:26px;height:26px}.vid .cap{padding:14px;gap:12px}.vid.on{aspect-ratio:16/9}
-.phx{min-height:0;padding-bottom:108px}.phx .crumb{padding-bottom:72px}.phx .ctas .btn{width:100%;justify-content:center}.phx .pcred{bottom:78px;max-width:calc(100% - 32px)}
+.phx{min-height:0;padding-bottom:82px}.phx .crumb{padding-bottom:72px}.phx .ctas .btn{width:100%;justify-content:center}.phx .pcred{position:static;margin:14px 16px 0;max-width:none}
 .facts,.reslinks{grid-template-columns:minmax(0,1fr)}
 .svc li{grid-template-columns:72px 1fr;gap:4px 12px}.svc .w{grid-column:1/-1;color:var(--ink-2);font-size:.88rem}.kv li{flex-direction:column}.kv li>div{text-align:start}}
 @media(prefers-reduced-motion:reduce){.phx>.hv{display:none}}
@@ -201,7 +201,7 @@ var C=D.querySelector('.cal[data-c]');if(C){var o=JSON.parse(C.getAttribute('dat
 /* today where the parish is, not where the visitor is */
 var t=new Date(new Date().toLocaleString('en-US',{timeZone:o.tz}));t=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));
 function day(k){return new Date(t.getTime()+k*864e5)}function iso(d){return d.toISOString().slice(0,10)}
-function fm(d,x){x.timeZone='UTC';x.calendar='gregory';try{return new Intl.DateTimeFormat(o.loc,x).format(d)}catch(e){return iso(d)}}
+function fm(d,x){if(o.mn)return x.weekday?o.dw[d.getUTCDay()]:!x.month?''+d.getUTCDate():(x.year?o.dy:o.dm).replace('{m}',o.mn[d.getUTCMonth()]).replace('{d}',d.getUTCDate()).replace('{y}',d.getUTCFullYear());x.timeZone='UTC';x.calendar='gregory';try{return new Intl.DateTimeFormat(o.loc,x).format(d)}catch(e){return iso(d)}}
 function el(p,k,s){var e=D.createElement('span');e.className=k;e.textContent=s;p.appendChild(e);return e}
 function draw(){var s=wk*7;ol.textContent='';
 ti.textContent=fm(day(s),{day:'numeric',month:'long'})+' – '+fm(day(s+6),{day:'numeric',month:'long',year:'numeric'});
@@ -264,7 +264,7 @@ def video_ld(v, name):
 TZ = {"Singapore": "Asia/Singapore", "Malaysia": "Asia/Kuala_Lumpur", "Indonesia": "Asia/Jakarta", "Thailand": "Asia/Bangkok", "Cambodia": "Asia/Phnom_Penh",
       "Laos": "Asia/Vientiane", "Myanmar": "Asia/Yangon", "Vietnam": "Asia/Ho_Chi_Minh", "Philippines": "Asia/Manila"}
 TZ_CITY = {"jayapura": "Asia/Jayapura", "ungasan": "Asia/Makassar", "singaraja": "Asia/Makassar", "tomohon": "Asia/Makassar"}
-LOC = {"zh": "zh-CN", "zh-hant": "zh-TW", "tl": "fil", "en": "en-GB", "th": "th-TH-u-ca-gregory", "ar": "ar-u-ca-gregory"}
+LOC = {"my": "my-u-ca-gregory-nu-latn", "km": "km-u-ca-gregory-nu-latn", "lo": "lo-u-ca-gregory-nu-latn", "ml": "ml-u-ca-gregory-nu-latn", "zh": "zh-CN", "zh-hant": "zh-TW", "tl": "fil", "en": "en-GB", "th": "th-TH-u-ca-gregory", "ar": "ar-u-ca-gregory"}
 DAYS = {"sun": [0], "sat": [6], "daily": [0, 1, 2, 3, 4, 5, 6], "sun_feast": [0], "eve_sun_feast": [6]}
 _fast = None
 
@@ -286,6 +286,12 @@ def calendar(p, T, lang, up, svc_name, contact_href):
         return ""
     q = "" if lang == "en" else "?lang=" + lang
     data = {"loc": LOC.get(lang, lang), "tz": next((z for k, z in TZ_CITY.items() if p["slug"].startswith(k)), TZ[p["country"]]), "sv": sv, "cal": up + "calendar.html" + q}
+    if lang in ("my", "km", "lo"):   # many browsers have no date names for these languages
+        from babel import Locale
+        L = Locale.parse(lang)
+        data["mn"] = [L.months["format"]["wide"][i] for i in range(1, 13)]
+        data["dw"] = [L.days["format"]["abbreviated"][(i - 1) % 7] for i in range(7)]
+        data["dm"], data["dy"] = ("{m} {d}", "{y} {m} {d}") if lang == "my" else ("{d} {m}", "{d} {m} {y}")
     if feasts:
         data["data"] = "%scalendar-data/brief/%s.js?v=%s" % (up, lang, brief_ver())
         data["fast"] = fast_labels(lang)
@@ -327,7 +333,7 @@ def write_brief(langs):
     cc = OpenCC("s2twp")
     os.makedirs(os.path.join(ROOT, "calendar-data", "brief"), exist_ok=True)
     for l in langs:
-        o = {d: [cc.convert(t["zh"]) if l == "zh-hant" and t.get("zh") else (t.get(l) or t["en"]), f] for d, (t, f) in D.items() if d >= first}
+        o = {d: [cc.convert(t["zh"]) if l == "zh-hant" and t.get("zh") else (t.get(l) or NEW["feasts"].get(l, {}).get(d) or t["en"]), f] for d, (t, f) in D.items() if d >= first}
         open(os.path.join(ROOT, "calendar-data", "brief", l + ".js"), "w", encoding="utf-8").write("pcal(" + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + ");\n")
 
 

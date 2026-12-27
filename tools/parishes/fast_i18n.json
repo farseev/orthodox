@@ -158,5 +158,37 @@
   "fastStrict": "Post aspru",
   "fastFree": "Fără post",
   "todayBtn": "Astăzi"
+ },
+ "my": {
+  "fastNone": "အစာမရှောင်ရ",
+  "fastLight": "အစာရှောင်ရက်",
+  "fastFish": "ငါး ခွင့်ပြုသည်",
+  "fastStrict": "တင်းကျပ်စွာ အစာရှောင်ရန်",
+  "fastFree": "အစာရှောင်ခြင်း ကင်းလွတ်ရက်",
+  "todayBtn": "ယနေ့"
+ },
+ "km": {
+  "fastNone": "មិនតម",
+  "fastLight": "ថ្ងៃតម",
+  "fastFish": "អនុញ្ញាតត្រី",
+  "fastStrict": "តមតឹងរ៉ឹង",
+  "fastFree": "ថ្ងៃរួចពីការតម",
+  "todayBtn": "ថ្ងៃនេះ"
+ },
+ "lo": {
+  "fastNone": "ບໍ່ອົດອາຫານ",
+  "fastLight": "ວັນອົດອາຫານ",
+  "fastFish": "ອະນຸຍາດປາ",
+  "fastStrict": "ອົດອາຫານເຄັ່ງຄັດ",
+  "fastFree": "ວັນຍົກເວັ້ນການອົດ",
+  "todayBtn": "ມື້ນີ້"
+ },
+ "ml": {
+  "fastNone": "നോമ്പില്ല",
+  "fastLight": "നോമ്പ് ദിവസം",
+  "fastFish": "മത്സ്യം അനുവദനീയം",
+  "fastStrict": "കർശനമായ നോമ്പ്",
+  "fastFree": "നോമ്പ് ഒഴിവുള്ള ദിവസം",
+  "todayBtn": "ഇന്ന്"
  }
 }
