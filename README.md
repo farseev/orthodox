@@ -38,6 +38,15 @@ The 18 existing language versions are hand-made and stay as they are. Further la
 - When you change an English article, rebuild: the changed sentences show up in `todo` and the page is taken
   down in the generated languages until they are translated again.
 
+## Events in Google Analytics: `site-enhance.js` (December 2026)
+
+Every page loads `site-enhance.js`, which sends the GA4 events. The full list, with parameters, key events and custom
+dimensions, is at the top of that file. In short: giving to the project is `donate_*`; everything about a parish is
+`parish_*` (claim, correction, directions, contact, website, social, video, photos, support), with the same event names
+for all parishes and the parish in `parish_name`. When a claimed parish page gets its own giving section, put it in
+`id="support"` and its links are counted as `parish_support_click`. `tools/check_site.py` fails if a page's path to the
+script is wrong (the Burmese, Khmer, Lao and Malayalam parish pages had this until 30 December 2026).
+
 ## Update of 29 November 2026 — orthodox.sg becomes a portal
 
 - **`index.html` is now the orthodox.sg portal**, not the parish's page. It keeps the original design (hero
