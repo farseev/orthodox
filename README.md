@@ -272,6 +272,20 @@ The footer still marks this an **unofficial demonstration site**. Before it goes
   the YouTube player loads only after a click (youtube-nocookie). Details per video are in `tools/parishes/videos.json`: `embed: false` turns the card into a
   link to YouTube; an empty `thumb` shows the parish ornament instead of the preview, used where the preview shows a child.
 
+## Update of 30 December 2026 — links between the Readings and the site's tools
+
+- **`tools/crosslinks.py`** writes the "Related reading" cards of every Reading listed in `tools/crosslinks.json`, in all 20 languages, and checks
+  the links of new Readings. Readings that are not listed keep their cards.
+- **For every new Reading**, once its pages and its cards in every Readings index exist:
+  1. Give it an entry in `tools/crosslinks.json`: the three Readings that fit best to read next.
+  2. Put it into the entry of at least one related older Reading, in place of the weakest of its three (add that entry if there is none).
+  3. In the text, link to the tools of the site where they really help the reader: church calendar, fasting, Divine Liturgy, Audio Bible (Scripture
+     references), parishes. At least one; never a forced one. Use the same links in every language, with `?lang=`.
+  4. Run `python3 tools/crosslinks.py --check` until it says OK, then `python3 tools/i18n.py extract`, `python3 tools/i18n.py build` and
+     `python3 tools/check_site.py`.
+- Older Readings change too when this runs. That is expected.
+- Repaired: in seven older Readings one card (Confession, or Humility) led back to the page itself.
+
 ## Update of 26 December 2026 — richer parish pages (42 parishes)
 
 - `tools/parishes/rich.py` lists the 42 parishes (`SLUGS`) whose pages have the fuller look, in all 20 languages. Sections and
