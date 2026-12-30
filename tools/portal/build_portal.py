@@ -12,8 +12,10 @@ sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 from portal_i18n import T
 from give_i18n import GIVE
+from faq_i18n import FAQ, FAQ_ITEMS
 for _l in T:
     T[_l]["pGiveTxt"] = GIVE[_l][1]
+    T[_l].update(FAQ[_l])
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 CSV = os.path.join(HERE, "parishes.csv")
@@ -161,6 +163,10 @@ tier_html += ('<a class="tier other" data-amt="other" href="%s" rel="noopener"><
               '<span class="tn" data-k="donOtherAmt">%s</span><span class="td" data-k="pTOd">%s</span>'
               '<span class="td once" data-k="pOnce" hidden>%s</span></a>' % (PAY["once"]["other"], t("donOtherAmt"), t("pTOd"), t("pOnce")))
 
+# FAQ: visible on the page and, in English, in the FAQPage markup (the two are built from the same strings)
+faq_html = "".join('<details class="pfaq"><summary data-k="%s">%s</summary><div>%s</div></details>'
+                   % (q, t(q), "".join('<p data-k="%s">%s</p>' % (a, t(a)) for a in ans)) for q, ans in FAQ_ITEMS)
+
 body = f'''<body>
 
 <!-- ============ TOP BAR ============ -->
@@ -269,6 +275,16 @@ body = f'''<body>
       </div>
       <div class="note-ark don-who"><p data-k="pDonWho">{t("pDonWho")}</p></div>
     </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap narrow">
+    <h2 class="big" data-k="pFaqT">{t("pFaqT")}</h2>
+    <div class="pfaqs">{faq_html}</div>
   </div>
 </section>
 
@@ -522,6 +538,17 @@ extra_css = '''<style id="portal">
 #donTiers .tier .once{color:var(--ink-2);font-weight:500}
 .don-thanks{margin:18px 0 0;padding:14px 16px;border:1px solid var(--gold);background:var(--raised);font:500 .95rem/1.5 var(--sans);color:var(--ink)}
 .don-who{margin-top:26px}
+/* ---- FAQ ---- */
+.pfaqs{margin-top:22px;border-top:1px solid var(--hairline)}
+.pfaq{border-bottom:1px solid var(--hairline)}
+.pfaq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;padding:17px 0;font:600 1.12rem/1.4 var(--serif);color:var(--ink)}
+.pfaq summary::-webkit-details-marker{display:none}
+.pfaq summary::after{content:"+";flex:none;font:400 1.3rem/1.2 var(--sans);color:var(--gold-text)}
+.pfaq[open] summary::after{content:"\\2013"}
+.pfaq summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pfaq div{padding:0 0 18px}
+.pfaq p{font:400 1rem/1.65 var(--sans);color:var(--ink-2)}
+.pfaq p+p{margin-top:10px}
 </style>
 '''
 
@@ -563,6 +590,10 @@ ld = {"@context": "https://schema.org", "@graph": [
                  {"@type": "WebPage", "name": "Orthodox church calendar", "url": "https://orthodox.sg/calendar.html"},
                  {"@type": "WebPage", "name": "Orthodox fasting calendar", "url": "https://orthodox.sg/fasting.html"},
                  {"@type": "Blog", "name": "Readings", "url": "https://orthodox.sg/blog/index.html"}]},
+    {"@type": "FAQPage", "@id": "https://orthodox.sg/#faq", "url": "https://orthodox.sg/#faq", "inLanguage": "en",
+     "isPartOf": {"@id": "https://orthodox.sg/#website"},
+     "mainEntity": [{"@type": "Question", "name": EN[q], "acceptedAnswer": {"@type": "Answer", "text": " ".join(EN[a] for a in ans)}}
+                    for q, ans in FAQ_ITEMS]},
     {"@type": "ItemList", "@id": "https://orthodox.sg/#parishes", "name": "Orthodox parishes in South-East Asia",
      "numberOfItems": len(parishes),
      "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": church(p)} for i, p in enumerate(parishes)]}]}

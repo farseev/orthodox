@@ -38,6 +38,12 @@ The 18 existing language versions are hand-made and stay as they are. Further la
 - When you change an English article, rebuild: the changed sentences show up in `todo` and the page is taken
   down in the generated languages until they are translated again.
 
+## Update of 30 December 2026 — questions on the home page
+
+- The portal has a "Common questions" section with FAQPage markup, in all 24 languages. The questions are in
+  `tools/portal/faq_i18n.py`; the answers reuse text already on the page, so changing that text changes the
+  answer too. Rebuild with `python3 tools/portal/build_portal.py`.
+
 ## Update of 29 November 2026 — orthodox.sg becomes a portal
 
 - **`index.html` is now the orthodox.sg portal**, not the parish's page. It keeps the original design (hero
