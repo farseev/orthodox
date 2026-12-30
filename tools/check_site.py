@@ -73,8 +73,9 @@ def main():
                 json.loads(m.group(1))
             except ValueError as e:
                 err(f, "JSON-LD does not parse: %s" % e)
-        if 'src="../site-enhance.js"' not in h and 'src="../../site-enhance.js"' not in h and 'src="site-enhance.js"' not in h:
-            err(f, "site-enhance.js missing")
+        m = re.search(r'<script src="((?:\.\./)*site-enhance\.js)"', h)
+        if not m or not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(f)), m.group(1))):
+            err(f, "site-enhance.js missing, or its path is wrong for this folder")
         if "G-VC6N5GMJK4" not in h:
             err(f, "GA4 tag missing")
         if blog:

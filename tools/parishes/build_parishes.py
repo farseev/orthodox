@@ -125,6 +125,7 @@ def localise_chrome(s, lang, N):
         assert k, a
     s = s.replace("Orthodox Christianity in Asia", esc(N["tag"])).replace('aria-label="Site sections"', 'aria-label="%s"' % esc(N["sections"]))
     s = s.replace('class="langpick" aria-label="Language"', 'class="langpick" aria-label="%s"' % esc(N["word"]))
+    s = re.sub(r'(<script\b[^>]*\bsrc=")(\.\./[^"]*")', r'\1../\2', s)  # site-enhance.js: the events of every call to action
     return re.sub(r'href="(\.\./[^"]*)"', r'href="../\1"', s)
 
 
