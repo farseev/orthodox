@@ -17,7 +17,9 @@
 <meta name="author" content="orthodox.sg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1B1917">
-<link rel="canonical" href="https://orthodox.sg/liturgy.html">
+<!-- No og:url and no <link rel="canonical"> in the source: Facebook would follow either one and drop ?date=, so a shared day would open
+     on today. Search engines run the script and see the canonical address (it is also the one in sitemap.xml). -->
+<script>(function(){var l=document.createElement("link");l.rel="canonical";l.href="https://orthodox.sg/liturgy.html";document.head.appendChild(l);})();</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2713%27%20fill%3D%27%231B1917%27/%3E%3Cg%20stroke%3D%27%23BFA279%27%20stroke-width%3D%274%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M32%2012V52%27/%3E%3Cpath%20d%3D%27M25%2020h14%27/%3E%3Cpath%20d%3D%27M18%2028h28%27/%3E%3Cpath%20d%3D%27M23%2040L41%2044%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -26,7 +28,6 @@
 <meta property="og:site_name" content="orthodox.sg">
 <meta property="og:title" content="Text of the Divine Liturgy — in Church Slavonic and English">
 <meta property="og:description" content="Follow the Divine Liturgy of St John Chrysostom side by side in Church Slavonic and English — searchable, with the tone of the week and the day's prokeimenon and communion verse. All are welcome.">
-<meta property="og:url" content="https://orthodox.sg/liturgy.html">
 <meta property="og:image" content="https://orthodox.sg/og-image.jpg">
 <meta property="og:image:secure_url" content="https://orthodox.sg/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -384,6 +385,7 @@ html[lang="my"] :is(p,li),html[lang="km"] :is(p,li),html[lang="lo"] :is(p,li),ht
       <label for="litDate" data-t="dateLabel">Date</label>
       <input type="date" id="litDate">
       <button type="button" id="litToday" data-t="todayBtn">Today</button>
+      <button type="button" id="litShare">Share</button>
     </div>
     <div class="dt" id="dateLine"></div>
     <p class="hint" id="dayHint" data-t="dayHint"></p>
@@ -403,6 +405,7 @@ html[lang="my"] :is(p,li),html[lang="km"] :is(p,li),html[lang="lo"] :is(p,li),ht
 <script src="liturgy-data.js"></script>
 <script src="liturgy-pt.js"></script>
 <script src="lang-names.js"></script>
+<script src="share-day.js"></script>
 <script>
 /* ============================================================
    UI STRINGS (interface only)
@@ -745,12 +748,13 @@ function applyDayHighlight(dow, t){
   }
 }
 function computeDay(){
+  DayShare.sync(currentDate().toISOString().slice(0,10));
   const today=currentDate(), dow=today.getUTCDay(), os=addDays(today,-13);
-  const loc={en:"en-GB",ru:"ru-RU",zh:"zh-CN","zh-hant":"zh-TW",ms:"ms-MY",ta:"ta-IN",ml:"ml",hi:"hi-IN",id:"id-ID",vi:"vi-VN",th:"th-TH",my:"my",km:"km",lo:"lo",ko:"ko-KR",ja:"ja-JP",tl:"fil-PH",pt:"pt-PT"}[L()]||"en-GB";
+  const loc={en:"en-GB",ru:"ru-RU",zh:"zh-CN","zh-hant":"zh-TW",ms:"ms-MY",ta:"ta-IN",ml:"ml",hi:"hi-IN",id:"id-ID",vi:"vi-VN",th:"th-TH",my:"my",km:"km",lo:"lo",ko:"ko-KR",ja:"ja-JP",tl:"fil-PH",es:"es-ES",pt:"pt-PT",fr:"fr-FR",de:"de-DE",el:"el-GR",ar:"ar-SA-u-ca-gregory",ro:"ro-RO"}[L()]||"en-GB";
   const U=UI[L()]||UI.en;
   const nsStr=OXL.date(today,loc,{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
   const osStr=OXL.date(os,loc,{day:"numeric",month:"long",timeZone:"UTC"});
-  const osLabel={en:"O.S.",my:"ပြက္ခဒိန်ဟောင်း",km:"ប្រតិទិនចាស់",lo:"ປະຕິທິນເກົ່າ",ml:"പഴയ കലണ്ടർ",ru:"ст. ст.",zh:"儒略历","zh-hant":"舊曆",ms:"K.L.",ta:"ப.மு.",hi:"पुरानी शैली",id:"K.L.",vi:"CL",th:"จ.",ko:"구력",ja:"旧",tl:"L.L.",pt:"E.A."}[L()]||"O.S.";
+  const osLabel={en:"O.S.",my:"ပြက္ခဒိန်ဟောင်း",km:"ប្រតិទិនចាស់",lo:"ປະຕິທິນເກົ່າ",ml:"പഴയ കലണ്ടർ",ru:"ст. ст.",zh:"儒略历","zh-hant":"舊曆",ms:"K.L.",ta:"ப.மு.",hi:"पुरानी शैली",id:"K.L.",vi:"CL",th:"จ.",ko:"구력",ja:"旧",tl:"L.L.",es:"E.A.",pt:"E.A.",fr:"v.s.",de:"a. St.",el:"π.η.",ar:"ت.ق.",ro:"s.v."}[L()]||"O.S.";
   const t=toneForDate(today); let toneStr="";
   if(dow===0){
     toneStr = t.seasonal ? (" &nbsp;·&nbsp; <span class='os'>"+esc(U.seasonalNote||"(seasonal)")+"</span>")
@@ -761,8 +765,11 @@ function computeDay(){
 }
 (function(){ const di=document.getElementById("litDate"), tb=document.getElementById("litToday");
   const iso=()=>{ const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); };
-  if(di){ di.value=iso(); di.addEventListener("change", computeDay); }
+  // ?date=YYYY-MM-DD opens the page on that day; the day on screen is always in the address (share-day.js)
+  if(di){ di.value=DayShare.start(iso); di.addEventListener("change", computeDay); }
   if(tb) tb.addEventListener("click", ()=>{ if(di) di.value=iso(); computeDay(); });
+  DayShare.button(document.getElementById("litShare"),{kind:"day",ctx:()=>{ const ttl=(UI[L()]||UI.en).ttl;
+    return {url:DayShare.url(), title:ttl, text:ttl+" — "+document.getElementById("dateLine").textContent}; }});
 })();
 
 /* ---- back to top ---- */

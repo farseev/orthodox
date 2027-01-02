@@ -17,7 +17,9 @@
 <meta name="author" content="orthodox.sg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1B1917">
-<link rel="canonical" href="https://orthodox.sg/fasting.html">
+<!-- No og:url and no <link rel="canonical"> in the source: Facebook would follow either one and drop ?date=, so a shared day would open
+     on today. Search engines run the script and see the canonical address (it is also the one in sitemap.xml). -->
+<script>(function(){var l=document.createElement("link");l.rel="canonical";l.href="https://orthodox.sg/fasting.html";document.head.appendChild(l);})();</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2713%27%20fill%3D%27%231B1917%27/%3E%3Cg%20stroke%3D%27%23BFA279%27%20stroke-width%3D%274%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M32%2012V52%27/%3E%3Cpath%20d%3D%27M25%2020h14%27/%3E%3Cpath%20d%3D%27M18%2028h28%27/%3E%3Cpath%20d%3D%27M23%2040L41%2044%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -28,7 +30,6 @@
 <meta property="og:site_name" content="orthodox.sg">
 <meta property="og:title" content="Fasting Calendar — Orthodox Church, Singapore">
 <meta property="og:description" content="Today's Orthodox fasting rule and fasting-friendly food suggestions near you in Singapore. In Russian and 10 other languages.">
-<meta property="og:url" content="https://orthodox.sg/fasting.html">
 <meta property="og:image" content="https://orthodox.sg/photos/og-fasting.jpg">
 <meta property="og:image:secure_url" content="https://orthodox.sg/photos/og-fasting.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -230,7 +231,7 @@ html[lang="ar"]{--serif:'Noto Naskh Arabic',serif; --sans:'Noto Sans Arabic',san
 .sb-btn:hover{background:var(--gold-text);color:#fff;border-color:var(--gold-text)}
 .sb-copied{flex-basis:100%;margin:0;font:500 .82rem/1.35 var(--sans);color:var(--gold-text);display:none}
 .sb-copied.show{display:block}
-@media (max-width:640px){ .sc-head{flex-basis:100%} }
+@media (max-width:640px){ .sc-head{flex-basis:100%} .sb-btns{flex:1 1 100%;min-width:0;flex-wrap:nowrap;gap:6px;justify-content:space-between} .sb-btn{flex:0 1 40px;min-width:0;height:auto;aspect-ratio:1} }
 
 
 @media(max-width:760px){}
@@ -353,6 +354,7 @@ html[lang="my"] :is(p,li),html[lang="km"] :is(p,li),html[lang="lo"] :is(p,li),ht
       <label for="fDate" data-t="dateLabel">Date</label>
       <input type="date" id="fDate">
       <button type="button" id="fToday" data-t="todayBtn">Today</button>
+      <button type="button" id="fShare">Share</button>
     </div>
     <div class="dt" id="dateLine"></div>
     <span class="fastbadge" id="fastBadge"><i></i><span id="fastBadgeText"></span></span>
@@ -366,6 +368,9 @@ html[lang="my"] :is(p,li),html[lang="km"] :is(p,li),html[lang="lo"] :is(p,li),ht
       <span class="sc-sub" data-t="shareCtaSub">One tap — everyone can see today's fasting rule, and check it for themselves.</span>
     </div>
     <div class="sb-btns">
+      <button type="button" class="sb-btn" id="shCopy" aria-label="Copy link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3.2 3.2a4.2 4.2 0 0 0 6 6L12 18"/></svg>
+      </button>
       <a class="sb-btn" id="shWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18l1.1-3.3A7.5 7.5 0 1 1 10 17.6L6 18Z"/><path d="M9 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
       </a>
@@ -462,6 +467,7 @@ html[lang="my"] :is(p,li),html[lang="km"] :is(p,li),html[lang="lo"] :is(p,li),ht
 </footer>
 
 <script src="lang-names.js"></script>
+<script src="share-day.js"></script>
 <script>
 /* ============================================================
    UI STRINGS
@@ -1032,6 +1038,7 @@ function L(){ return UI[langSel.value]?langSel.value:"en"; }
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 function computeDay(){
+  DayShare.sync(currentDate().toISOString().slice(0,10));
   const today=currentDate(), os=addDays(today,-13);
   const loc={en:"en-GB",ru:"ru-RU",zh:"zh-CN","zh-hant":"zh-TW",ms:"ms-MY",ta:"ta-IN",ml:"ml",hi:"hi-IN",id:"id-ID",vi:"vi-VN",th:"th-TH",my:"my",km:"km",lo:"lo",ko:"ko-KR",ja:"ja-JP",tl:"fil-PH",es:"es-ES",pt:"pt-PT",fr:"fr-FR",de:"de-DE",el:"el-GR",ar:"ar-SA-u-ca-gregory",ro:"ro-RO"}[L()]||"en-GB";
   const nsStr=OXL.date(today,loc,{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
@@ -1055,6 +1062,9 @@ function shareContext(){
 function updateShare(){
   const ctx=shareContext();
   const combined=ctx.text+"\n"+ctx.url;
+  const su=UI[L()]||UI.en, isT=DayShare.isToday(), sct=document.querySelector("#shareBar .sc-title"), scs=document.querySelector("#shareBar .sc-sub");
+  if(sct) sct.textContent=isT?(su.shareCtaTitle||UI.en.shareCtaTitle):DayShare.t("day");
+  if(scs) scs.textContent=isT?(su.shareCtaSub||UI.en.shareCtaSub):document.getElementById("dateLine").textContent;
   const wa=document.getElementById("shWhatsapp"); if(wa) wa.href="https://wa.me/?text="+encodeURIComponent(combined);
   const tg=document.getElementById("shTelegram"); if(tg) tg.href="https://t.me/share/url?url="+encodeURIComponent(ctx.url)+"&text="+encodeURIComponent(ctx.text);
   const mx=document.getElementById("shMax"); if(mx) mx.href="https://max.ru/:share?text="+encodeURIComponent(combined);
@@ -1073,6 +1083,9 @@ function nativeOrCopyShare(){
   if(navigator.share){ navigator.share({title:ctx.title, text:ctx.text, url:ctx.url}).catch(()=>{}); }
   else { shareCopyFallback(ctx); }
 }
+(function(){ const cb=document.getElementById("shCopy"); if(!cb) return;
+  cb.addEventListener("click",()=>DayShare.copy(shareContext().url, ()=>{ const c=document.getElementById("shCopied"); c.textContent=DayShare.t("copied");
+    c.classList.add("show"); clearTimeout(c._t); c._t=setTimeout(()=>{ c.classList.remove("show"); c.textContent=(UI[L()]||UI.en).shareCopied||UI.en.shareCopied; },4000); })); })();
 (function(){ const ig=document.getElementById("shInstagram"); if(ig) ig.addEventListener("click", nativeOrCopyShare); })();
 (function(){ const tt=document.getElementById("shTiktok"); if(tt) tt.addEventListener("click", nativeOrCopyShare); })();
 
@@ -1338,11 +1351,11 @@ function applyUI(){
 }
 (function(){ const di=document.getElementById("fDate"), tb=document.getElementById("fToday");
   const isoToday=()=>{ const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); };
-  // Deep link: ?date=YYYY-MM-DD lets another page open this straight to a given day's fasting rule.
-  let qDate=null; try{ qDate=new URLSearchParams(location.search).get("date"); }catch(e){}
-  const initial=(qDate && /^\d{4}-\d{2}-\d{2}$/.test(qDate)) ? qDate : isoToday();
+  // ?date=YYYY-MM-DD opens the page on that day; the day on screen is always in the address (share-day.js)
+  const initial=DayShare.start(isoToday);
   if(di){ di.value=initial; di.addEventListener("change", computeDay); }
   if(tb) tb.addEventListener("click", ()=>{ if(di) di.value=isoToday(); computeDay(); });
+  DayShare.button(document.getElementById("fShare"),{kind:"day",ctx:shareContext});
 })();
 
 (function(){

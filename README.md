@@ -38,6 +38,19 @@ The 18 existing language versions are hand-made and stay as they are. Further la
 - When you change an English article, rebuild: the changed sentences show up in `todo` and the page is taken
   down in the generated languages until they are translated again.
 
+## Update of 2 January 2027 — links to a day, and the Share button
+
+- **`share-day.js`** serves every page with dates: calendar, fasting, Liturgy, the schedule of `russian-orthodox-church.html` and the service
+  calendar of every parish page, in all 24 languages (its words are at the top of the file; machine-translated except English, please review).
+- **The day on screen is always in the address** (`?date=2027-01-07`), so the browser's own address can be shared. Opening it shows that day,
+  or the week that starts on it on the parish pages (a link to a past week opens the current one). Reloading a tab that showed "today" opens
+  the new today; a link somebody was sent keeps its day.
+- **The Share button** opens a window with the link to copy and WhatsApp, Telegram, Facebook, X, Viber, LINE, VK, MAX, LinkedIn, e-mail; on phones
+  also Messenger, SMS and "More apps" (the phone's own list: Instagram, TikTok, WeChat …). To add a service, add a line to `TO`.
+- **Do not put `og:url` or a static `<link rel="canonical">` back into `calendar.html`, `fasting.html` or `liturgy.html`.** Facebook replaces the
+  shared link with that address and the day is lost. The canonical address is added by a script in the head instead, for search engines.
+- A new page with dates: load `share-day.js` before its script and call `DayShare.start`, `sync` and `button` (see the top of the file).
+
 ## Update of 30 December 2026 — questions on the home page
 
 - The portal has a "Common questions" section with FAQPage markup, in all 24 languages. The questions are in

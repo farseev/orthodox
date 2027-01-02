@@ -22,7 +22,8 @@
                                   put data-parish-support on the link or button) and it is counted without a change here.
       Everything on a parish page also carries parish_name, "Support the project" included.
 
-      share (method) is a page shared from the calendar or fasting page; it is not a whatsapp_click or a telegram_join.
+      share (method) is a day or week shared from the calendar, fasting, Liturgy or a parish's service calendar, method = copy_link, whatsapp,
+      telegram, facebook ... (data-m in share-day.js); it is not a whatsapp_click or a telegram_join.
       link_location says where the link was: menu, hero, directory, footer, or the id of the section.
       Key events in GA4 (Admin > Events): donate_tier_select, whatsapp_click, parish_claim_click,
       parish_contact_click, parish_directions_click, parish_support_click, parish_support_qr_save.
@@ -103,6 +104,7 @@
     if (a.id === 'qrSave') {
       ev('parish_support_qr_save', { parish_name: DORMITION, amount: String(a.getAttribute('download') || '').replace(/\D+/g, '') }); return;
     }
+    if (a.closest('#dayShare')) { var dm = a.getAttribute('data-m'); if (dm) { var dp = { method: dm }; if (pageParish()) dp.parish_name = pageParish(); ev('share', dp); } return; }
     if (a.closest('#shareBar') || /wa\.me\/\?|\/\/t\.me\/share|sharer\.php/.test(h)) {   /* sharing a page is not contacting anyone */
       ev('share', { method: /wa\.me/.test(h) ? 'whatsapp' : /t\.me/.test(h) ? 'telegram' : /facebook/.test(h) ? 'facebook' : String(a.id || 'other').replace(/^sh/, '').toLowerCase() }); return;
     }
